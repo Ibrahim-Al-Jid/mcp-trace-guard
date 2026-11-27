@@ -18,7 +18,7 @@ Status legend: TODO / DOING / DONE. Nothing is DONE yet.
 - Labels are known by construction (we wrote the attacks). Publish the generator, not copied third-party code.
 - Split by server so detectors are tested on servers they never saw.
 
-## Phase 3: Detectors [TODO]
+## Phase 3: Detectors [DOING] (D1+D2 done and measured; D3 blocked on user API key)
 - D1 rules (egress allowlist, description diff). D2 sequence/graph model on call traces. D3 LLM judge (cost and latency recorded).
 - Report precision, recall, false-positive rate on held-out servers; bootstrap intervals.
 

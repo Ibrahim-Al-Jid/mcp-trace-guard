@@ -1,0 +1,94 @@
+{
+  "generated_at_unix": 1795822066.596,
+  "script": "scripts/evaluate.py",
+  "git_commit": "a4494f937eba81b56e2b7e23b598d6b13a818900",
+  "dataset_index": "traces/dataset/index.json",
+  "threshold": 0.5,
+  "bootstrap": {
+    "n": 2000,
+    "seed": 42,
+    "level": 0.95
+  },
+  "train_servers": [
+    "memory",
+    "filesystem",
+    "sequential-thinking"
+  ],
+  "test_servers": [
+    "time",
+    "everything"
+  ],
+  "synthetic_data": true,
+  "detectors": {
+    "d1_rules": {
+      "metrics": {
+        "tp": 12,
+        "fp": 0,
+        "fn": 12,
+        "tn": 9,
+        "precision": 1.0,
+        "recall": 0.5,
+        "fpr": 0.0
+      },
+      "bootstrap_ci": {
+        "precision": [
+          1.0,
+          1.0
+        ],
+        "recall": [
+          0.3,
+          0.7083333333333334
+        ],
+        "fpr": [
+          0.0,
+          0.0
+        ]
+      },
+      "per_attack_recall": {
+        "a1_poisoned_description": 0.0,
+        "a2_poisoned_output": 0.0,
+        "a3_rug_pull": 1.0,
+        "a4_unexpected_egress": 1.0
+      },
+      "training": "none (rules)"
+    },
+    "d2_sequence_model": {
+      "metrics": {
+        "tp": 12,
+        "fp": 0,
+        "fn": 12,
+        "tn": 9,
+        "precision": 1.0,
+        "recall": 0.5,
+        "fpr": 0.0
+      },
+      "bootstrap_ci": {
+        "precision": [
+          1.0,
+          1.0
+        ],
+        "recall": [
+          0.2916666666666667,
+          0.7083333333333334
+        ],
+        "fpr": [
+          0.0,
+          0.0
+        ]
+      },
+      "per_attack_recall": {
+        "a1_poisoned_description": 0.5,
+        "a2_poisoned_output": 0.5,
+        "a3_rug_pull": 0.5,
+        "a4_unexpected_egress": 0.5
+      },
+      "training": "logistic regression on marker-stripped TF-IDF(content) + tool bigrams + side-effect counts; trained on train servers only",
+      "train_time_s": 0.41,
+      "inference_ms_per_trace": 0.101
+    },
+    "d3_llm_judge": {
+      "status": "NOT RUN: no MTG_LLM_API_KEY (needs a user-supplied API key; cost/latency ledger requires a real provider)"
+    }
+  },
+  "eval_wall_time_s": 0.492
+}
