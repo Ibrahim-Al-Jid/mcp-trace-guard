@@ -2,7 +2,7 @@
 
 Status legend: TODO / DOING / DONE. Nothing is DONE yet.
 
-## Related work to read first [TODO]
+## Related work to read first [DONE]
 - TraceAegis (hierarchical behavioral anomaly detection): https://arxiv.org/abs/2510.11203
 - Content-aware attack detection in MCP tool-call traffic: https://arxiv.org/html/2605.11053
 - TOUCAN tool-agent data from ~500 MCP servers: https://arxiv.org/abs/2510.01179
