@@ -13,3 +13,5 @@
 - 2026-11-28: Phase 4 machine-readable per-server report (scripts/report_format.py -> results/server_report.json), sourced from traces + eval results.
 
 - 2026-11-28: Phase 5 docs: docs/method.md (method, limits, reproduction). PLAN statuses updated.
+
+- 2026-11-28: D3 prompt-build validation (scripts/d3_dry_run.py -> results/d3_prompt_build_f4b801ed8cd0.json). Builds the judge prompt for all 84 SYNTHETIC traces and records measured prompt sizes (min 2331 / median 9291.5 / max 14090 chars). No model called, no detection result; D3 stays NOT RUN until a user API key exists.

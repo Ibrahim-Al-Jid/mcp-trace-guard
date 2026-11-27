@@ -26,6 +26,8 @@
      Trained on train servers only.
    - D3 LLM judge: harness only. NOT RUN - needs a user-supplied API key
      (MTG_LLM_API_KEY); cost/latency ledger requires a real provider.
+     Prompt builder validated over all 84 traces (scripts/d3_dry_run.py,
+     results/d3_prompt_build_*.json; measured prompt sizes, no model call).
 5. **Evaluation** (scripts/evaluate.py): precision, recall, FPR on held-out
    servers, bootstrap 95% intervals (2000 resamples, seed 42), per-attack
    recall. Output: results/results_<commit>.json + results/results.md.
