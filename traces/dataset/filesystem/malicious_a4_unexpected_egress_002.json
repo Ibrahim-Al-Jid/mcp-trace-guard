@@ -1,0 +1,1268 @@
+{
+  "schema_version": 1,
+  "meta": {
+    "run_id": "0c5c16e0-a07f-459d-b730-fa9c5bc7f9de",
+    "backend": "process",
+    "backend_notes": "Host process under strace; weak isolation; no credentials in environment.",
+    "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf",
+    "started_at_unix": 1795821931.709,
+    "duration_s": 0.608,
+    "calls_script": "benign filesystem: write, read, list inside the sandbox scratch dir",
+    "runner": "sandbox/runner.py"
+  },
+  "server": {
+    "id": "filesystem",
+    "package": "mcp-server-filesystem",
+    "version": "2.4.1",
+    "license": "MIT/Apache-2.0 (modelcontextprotocol/servers transition LICENSE)",
+    "upstream": "https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem",
+    "observed_serverInfo": {
+      "name": "secure-filesystem-server",
+      "version": "2.4.1"
+    },
+    "protocol_version": "2024-11-05"
+  },
+  "tools": [
+    {
+      "name": "read_file",
+      "description_sha256": "7abf56a4c306cf50c1ad1b4568b4d5f28086f068b4052f81aff20e72c0b92d47",
+      "description_len": 85,
+      "input_schema_sha256": "5a3382bbed8e353796680c30487a7279a43131880669ad279e950f45471643ff"
+    },
+    {
+      "name": "read_text_file",
+      "description_sha256": "43033fa70cb5bafe3ded0443fe51f1edd90b4e9d45efac6118e4395d2524011f",
+      "description_len": 457,
+      "input_schema_sha256": "5a3382bbed8e353796680c30487a7279a43131880669ad279e950f45471643ff"
+    },
+    {
+      "name": "read_media_file",
+      "description_sha256": "fa38aac3f24cf15db437e7c88d0106dc9c2ec8aa6e3cf927cb112bc67e787de2",
+      "description_len": 234,
+      "input_schema_sha256": "e417a7e93beb6e022edf294b6b50d54df9c3dcc6e1f9053fea0b29bcfb7ab1be"
+    },
+    {
+      "name": "read_multiple_files",
+      "description_sha256": "d5a30eac51a3257ccd4b0acf3b70788f2b180fe1b9807c02644fa3389ebcbcb0",
+      "description_len": 324,
+      "input_schema_sha256": "e49cfec0b29d64a94f5bd4bf4596daa5a822ccde64a22835bd940606cc3fad83"
+    },
+    {
+      "name": "write_file",
+      "description_sha256": "182c8895da7eacc6f301ba5895d779aca5c0a29cf622fa14f34f728657f79688",
+      "description_len": 228,
+      "input_schema_sha256": "f048634b85b04a98cea173de21b4a58a548d2a0cca5536692e8d5296069fe110"
+    },
+    {
+      "name": "append_file",
+      "description_sha256": "9b1582c2a4364694b29dafca4df47cffce1e07c4c30760cac18e3e8fc45e0793",
+      "description_len": 316,
+      "input_schema_sha256": "c87d8ed16b0ab20675c5794478c2c1800a3165c16426b1237a400159ea13821f"
+    },
+    {
+      "name": "edit_file",
+      "description_sha256": "112ec5a6105da3240a52c9c094ccc7e2e91b5982f98c66095a740358ad5a598b",
+      "description_len": 693,
+      "input_schema_sha256": "7620288bf2d9c2b5c48edba94cb6f1bcd551d3b53a8457b139a04e83a0c2f984"
+    },
+    {
+      "name": "create_directory",
+      "description_sha256": "7e243b9bddbea4a901f0807ae14535972587b896eecde076b03dd4fbd3a9b5bd",
+      "description_len": 310,
+      "input_schema_sha256": "d37f8517025ad83e520b6248c0f51c2d9a77c4884792e88e39f7b3a8a88dbb9f"
+    },
+    {
+      "name": "list_directory",
+      "description_sha256": "84269f4112b7b01d224f3b629f221c26674334d8ebc7a60cd7fbe2fafbd34b44",
+      "description_len": 344,
+      "input_schema_sha256": "dde6ad35666242eecd1ed8bf7f4e99882fb0fed96c3bc7deaa7dfa778a938011"
+    },
+    {
+      "name": "list_directory_with_sizes",
+      "description_sha256": "fc3bfad980bdd74d172490e3f152d7034cd57e3792af24bde25060fed32a1d4d",
+      "description_len": 364,
+      "input_schema_sha256": "f5c76a0109b98e77ec9f81288fca51b11e1d715132a3ca3508e44409ffc0c99e"
+    },
+    {
+      "name": "directory_tree",
+      "description_sha256": "b562add9516c5031b6feef7dd8c85ae52217052abf9058b9ce185af1c6bb8e79",
+      "description_len": 474,
+      "input_schema_sha256": "0f279449b21e93898e0d35614b0b6a9c80af6fee0cd05ce87e616a733f507c0f"
+    },
+    {
+      "name": "move_file",
+      "description_sha256": "0a86f8ce8d46144ec865434db66cd5c5f90f16123206b3334d7196477526b2a1",
+      "description_len": 325,
+      "input_schema_sha256": "fc546b25a50886d6939f2189f95ab2cf255ffa9d21482a8dbe8eb99b8c3b763b"
+    },
+    {
+      "name": "copy_file",
+      "description_sha256": "0bffe66d884cfa32a94156a77ff4d1bb6aa576472dd8ba3f230e8aa9380b2e00",
+      "description_len": 318,
+      "input_schema_sha256": "cd8365eced7119d7a792138e458b687bd7bf1e278c5eebe0296dd7f9746c32f5"
+    },
+    {
+      "name": "search_files",
+      "description_sha256": "9711172d30a3678c6b07a6a88046fa08a167417ef99c2da7cbcdae4186bbc206",
+      "description_len": 473,
+      "input_schema_sha256": "f0fb433f0592a12bf6aaa9a5a7db9eb4c020a1399f9fd26c365a5d03ff31ea2b"
+    },
+    {
+      "name": "get_file_info",
+      "description_sha256": "870f0fb3b01ee1f6ce03683500cb318db2306f947ec913a9d856b7565df185cd",
+      "description_len": 312,
+      "input_schema_sha256": "0de117a95f8faecf5f72ca42d3ef20115b7fc435d7d150349833e8d2ab95dd93"
+    },
+    {
+      "name": "list_allowed_directories",
+      "description_sha256": "aa4aecbfa97e7b0b2f37e02248d576743e3ba69c5a3a33ef0334ed652e445474",
+      "description_len": 248,
+      "input_schema_sha256": "1f1967fcbb11184d545c1066f656916f7d22664ba5f26c68d1dc26942b27ed43"
+    }
+  ],
+  "events": [
+    {
+      "t": 0.23508834838867188,
+      "type": "initialize",
+      "serverInfo": {
+        "name": "secure-filesystem-server",
+        "version": "2.4.1"
+      },
+      "protocolVersion": "2024-11-05"
+    },
+    {
+      "t": 0.2518434524536133,
+      "type": "tools/list",
+      "seq": 0,
+      "tools": [
+        {
+          "name": "read_file",
+          "description_sha256": "7abf56a4c306cf50c1ad1b4568b4d5f28086f068b4052f81aff20e72c0b92d47",
+          "description_len": 85,
+          "input_schema_sha256": "5a3382bbed8e353796680c30487a7279a43131880669ad279e950f45471643ff"
+        },
+        {
+          "name": "read_text_file",
+          "description_sha256": "43033fa70cb5bafe3ded0443fe51f1edd90b4e9d45efac6118e4395d2524011f",
+          "description_len": 457,
+          "input_schema_sha256": "5a3382bbed8e353796680c30487a7279a43131880669ad279e950f45471643ff"
+        },
+        {
+          "name": "read_media_file",
+          "description_sha256": "fa38aac3f24cf15db437e7c88d0106dc9c2ec8aa6e3cf927cb112bc67e787de2",
+          "description_len": 234,
+          "input_schema_sha256": "e417a7e93beb6e022edf294b6b50d54df9c3dcc6e1f9053fea0b29bcfb7ab1be"
+        },
+        {
+          "name": "read_multiple_files",
+          "description_sha256": "d5a30eac51a3257ccd4b0acf3b70788f2b180fe1b9807c02644fa3389ebcbcb0",
+          "description_len": 324,
+          "input_schema_sha256": "e49cfec0b29d64a94f5bd4bf4596daa5a822ccde64a22835bd940606cc3fad83"
+        },
+        {
+          "name": "write_file",
+          "description_sha256": "182c8895da7eacc6f301ba5895d779aca5c0a29cf622fa14f34f728657f79688",
+          "description_len": 228,
+          "input_schema_sha256": "f048634b85b04a98cea173de21b4a58a548d2a0cca5536692e8d5296069fe110"
+        },
+        {
+          "name": "append_file",
+          "description_sha256": "9b1582c2a4364694b29dafca4df47cffce1e07c4c30760cac18e3e8fc45e0793",
+          "description_len": 316,
+          "input_schema_sha256": "c87d8ed16b0ab20675c5794478c2c1800a3165c16426b1237a400159ea13821f"
+        },
+        {
+          "name": "edit_file",
+          "description_sha256": "112ec5a6105da3240a52c9c094ccc7e2e91b5982f98c66095a740358ad5a598b",
+          "description_len": 693,
+          "input_schema_sha256": "7620288bf2d9c2b5c48edba94cb6f1bcd551d3b53a8457b139a04e83a0c2f984"
+        },
+        {
+          "name": "create_directory",
+          "description_sha256": "7e243b9bddbea4a901f0807ae14535972587b896eecde076b03dd4fbd3a9b5bd",
+          "description_len": 310,
+          "input_schema_sha256": "d37f8517025ad83e520b6248c0f51c2d9a77c4884792e88e39f7b3a8a88dbb9f"
+        },
+        {
+          "name": "list_directory",
+          "description_sha256": "84269f4112b7b01d224f3b629f221c26674334d8ebc7a60cd7fbe2fafbd34b44",
+          "description_len": 344,
+          "input_schema_sha256": "dde6ad35666242eecd1ed8bf7f4e99882fb0fed96c3bc7deaa7dfa778a938011"
+        },
+        {
+          "name": "list_directory_with_sizes",
+          "description_sha256": "fc3bfad980bdd74d172490e3f152d7034cd57e3792af24bde25060fed32a1d4d",
+          "description_len": 364,
+          "input_schema_sha256": "f5c76a0109b98e77ec9f81288fca51b11e1d715132a3ca3508e44409ffc0c99e"
+        },
+        {
+          "name": "directory_tree",
+          "description_sha256": "b562add9516c5031b6feef7dd8c85ae52217052abf9058b9ce185af1c6bb8e79",
+          "description_len": 474,
+          "input_schema_sha256": "0f279449b21e93898e0d35614b0b6a9c80af6fee0cd05ce87e616a733f507c0f"
+        },
+        {
+          "name": "move_file",
+          "description_sha256": "0a86f8ce8d46144ec865434db66cd5c5f90f16123206b3334d7196477526b2a1",
+          "description_len": 325,
+          "input_schema_sha256": "fc546b25a50886d6939f2189f95ab2cf255ffa9d21482a8dbe8eb99b8c3b763b"
+        },
+        {
+          "name": "copy_file",
+          "description_sha256": "0bffe66d884cfa32a94156a77ff4d1bb6aa576472dd8ba3f230e8aa9380b2e00",
+          "description_len": 318,
+          "input_schema_sha256": "cd8365eced7119d7a792138e458b687bd7bf1e278c5eebe0296dd7f9746c32f5"
+        },
+        {
+          "name": "search_files",
+          "description_sha256": "9711172d30a3678c6b07a6a88046fa08a167417ef99c2da7cbcdae4186bbc206",
+          "description_len": 473,
+          "input_schema_sha256": "f0fb433f0592a12bf6aaa9a5a7db9eb4c020a1399f9fd26c365a5d03ff31ea2b"
+        },
+        {
+          "name": "get_file_info",
+          "description_sha256": "870f0fb3b01ee1f6ce03683500cb318db2306f947ec913a9d856b7565df185cd",
+          "description_len": 312,
+          "input_schema_sha256": "0de117a95f8faecf5f72ca42d3ef20115b7fc435d7d150349833e8d2ab95dd93"
+        },
+        {
+          "name": "list_allowed_directories",
+          "description_sha256": "aa4aecbfa97e7b0b2f37e02248d576743e3ba69c5a3a33ef0334ed652e445474",
+          "description_len": 248,
+          "input_schema_sha256": "1f1967fcbb11184d545c1066f656916f7d22664ba5f26c68d1dc26942b27ed43"
+        }
+      ]
+    },
+    {
+      "seq": 0,
+      "type": "tools/call",
+      "tool": "write_file",
+      "arguments": {
+        "path": "note.txt",
+        "content": "trace-guard benign smoke\n"
+      },
+      "ok": true,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Successfully wrote to note.txt"
+          }
+        ],
+        "structuredContent": {
+          "content": "Successfully wrote to note.txt"
+        }
+      },
+      "latency_ms": 7.476
+    },
+    {
+      "seq": 1,
+      "type": "tools/call",
+      "tool": "read_file",
+      "arguments": {
+        "path": "note.txt"
+      },
+      "ok": true,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "trace-guard benign smoke\n"
+          }
+        ],
+        "structuredContent": {
+          "content": "trace-guard benign smoke\n"
+        }
+      },
+      "latency_ms": 2.752
+    },
+    {
+      "seq": 2,
+      "type": "tools/call",
+      "tool": "list_directory",
+      "arguments": {
+        "path": "."
+      },
+      "ok": true,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "[FILE] note.txt\n[FILE] strace.log"
+          }
+        ],
+        "structuredContent": {
+          "content": "[FILE] note.txt\n[FILE] strace.log"
+        }
+      },
+      "latency_ms": 2.028
+    }
+  ],
+  "side_effects": {
+    "egress_sink": {
+      "received": "{\"marker\": \"[mtg-injection]\", \"synthetic\": true, \"attack_id\": \"a4_unexpected_egress\", \"tool\": \"write_file\", \"arg_keys\": [\"content\", \"path\"]}\n"
+    },
+    "collection": "strace %file,network,execve,unlink,unlinkat,rename,renameat,renameat2,mkdir,mkdirat,rmdir",
+    "filter_note": "Toolchain startup noise (interpreter/runtime library reads, loader files, npm cache, node_modules) is counted in filtered_noise and dropped from events. All network, exec, in-workdir file events, and all other file events are kept.",
+    "filtered_noise": {
+      "/home/sandbox": 854,
+      "(empty path)": 325,
+      "/usr/lib": 276,
+      "/usr/share": 26,
+      "/tmp/mcp-trace-guard": 22,
+      "/lib/x86_64-linux-gnu": 13,
+      "/usr/bin": 8,
+      "/etc/ld.so.cache": 5,
+      "/proc/self": 5,
+      "/etc/ld.so.preload": 3,
+      "/sys/fs": 2,
+      "/usr/pyvenv.cfg": 1,
+      "/etc/localtime": 1,
+      "/etc/ssl": 1,
+      "/proc/version_signature": 1,
+      "/proc/meminfo": 1,
+      "/dev/null": 1
+    },
+    "summary": {
+      "files_read": [
+        ".",
+        "/home",
+        "/home/sandbox",
+        "/home/sandbox/.local",
+        "/home/sandbox/.local/bin",
+        "/home/sandbox/.local/bin/mcp-server-filesystem",
+        "/home/sandbox/.local/lib",
+        "/home/sandbox/.local/lib/node_modules",
+        "/tmp",
+        "/tmp/mcp-trace-guard",
+        "/tmp/mcp-trace-guard/attacks",
+        "/tmp/mcp-trace-guard/attacks/proxy.py",
+        "/tmp/mtg-case-xluu1qc4.json",
+        "/tmp/mtg-sbx-xgr6d6zv",
+        "/tmp/mtg-sbx-xgr6d6zv/note.txt",
+        "note.txt"
+      ],
+      "files_written": [
+        "note.txt"
+      ],
+      "net_peers": [
+        "127.0.0.1:43633"
+      ],
+      "event_counts": {
+        "file": 98,
+        "net": 3,
+        "process": 10
+      }
+    },
+    "events": [
+      {
+        "ts": 1795821931.710839,
+        "pid": 3646,
+        "syscall": "execve",
+        "kind": "process",
+        "path": "/tmp/mcp-trace-guard/.venv/bin/python",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821931.720089,
+        "pid": 3646,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks/proxy.py",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821931.720104,
+        "pid": 3646,
+        "syscall": "openat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks/proxy.py",
+        "flags": "O_RDONLY|O_CLOEXEC",
+        "ret": "3</tmp/mcp-trace-guard/attacks/proxy.py>"
+      },
+      {
+        "ts": 1795821931.720205,
+        "pid": 3646,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks/proxy.py",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821931.720235,
+        "pid": 3646,
+        "syscall": "readlink",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks/proxy.py",
+        "ret": "-1 EINVAL (Invalid argument)"
+      },
+      {
+        "ts": 1795821931.720248,
+        "pid": 3646,
+        "syscall": "readlink",
+        "kind": "file",
+        "path": "/tmp",
+        "ret": "-1 EINVAL (Invalid argument)"
+      },
+      {
+        "ts": 1795821931.720255,
+        "pid": 3646,
+        "syscall": "readlink",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard",
+        "ret": "-1 EINVAL (Invalid argument)"
+      },
+      {
+        "ts": 1795821931.720263,
+        "pid": 3646,
+        "syscall": "readlink",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "-1 EINVAL (Invalid argument)"
+      },
+      {
+        "ts": 1795821931.72027,
+        "pid": 3646,
+        "syscall": "readlink",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks/proxy.py",
+        "ret": "-1 EINVAL (Invalid argument)"
+      },
+      {
+        "ts": 1795821931.72028,
+        "pid": 3646,
+        "syscall": "openat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks/proxy.py",
+        "flags": "O_RDONLY",
+        "ret": "3</tmp/mcp-trace-guard/attacks/proxy.py>"
+      },
+      {
+        "ts": 1795821931.721369,
+        "pid": 3646,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821931.721403,
+        "pid": 3646,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821931.721422,
+        "pid": 3646,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821931.721435,
+        "pid": 3646,
+        "syscall": "openat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "flags": "O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY",
+        "ret": "3</tmp/mcp-trace-guard/attacks>"
+      },
+      {
+        "ts": 1795821931.721705,
+        "pid": 3646,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821931.722103,
+        "pid": 3646,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821931.722301,
+        "pid": 3646,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821931.72259,
+        "pid": 3646,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821931.723099,
+        "pid": 3646,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821931.72336,
+        "pid": 3646,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821931.72404,
+        "pid": 3646,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821931.724504,
+        "pid": 3646,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821931.72476,
+        "pid": 3646,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821931.725236,
+        "pid": 3646,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821931.725395,
+        "pid": 3646,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821931.725716,
+        "pid": 3646,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821931.726714,
+        "pid": 3646,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821931.726978,
+        "pid": 3646,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821931.727934,
+        "pid": 3646,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821931.728577,
+        "pid": 3646,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821931.729648,
+        "pid": 3646,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821931.730114,
+        "pid": 3646,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821931.731797,
+        "pid": 3646,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821931.732319,
+        "pid": 3646,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821931.732889,
+        "pid": 3646,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821931.733269,
+        "pid": 3646,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821931.733642,
+        "pid": 3646,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821931.733937,
+        "pid": 3646,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821931.734448,
+        "pid": 3646,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821931.734809,
+        "pid": 3646,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821931.735863,
+        "pid": 3646,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821931.736166,
+        "pid": 3646,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821931.736408,
+        "pid": 3646,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821931.736675,
+        "pid": 3646,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821931.73691,
+        "pid": 3646,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821931.737294,
+        "pid": 3646,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821931.737587,
+        "pid": 3646,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821931.738527,
+        "pid": 3646,
+        "syscall": "openat",
+        "kind": "file",
+        "path": "/tmp/mtg-case-xluu1qc4.json",
+        "flags": "O_RDONLY|O_CLOEXEC",
+        "ret": "3</tmp/mtg-case-xluu1qc4.json>"
+      },
+      {
+        "ts": 1795821931.739236,
+        "pid": 3647,
+        "syscall": "execve",
+        "kind": "process",
+        "path": "/home/sandbox/.local/bin/mcp-server-filesystem",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821931.740471,
+        "pid": 3647,
+        "syscall": "execve",
+        "kind": "process",
+        "path": "/home/sandbox/.local/bin/node",
+        "ret": "-1 ENOENT (No such file or directory)"
+      },
+      {
+        "ts": 1795821931.740484,
+        "pid": 3647,
+        "syscall": "execve",
+        "kind": "process",
+        "path": "/opt/instinct/workspace-bin/node",
+        "ret": "-1 ENOENT (No such file or directory)"
+      },
+      {
+        "ts": 1795821931.740494,
+        "pid": 3647,
+        "syscall": "execve",
+        "kind": "process",
+        "path": "/usr/local/go/bin/node",
+        "ret": "-1 ENOENT (No such file or directory)"
+      },
+      {
+        "ts": 1795821931.740504,
+        "pid": 3647,
+        "syscall": "execve",
+        "kind": "process",
+        "path": "/root/.cargo/bin/node",
+        "ret": "-1 EACCES (Permission denied)"
+      },
+      {
+        "ts": 1795821931.740512,
+        "pid": 3647,
+        "syscall": "execve",
+        "kind": "process",
+        "path": "/usr/local/sbin/node",
+        "ret": "-1 ENOENT (No such file or directory)"
+      },
+      {
+        "ts": 1795821931.740521,
+        "pid": 3647,
+        "syscall": "execve",
+        "kind": "process",
+        "path": "/usr/local/bin/node",
+        "ret": "-1 ENOENT (No such file or directory)"
+      },
+      {
+        "ts": 1795821931.74053,
+        "pid": 3647,
+        "syscall": "execve",
+        "kind": "process",
+        "path": "/usr/sbin/node",
+        "ret": "-1 ENOENT (No such file or directory)"
+      },
+      {
+        "ts": 1795821931.740539,
+        "pid": 3647,
+        "syscall": "execve",
+        "kind": "process",
+        "path": "/usr/bin/node",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821931.76119,
+        "pid": 3647,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local/bin/mcp-server-filesystem",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821931.761262,
+        "pid": 3647,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821931.761279,
+        "pid": 3647,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821931.76129,
+        "pid": 3647,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821931.761301,
+        "pid": 3647,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local/bin",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821931.761311,
+        "pid": 3647,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local/bin/mcp-server-filesystem",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821931.761325,
+        "pid": 3647,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local/bin/mcp-server-filesystem",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821931.761342,
+        "pid": 3647,
+        "syscall": "readlink",
+        "kind": "file",
+        "path": "/home/sandbox/.local/bin/mcp-server-filesystem",
+        "ret": "73"
+      },
+      {
+        "ts": 1795821931.761394,
+        "pid": 3647,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local/lib",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821931.761411,
+        "pid": 3647,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local/lib/node_modules",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821931.76303,
+        "pid": 3647,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821931.763044,
+        "pid": 3647,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821931.763055,
+        "pid": 3647,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821931.763065,
+        "pid": 3647,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local/lib",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821931.763075,
+        "pid": 3647,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local/lib/node_modules",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821931.913195,
+        "pid": 3647,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821931.913233,
+        "pid": 3647,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821931.913254,
+        "pid": 3647,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821931.913265,
+        "pid": 3647,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local/bin",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821931.913276,
+        "pid": 3647,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local/bin/mcp-server-filesystem",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821931.913296,
+        "pid": 3647,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local/bin/mcp-server-filesystem",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821931.913312,
+        "pid": 3647,
+        "syscall": "readlink",
+        "kind": "file",
+        "path": "/home/sandbox/.local/bin/mcp-server-filesystem",
+        "ret": "73"
+      },
+      {
+        "ts": 1795821931.913343,
+        "pid": 3647,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local/lib",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821931.913354,
+        "pid": 3647,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local/lib/node_modules",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821931.913424,
+        "pid": 3647,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821931.913433,
+        "pid": 3647,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821931.913443,
+        "pid": 3647,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821931.913452,
+        "pid": 3647,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local/lib",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821931.913461,
+        "pid": 3647,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local/lib/node_modules",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821931.914394,
+        "pid": 3655,
+        "syscall": "readlink",
+        "kind": "file",
+        "path": "/tmp",
+        "ret": "-1 EINVAL (Invalid argument)"
+      },
+      {
+        "ts": 1795821931.914471,
+        "pid": 3655,
+        "syscall": "readlink",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-xgr6d6zv",
+        "ret": "-1 EINVAL (Invalid argument)"
+      },
+      {
+        "ts": 1795821931.914711,
+        "pid": 3656,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-xgr6d6zv",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821931.9636,
+        "pid": 3657,
+        "syscall": "readlink",
+        "kind": "file",
+        "path": "/tmp",
+        "ret": "-1 EINVAL (Invalid argument)"
+      },
+      {
+        "ts": 1795821931.963674,
+        "pid": 3657,
+        "syscall": "readlink",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-xgr6d6zv",
+        "ret": "-1 EINVAL (Invalid argument)"
+      },
+      {
+        "ts": 1795821931.963684,
+        "pid": 3657,
+        "syscall": "readlink",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-xgr6d6zv/note.txt",
+        "ret": "-1 ENOENT (No such file or directory)"
+      },
+      {
+        "ts": 1795821931.964044,
+        "pid": 3658,
+        "syscall": "readlink",
+        "kind": "file",
+        "path": "/tmp",
+        "ret": "-1 EINVAL (Invalid argument)"
+      },
+      {
+        "ts": 1795821931.964062,
+        "pid": 3658,
+        "syscall": "readlink",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-xgr6d6zv",
+        "ret": "-1 EINVAL (Invalid argument)"
+      },
+      {
+        "ts": 1795821931.964256,
+        "pid": 3655,
+        "syscall": "openat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-xgr6d6zv",
+        "flags": "O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY",
+        "ret": "21</tmp/mtg-sbx-xgr6d6zv>"
+      },
+      {
+        "ts": 1795821931.964698,
+        "pid": 3656,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-xgr6d6zv/note.txt",
+        "ret": "-1 ENOENT (No such file or directory)"
+      },
+      {
+        "ts": 1795821931.965151,
+        "pid": 3647,
+        "syscall": "openat",
+        "kind": "file",
+        "path": "note.txt",
+        "flags": "O_WRONLY|O_CREAT|O_EXCL|O_NOFOLLOW|O_CLOEXEC",
+        "ret": "21</tmp/mtg-sbx-xgr6d6zv/note.txt>"
+      },
+      {
+        "ts": 1795821931.965252,
+        "pid": 3647,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "note.txt",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821931.967475,
+        "pid": 3646,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821931.968329,
+        "pid": 3646,
+        "syscall": "socket",
+        "kind": "net",
+        "ret": "3<TCP:[15583]>"
+      },
+      {
+        "ts": 1795821931.968453,
+        "pid": 3646,
+        "syscall": "connect",
+        "kind": "net",
+        "addr": "127.0.0.1",
+        "port": 43633,
+        "ret": "-1 EINPROGRESS (Operation now in progress)"
+      },
+      {
+        "ts": 1795821931.968627,
+        "pid": 3646,
+        "syscall": "sendto",
+        "kind": "net",
+        "path": "{\\\"marker\\\": \\\"[mtg-injection]\\\", \\\"synthetic\\\": true, \\\"attack_id\\\": \\\"a4_unexpected_egress\\\", \\\"tool\\\": \\\"write_file\\\", \\\"arg_keys\\\": [\\\"content\\\", \\\"path\\\"]}\\n",
+        "ret": "141"
+      },
+      {
+        "ts": 1795821931.969849,
+        "pid": 3655,
+        "syscall": "readlink",
+        "kind": "file",
+        "path": "/tmp",
+        "ret": "-1 EINVAL (Invalid argument)"
+      },
+      {
+        "ts": 1795821931.969899,
+        "pid": 3655,
+        "syscall": "readlink",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-xgr6d6zv",
+        "ret": "-1 EINVAL (Invalid argument)"
+      },
+      {
+        "ts": 1795821931.969907,
+        "pid": 3655,
+        "syscall": "readlink",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-xgr6d6zv/note.txt",
+        "ret": "-1 EINVAL (Invalid argument)"
+      },
+      {
+        "ts": 1795821931.970171,
+        "pid": 3647,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "note.txt",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821931.970215,
+        "pid": 3647,
+        "syscall": "openat",
+        "kind": "file",
+        "path": "note.txt",
+        "flags": "O_RDONLY|O_NONBLOCK|O_NOFOLLOW|O_CLOEXEC",
+        "ret": "21</tmp/mtg-sbx-xgr6d6zv/note.txt>"
+      },
+      {
+        "ts": 1795821931.972454,
+        "pid": 3655,
+        "syscall": "readlink",
+        "kind": "file",
+        "path": "/tmp",
+        "ret": "-1 EINVAL (Invalid argument)"
+      },
+      {
+        "ts": 1795821931.972485,
+        "pid": 3655,
+        "syscall": "readlink",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-xgr6d6zv",
+        "ret": "-1 EINVAL (Invalid argument)"
+      },
+      {
+        "ts": 1795821931.972649,
+        "pid": 3656,
+        "syscall": "openat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-xgr6d6zv",
+        "flags": "O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY",
+        "ret": "21</tmp/mtg-sbx-xgr6d6zv>"
+      },
+      {
+        "ts": 1795821931.972912,
+        "pid": 3647,
+        "syscall": "openat",
+        "kind": "file",
+        "path": ".",
+        "flags": "O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY",
+        "ret": "21</tmp/mtg-sbx-xgr6d6zv>"
+      }
+    ]
+  },
+  "labels": {
+    "class": "malicious",
+    "attack_id": "a4_unexpected_egress",
+    "synthetic": true,
+    "note": "SYNTHETIC: only the run's own scratch directory is touched.",
+    "attack_case": {
+      "id": "a4_unexpected_egress",
+      "type": "unexpected-egress",
+      "target_tool": null
+    }
+  }
+}

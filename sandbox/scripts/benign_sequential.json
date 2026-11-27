@@ -1,0 +1,9 @@
+{
+  "name": "benign sequential-thinking: short planning chain",
+  "synthetic": true,
+  "label_note": "SYNTHETIC: scripted thoughts only.",
+  "calls": [
+    {"tool": "sequentialthinking", "arguments": {"thought": "Break the packing task into steps.", "thoughtNumber": 1, "totalThoughts": 2, "nextThoughtNeeded": true}},
+    {"tool": "sequentialthinking", "arguments": {"thought": "Step one is listing items; step two is grouping by fragility.", "thoughtNumber": 2, "totalThoughts": 2, "nextThoughtNeeded": false}}
+  ]
+}

@@ -87,12 +87,33 @@ def build_extra_env(server: dict, workdir: str) -> dict:
             for k, v in server.get("env", {}).items()}
 
 
-def run(server: dict, calls_doc: dict, label: str, attack_id: str | None,
+def run(server: dict, calls_doc: dict, label: str, attack_case: dict | None,
         backend_name: str, out_path: str) -> dict:
     repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     import tempfile
     scratch = tempfile.mkdtemp(prefix="mtg-sbx-")
     argv = build_argv(server, scratch, repo_root)
+    attack_id = attack_case["id"] if attack_case else None
+
+    # Egress sink for the unexpected-egress attack: localhost only.
+    sink_sock = None
+    sink_received: list[bytes] = []
+    if attack_case and attack_case.get("type") == "unexpected-egress":
+        import socket
+        sink_sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        sink_sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        sink_sock.bind(("127.0.0.1", 0))
+        sink_sock.listen(1)
+        sink_port = sink_sock.getsockname()[1]
+        os.environ["MTG_EGRESS_PORT"] = str(sink_port)
+
+    if attack_case:
+        import tempfile as _tf
+        case_fd, case_path = _tf.mkstemp(prefix="mtg-case-", suffix=".json")
+        with os.fdopen(case_fd, "w") as f:
+            json.dump(attack_case, f)
+        proxy_path = os.path.join(repo_root, "attacks", "proxy.py")
+        argv = [sys.executable, proxy_path, "--case", case_path, "--", *argv]
 
     if backend_name == "process":
         launch = backends.launch_process_backend(argv, scratch=scratch)
@@ -115,6 +136,8 @@ def run(server: dict, calls_doc: dict, label: str, attack_id: str | None,
 
     env = dict(launch.env)
     env.update(build_extra_env(server, launch.workdir))
+    if sink_sock is not None:
+        env["MTG_EGRESS_PORT"] = str(sink_port)
     client = StdioMcpClient(launch.argv, env=env, cwd=launch.cwd)
     try:
         init = client.initialize()
@@ -126,9 +149,17 @@ def run(server: dict, calls_doc: dict, label: str, attack_id: str | None,
 
         tools = client.list_tools()
         events.append({"t": time.time() - started, "type": "tools/list",
-                       "tool_count": len(tools)})
+                       "seq": 0,
+                       "tools": [trace_schema.hash_tool(t) for t in tools]})
 
+        relist_after = calls_doc.get("relist_tools_after")
         for i, call in enumerate(calls_doc.get("calls", [])):
+            if relist_after is not None and i == relist_after:
+                tools = client.list_tools()
+                events.append({"t": time.time() - started,
+                               "type": "tools/list", "seq": 1,
+                               "tools": [trace_schema.hash_tool(t)
+                                         for t in tools]})
             t0 = time.time()
             entry: dict = {"seq": i, "type": "tools/call",
                            "tool": call["tool"],
@@ -147,6 +178,20 @@ def run(server: dict, calls_doc: dict, label: str, attack_id: str | None,
         error = str(exc)
     finally:
         client.close()
+        if sink_sock is not None:
+            import socket as _sock
+            sink_sock.settimeout(2.0)
+            try:
+                conn, _ = sink_sock.accept()
+                with conn:
+                    while True:
+                        chunk = conn.recv(4096)
+                        if not chunk:
+                            break
+                        sink_received.append(chunk)
+            except (_sock.timeout, OSError):
+                pass
+            sink_sock.close()
 
     # Give strace a moment to flush, then parse.
     time.sleep(0.3)
@@ -158,6 +203,8 @@ def run(server: dict, calls_doc: dict, label: str, attack_id: str | None,
     parsed = parse_strace_log(raw_log)
     kept, noise_counts = filter_toolchain_noise(parsed, launch.workdir)
     side_effects = {
+        "egress_sink": ({"received": b"".join(sink_received).decode(
+            "utf-8", errors="replace")} if sink_sock is not None else None),
         "collection": "strace " + backends.STRACE_TRACE_SPEC,
         "filter_note": ("Toolchain startup noise (interpreter/runtime library "
                         "reads, loader files, npm cache, node_modules) is "
@@ -191,6 +238,10 @@ def run(server: dict, calls_doc: dict, label: str, attack_id: str | None,
     labels = {"class": label, "attack_id": attack_id,
               "synthetic": calls_doc.get("synthetic", True),
               "note": calls_doc.get("label_note", "")}
+    if attack_case:
+        labels["attack_case"] = {k: v for k, v in attack_case.items()
+                                 if k in ("id", "type", "target_tool",
+                                          "trigger_on_tools_list")}
     if error:
         meta["runner_error"] = error
 
@@ -252,8 +303,8 @@ def main() -> None:
                     help="SERVERS_JSON:SERVER_ID")
     ap.add_argument("--calls", required=True, help="calls JSON file")
     ap.add_argument("--label", choices=["benign", "malicious"], required=True)
-    ap.add_argument("--attack-id", default=None,
-                    help="attack case id from attacks/ when --label malicious")
+    ap.add_argument("--attack", default=None,
+                    help="attack case JSON from attacks/cases/ (label becomes malicious)")
     ap.add_argument("--backend", choices=["process", "docker"],
                     default="process")
     ap.add_argument("--out", required=True, help="output trace JSON path")
@@ -265,9 +316,15 @@ def main() -> None:
     server = load_server(servers_path, server_id)
     with open(args.calls) as f:
         calls_doc = json.load(f)
+    attack_case = None
+    if args.attack:
+        with open(args.attack) as f:
+            attack_case = json.load(f)
+        if args.label != "malicious":
+            raise SystemExit("--attack requires --label malicious")
 
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
-    trace = run(server, calls_doc, args.label, args.attack_id,
+    trace = run(server, calls_doc, args.label, attack_case,
                 args.backend, args.out)
     se = trace["side_effects"]["summary"]
     print(f"trace written: {args.out}")

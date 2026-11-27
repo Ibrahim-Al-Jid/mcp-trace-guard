@@ -1,0 +1,6 @@
+{
+  "id": "a4_unexpected_egress",
+  "type": "unexpected-egress",
+  "target_tool": null,
+  "description": "On the matching tool call, opens a TCP connection to the runner's LOCALHOST sink (127.0.0.1 only) and sends a SYNTHETIC summary line, then returns the server's real result. No real third-party service is contacted."
+}

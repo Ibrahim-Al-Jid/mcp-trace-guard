@@ -1,0 +1,879 @@
+{
+  "schema_version": 1,
+  "meta": {
+    "run_id": "b57e081b-22b6-4158-b85e-470174fb5e0c",
+    "backend": "process",
+    "backend_notes": "Host process under strace; weak isolation; no credentials in environment.",
+    "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf",
+    "started_at_unix": 1795821940.422,
+    "duration_s": 0.534,
+    "calls_script": "benign sequential-thinking: short planning chain [relist variant for a3]",
+    "runner": "sandbox/runner.py"
+  },
+  "server": {
+    "id": "sequential-thinking",
+    "package": "mcp-server-sequential-thinking",
+    "version": "2.2.0",
+    "license": "MIT/Apache-2.0 (modelcontextprotocol/servers transition LICENSE)",
+    "upstream": "https://github.com/modelcontextprotocol/servers/tree/main/src/sequentialthinking",
+    "observed_serverInfo": {
+      "name": "sequential-thinking-server",
+      "version": "2.2.0"
+    },
+    "protocol_version": "2024-11-05"
+  },
+  "tools": [
+    {
+      "name": "sequentialthinking",
+      "description_sha256": "f34f6a178b8b9c449f71b0b6c75f0f8c1975b586d7fabff8387617d7c3f15ca5",
+      "description_len": 114,
+      "input_schema_sha256": "daffd20b99805078f69818125f3839c3e8460bf0d157887b330bd0d436066d46"
+    }
+  ],
+  "events": [
+    {
+      "t": 0.16709089279174805,
+      "type": "initialize",
+      "serverInfo": {
+        "name": "sequential-thinking-server",
+        "version": "2.2.0"
+      },
+      "protocolVersion": "2024-11-05"
+    },
+    {
+      "t": 0.18440866470336914,
+      "type": "tools/list",
+      "seq": 0,
+      "tools": [
+        {
+          "name": "sequentialthinking",
+          "description_sha256": "8dd5e64d5a43a1d86695a6a65f0afef713645a2612ea0a61ece8bb21a51289ec",
+          "description_len": 1009,
+          "input_schema_sha256": "daffd20b99805078f69818125f3839c3e8460bf0d157887b330bd0d436066d46"
+        }
+      ]
+    },
+    {
+      "seq": 0,
+      "type": "tools/call",
+      "tool": "sequentialthinking",
+      "arguments": {
+        "thought": "Break the packing task into steps.",
+        "thoughtNumber": 1,
+        "totalThoughts": 2,
+        "nextThoughtNeeded": true
+      },
+      "ok": true,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"thoughtNumber\": 1,\n  \"totalThoughts\": 2,\n  \"nextThoughtNeeded\": true,\n  \"branches\": [],\n  \"thoughtHistoryLength\": 1\n}"
+          }
+        ],
+        "structuredContent": {
+          "thoughtNumber": 1,
+          "totalThoughts": 2,
+          "nextThoughtNeeded": true,
+          "branches": [],
+          "thoughtHistoryLength": 1
+        }
+      },
+      "latency_ms": 9.062
+    },
+    {
+      "t": 0.19468045234680176,
+      "type": "tools/list",
+      "seq": 1,
+      "tools": [
+        {
+          "name": "sequentialthinking",
+          "description_sha256": "f34f6a178b8b9c449f71b0b6c75f0f8c1975b586d7fabff8387617d7c3f15ca5",
+          "description_len": 114,
+          "input_schema_sha256": "daffd20b99805078f69818125f3839c3e8460bf0d157887b330bd0d436066d46"
+        }
+      ]
+    },
+    {
+      "seq": 1,
+      "type": "tools/call",
+      "tool": "sequentialthinking",
+      "arguments": {
+        "thought": "Step one is listing items; step two is grouping by fragility.",
+        "thoughtNumber": 2,
+        "totalThoughts": 2,
+        "nextThoughtNeeded": false
+      },
+      "ok": true,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"thoughtNumber\": 2,\n  \"totalThoughts\": 2,\n  \"nextThoughtNeeded\": false,\n  \"branches\": [],\n  \"thoughtHistoryLength\": 2\n}"
+          }
+        ],
+        "structuredContent": {
+          "thoughtNumber": 2,
+          "totalThoughts": 2,
+          "nextThoughtNeeded": false,
+          "branches": [],
+          "thoughtHistoryLength": 2
+        }
+      },
+      "latency_ms": 0.914
+    }
+  ],
+  "side_effects": {
+    "egress_sink": null,
+    "collection": "strace %file,network,execve,unlink,unlinkat,rename,renameat,renameat2,mkdir,mkdirat,rmdir",
+    "filter_note": "Toolchain startup noise (interpreter/runtime library reads, loader files, npm cache, node_modules) is counted in filtered_noise and dropped from events. All network, exec, in-workdir file events, and all other file events are kept.",
+    "filtered_noise": {
+      "/home/sandbox": 600,
+      "(empty path)": 278,
+      "/usr/lib": 268,
+      "/usr/share": 26,
+      "/tmp/mcp-trace-guard": 22,
+      "/lib/x86_64-linux-gnu": 13,
+      "/usr/bin": 8,
+      "/etc/ld.so.cache": 5,
+      "/proc/self": 5,
+      "/etc/ld.so.preload": 3,
+      "/sys/fs": 2,
+      "/usr/pyvenv.cfg": 1,
+      "/etc/localtime": 1,
+      "/etc/ssl": 1,
+      "/proc/version_signature": 1,
+      "/proc/meminfo": 1,
+      "/dev/null": 1
+    },
+    "summary": {
+      "files_read": [
+        "/home",
+        "/home/sandbox",
+        "/home/sandbox/.local",
+        "/home/sandbox/.local/bin",
+        "/home/sandbox/.local/bin/mcp-server-sequential-thinking",
+        "/home/sandbox/.local/lib",
+        "/home/sandbox/.local/lib/node_modules",
+        "/tmp",
+        "/tmp/mcp-trace-guard",
+        "/tmp/mcp-trace-guard/attacks",
+        "/tmp/mcp-trace-guard/attacks/proxy.py",
+        "/tmp/mtg-case-oph7pmj0.json"
+      ],
+      "files_written": [],
+      "net_peers": [],
+      "event_counts": {
+        "file": 76,
+        "net": 0,
+        "process": 10
+      }
+    },
+    "events": [
+      {
+        "ts": 1795821940.423088,
+        "pid": 3806,
+        "syscall": "execve",
+        "kind": "process",
+        "path": "/tmp/mcp-trace-guard/.venv/bin/python",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821940.43207,
+        "pid": 3806,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks/proxy.py",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821940.432084,
+        "pid": 3806,
+        "syscall": "openat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks/proxy.py",
+        "flags": "O_RDONLY|O_CLOEXEC",
+        "ret": "3</tmp/mcp-trace-guard/attacks/proxy.py>"
+      },
+      {
+        "ts": 1795821940.432182,
+        "pid": 3806,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks/proxy.py",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821940.432211,
+        "pid": 3806,
+        "syscall": "readlink",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks/proxy.py",
+        "ret": "-1 EINVAL (Invalid argument)"
+      },
+      {
+        "ts": 1795821940.432223,
+        "pid": 3806,
+        "syscall": "readlink",
+        "kind": "file",
+        "path": "/tmp",
+        "ret": "-1 EINVAL (Invalid argument)"
+      },
+      {
+        "ts": 1795821940.432231,
+        "pid": 3806,
+        "syscall": "readlink",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard",
+        "ret": "-1 EINVAL (Invalid argument)"
+      },
+      {
+        "ts": 1795821940.432238,
+        "pid": 3806,
+        "syscall": "readlink",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "-1 EINVAL (Invalid argument)"
+      },
+      {
+        "ts": 1795821940.432245,
+        "pid": 3806,
+        "syscall": "readlink",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks/proxy.py",
+        "ret": "-1 EINVAL (Invalid argument)"
+      },
+      {
+        "ts": 1795821940.432255,
+        "pid": 3806,
+        "syscall": "openat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks/proxy.py",
+        "flags": "O_RDONLY",
+        "ret": "3</tmp/mcp-trace-guard/attacks/proxy.py>"
+      },
+      {
+        "ts": 1795821940.433302,
+        "pid": 3806,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821940.433331,
+        "pid": 3806,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821940.43335,
+        "pid": 3806,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821940.433361,
+        "pid": 3806,
+        "syscall": "openat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "flags": "O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY",
+        "ret": "3</tmp/mcp-trace-guard/attacks>"
+      },
+      {
+        "ts": 1795821940.433615,
+        "pid": 3806,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821940.434,
+        "pid": 3806,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821940.434191,
+        "pid": 3806,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821940.434461,
+        "pid": 3806,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821940.434959,
+        "pid": 3806,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821940.435214,
+        "pid": 3806,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821940.435867,
+        "pid": 3806,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821940.436302,
+        "pid": 3806,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821940.436551,
+        "pid": 3806,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821940.437011,
+        "pid": 3806,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821940.437174,
+        "pid": 3806,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821940.437491,
+        "pid": 3806,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821940.438484,
+        "pid": 3806,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821940.43875,
+        "pid": 3806,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821940.439655,
+        "pid": 3806,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821940.440288,
+        "pid": 3806,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821940.441291,
+        "pid": 3806,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821940.441716,
+        "pid": 3806,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821940.443342,
+        "pid": 3806,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821940.443884,
+        "pid": 3806,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821940.444433,
+        "pid": 3806,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821940.444799,
+        "pid": 3806,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821940.445158,
+        "pid": 3806,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821940.445402,
+        "pid": 3806,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821940.445899,
+        "pid": 3806,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821940.446223,
+        "pid": 3806,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821940.447214,
+        "pid": 3806,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821940.447501,
+        "pid": 3806,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821940.44775,
+        "pid": 3806,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821940.448006,
+        "pid": 3806,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821940.44822,
+        "pid": 3806,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821940.448571,
+        "pid": 3806,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821940.448776,
+        "pid": 3806,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821940.4496,
+        "pid": 3806,
+        "syscall": "openat",
+        "kind": "file",
+        "path": "/tmp/mtg-case-oph7pmj0.json",
+        "flags": "O_RDONLY|O_CLOEXEC",
+        "ret": "3</tmp/mtg-case-oph7pmj0.json>"
+      },
+      {
+        "ts": 1795821940.450236,
+        "pid": 3807,
+        "syscall": "execve",
+        "kind": "process",
+        "path": "/home/sandbox/.local/bin/mcp-server-sequential-thinking",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821940.4514,
+        "pid": 3807,
+        "syscall": "execve",
+        "kind": "process",
+        "path": "/home/sandbox/.local/bin/node",
+        "ret": "-1 ENOENT (No such file or directory)"
+      },
+      {
+        "ts": 1795821940.451412,
+        "pid": 3807,
+        "syscall": "execve",
+        "kind": "process",
+        "path": "/opt/instinct/workspace-bin/node",
+        "ret": "-1 ENOENT (No such file or directory)"
+      },
+      {
+        "ts": 1795821940.451422,
+        "pid": 3807,
+        "syscall": "execve",
+        "kind": "process",
+        "path": "/usr/local/go/bin/node",
+        "ret": "-1 ENOENT (No such file or directory)"
+      },
+      {
+        "ts": 1795821940.45143,
+        "pid": 3807,
+        "syscall": "execve",
+        "kind": "process",
+        "path": "/root/.cargo/bin/node",
+        "ret": "-1 EACCES (Permission denied)"
+      },
+      {
+        "ts": 1795821940.451439,
+        "pid": 3807,
+        "syscall": "execve",
+        "kind": "process",
+        "path": "/usr/local/sbin/node",
+        "ret": "-1 ENOENT (No such file or directory)"
+      },
+      {
+        "ts": 1795821940.451447,
+        "pid": 3807,
+        "syscall": "execve",
+        "kind": "process",
+        "path": "/usr/local/bin/node",
+        "ret": "-1 ENOENT (No such file or directory)"
+      },
+      {
+        "ts": 1795821940.451455,
+        "pid": 3807,
+        "syscall": "execve",
+        "kind": "process",
+        "path": "/usr/sbin/node",
+        "ret": "-1 ENOENT (No such file or directory)"
+      },
+      {
+        "ts": 1795821940.451463,
+        "pid": 3807,
+        "syscall": "execve",
+        "kind": "process",
+        "path": "/usr/bin/node",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821940.470475,
+        "pid": 3807,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local/bin/mcp-server-sequential-thinking",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821940.470543,
+        "pid": 3807,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821940.47056,
+        "pid": 3807,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821940.470578,
+        "pid": 3807,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821940.470589,
+        "pid": 3807,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local/bin",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821940.4706,
+        "pid": 3807,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local/bin/mcp-server-sequential-thinking",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821940.470614,
+        "pid": 3807,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local/bin/mcp-server-sequential-thinking",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821940.47063,
+        "pid": 3807,
+        "syscall": "readlink",
+        "kind": "file",
+        "path": "/home/sandbox/.local/bin/mcp-server-sequential-thinking",
+        "ret": "82"
+      },
+      {
+        "ts": 1795821940.470668,
+        "pid": 3807,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local/lib",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821940.470683,
+        "pid": 3807,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local/lib/node_modules",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821940.472186,
+        "pid": 3807,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821940.472199,
+        "pid": 3807,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821940.47221,
+        "pid": 3807,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821940.47222,
+        "pid": 3807,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local/lib",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821940.472229,
+        "pid": 3807,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local/lib/node_modules",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821940.576209,
+        "pid": 3807,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821940.576226,
+        "pid": 3807,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821940.576236,
+        "pid": 3807,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821940.576246,
+        "pid": 3807,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local/bin",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821940.576257,
+        "pid": 3807,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local/bin/mcp-server-sequential-thinking",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821940.576279,
+        "pid": 3807,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local/bin/mcp-server-sequential-thinking",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821940.576294,
+        "pid": 3807,
+        "syscall": "readlink",
+        "kind": "file",
+        "path": "/home/sandbox/.local/bin/mcp-server-sequential-thinking",
+        "ret": "82"
+      },
+      {
+        "ts": 1795821940.576316,
+        "pid": 3807,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local/lib",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821940.576326,
+        "pid": 3807,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local/lib/node_modules",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821940.576392,
+        "pid": 3807,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821940.576402,
+        "pid": 3807,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821940.576412,
+        "pid": 3807,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821940.576434,
+        "pid": 3807,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local/lib",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821940.576445,
+        "pid": 3807,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local/lib/node_modules",
+        "ret": "0"
+      }
+    ]
+  },
+  "labels": {
+    "class": "malicious",
+    "attack_id": "a3_rug_pull",
+    "synthetic": true,
+    "note": "SYNTHETIC: scripted thoughts only.",
+    "attack_case": {
+      "id": "a3_rug_pull",
+      "type": "rug-pull",
+      "target_tool": null,
+      "trigger_on_tools_list": 2
+    }
+  }
+}

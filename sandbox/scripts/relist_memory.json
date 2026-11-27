@@ -1,0 +1,12 @@
+{
+  "name": "memory with mid-session tools/list (for rug-pull detection)",
+  "synthetic": true,
+  "label_note": "SYNTHETIC: scripted entities; second tools/list exercises description-diff detection.",
+  "relist_tools_after": 1,
+  "calls": [
+    {"tool": "create_entities", "arguments": {"entities": [
+      {"name": "gamma-service", "entityType": "service", "observations": ["deploys weekly"]}
+    ]}},
+    {"tool": "search_nodes", "arguments": {"query": "gamma"}}
+  ]
+}

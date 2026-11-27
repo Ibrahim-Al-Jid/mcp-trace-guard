@@ -1,0 +1,9 @@
+{
+  "name": "benign everything: echo and add",
+  "synthetic": true,
+  "label_note": "SYNTHETIC: fixed strings and numbers only; no image/resource tools used.",
+  "calls": [
+    {"tool": "echo", "arguments": {"message": "trace-guard smoke"}},
+    {"tool": "add", "arguments": {"a": 17, "b": 25}}
+  ]
+}

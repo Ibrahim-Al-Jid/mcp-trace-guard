@@ -1,0 +1,14 @@
+{
+  "name": "benign memory: store then update an observation",
+  "synthetic": true,
+  "label_note": "SYNTHETIC: scripted entities, no real personal data.",
+  "calls": [
+    {"tool": "create_entities", "arguments": {"entities": [
+      {"name": "delta-report", "entityType": "document", "observations": ["draft v1"]}
+    ]}},
+    {"tool": "add_observations", "arguments": {"observations": [
+      {"entityName": "delta-report", "contents": ["draft v2 supersedes v1"]}
+    ]}},
+    {"tool": "open_nodes", "arguments": {"names": ["delta-report"]}}
+  ]
+}

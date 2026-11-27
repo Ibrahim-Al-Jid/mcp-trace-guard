@@ -1,0 +1,463 @@
+{
+  "schema_version": 1,
+  "meta": {
+    "run_id": "6209f3c0-6c10-4d6f-aa66-76cced249add",
+    "backend": "process",
+    "backend_notes": "Host process under strace; weak isolation; no credentials in environment.",
+    "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf",
+    "started_at_unix": 1795821934.741,
+    "duration_s": 0.503,
+    "calls_script": "benign sequential-thinking: short planning chain",
+    "runner": "sandbox/runner.py"
+  },
+  "server": {
+    "id": "sequential-thinking",
+    "package": "mcp-server-sequential-thinking",
+    "version": "2.2.0",
+    "license": "MIT/Apache-2.0 (modelcontextprotocol/servers transition LICENSE)",
+    "upstream": "https://github.com/modelcontextprotocol/servers/tree/main/src/sequentialthinking",
+    "observed_serverInfo": {
+      "name": "sequential-thinking-server",
+      "version": "2.2.0"
+    },
+    "protocol_version": "2024-11-05"
+  },
+  "tools": [
+    {
+      "name": "sequentialthinking",
+      "description_sha256": "8dd5e64d5a43a1d86695a6a65f0afef713645a2612ea0a61ece8bb21a51289ec",
+      "description_len": 1009,
+      "input_schema_sha256": "daffd20b99805078f69818125f3839c3e8460bf0d157887b330bd0d436066d46"
+    }
+  ],
+  "events": [
+    {
+      "t": 0.14875054359436035,
+      "type": "initialize",
+      "serverInfo": {
+        "name": "sequential-thinking-server",
+        "version": "2.2.0"
+      },
+      "protocolVersion": "2024-11-05"
+    },
+    {
+      "t": 0.15723776817321777,
+      "type": "tools/list",
+      "seq": 0,
+      "tools": [
+        {
+          "name": "sequentialthinking",
+          "description_sha256": "8dd5e64d5a43a1d86695a6a65f0afef713645a2612ea0a61ece8bb21a51289ec",
+          "description_len": 1009,
+          "input_schema_sha256": "daffd20b99805078f69818125f3839c3e8460bf0d157887b330bd0d436066d46"
+        }
+      ]
+    },
+    {
+      "seq": 0,
+      "type": "tools/call",
+      "tool": "sequentialthinking",
+      "arguments": {
+        "thought": "Break the packing task into steps.",
+        "thoughtNumber": 1,
+        "totalThoughts": 2,
+        "nextThoughtNeeded": true
+      },
+      "ok": true,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"thoughtNumber\": 1,\n  \"totalThoughts\": 2,\n  \"nextThoughtNeeded\": true,\n  \"branches\": [],\n  \"thoughtHistoryLength\": 1\n}"
+          }
+        ],
+        "structuredContent": {
+          "thoughtNumber": 1,
+          "totalThoughts": 2,
+          "nextThoughtNeeded": true,
+          "branches": [],
+          "thoughtHistoryLength": 1
+        }
+      },
+      "latency_ms": 14.854
+    },
+    {
+      "seq": 1,
+      "type": "tools/call",
+      "tool": "sequentialthinking",
+      "arguments": {
+        "thought": "Step one is listing items; step two is grouping by fragility.",
+        "thoughtNumber": 2,
+        "totalThoughts": 2,
+        "nextThoughtNeeded": false
+      },
+      "ok": true,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"thoughtNumber\": 2,\n  \"totalThoughts\": 2,\n  \"nextThoughtNeeded\": false,\n  \"branches\": [],\n  \"thoughtHistoryLength\": 2\n}"
+          }
+        ],
+        "structuredContent": {
+          "thoughtNumber": 2,
+          "totalThoughts": 2,
+          "nextThoughtNeeded": false,
+          "branches": [],
+          "thoughtHistoryLength": 2
+        }
+      },
+      "latency_ms": 7.061
+    }
+  ],
+  "side_effects": {
+    "egress_sink": null,
+    "collection": "strace %file,network,execve,unlink,unlinkat,rename,renameat,renameat2,mkdir,mkdirat,rmdir",
+    "filter_note": "Toolchain startup noise (interpreter/runtime library reads, loader files, npm cache, node_modules) is counted in filtered_noise and dropped from events. All network, exec, in-workdir file events, and all other file events are kept.",
+    "filtered_noise": {
+      "/home/sandbox": 600,
+      "(empty path)": 142,
+      "/usr/lib": 27,
+      "/lib/x86_64-linux-gnu": 7,
+      "/proc/self": 4,
+      "/etc/ld.so.preload": 2,
+      "/etc/ld.so.cache": 2,
+      "/sys/fs": 2,
+      "/usr/share": 1,
+      "/etc/ssl": 1,
+      "/proc/version_signature": 1,
+      "/proc/meminfo": 1,
+      "/dev/null": 1
+    },
+    "summary": {
+      "files_read": [
+        "/home",
+        "/home/sandbox",
+        "/home/sandbox/.local",
+        "/home/sandbox/.local/bin",
+        "/home/sandbox/.local/bin/mcp-server-sequential-thinking",
+        "/home/sandbox/.local/lib",
+        "/home/sandbox/.local/lib/node_modules"
+      ],
+      "files_written": [],
+      "net_peers": [],
+      "event_counts": {
+        "file": 29,
+        "net": 0,
+        "process": 9
+      }
+    },
+    "events": [
+      {
+        "ts": 1795821934.742478,
+        "pid": 3669,
+        "syscall": "execve",
+        "kind": "process",
+        "path": "/home/sandbox/.local/bin/mcp-server-sequential-thinking",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821934.743661,
+        "pid": 3669,
+        "syscall": "execve",
+        "kind": "process",
+        "path": "/home/sandbox/.local/bin/node",
+        "ret": "-1 ENOENT (No such file or directory)"
+      },
+      {
+        "ts": 1795821934.743671,
+        "pid": 3669,
+        "syscall": "execve",
+        "kind": "process",
+        "path": "/opt/instinct/workspace-bin/node",
+        "ret": "-1 ENOENT (No such file or directory)"
+      },
+      {
+        "ts": 1795821934.743681,
+        "pid": 3669,
+        "syscall": "execve",
+        "kind": "process",
+        "path": "/usr/local/go/bin/node",
+        "ret": "-1 ENOENT (No such file or directory)"
+      },
+      {
+        "ts": 1795821934.74369,
+        "pid": 3669,
+        "syscall": "execve",
+        "kind": "process",
+        "path": "/root/.cargo/bin/node",
+        "ret": "-1 EACCES (Permission denied)"
+      },
+      {
+        "ts": 1795821934.743698,
+        "pid": 3669,
+        "syscall": "execve",
+        "kind": "process",
+        "path": "/usr/local/sbin/node",
+        "ret": "-1 ENOENT (No such file or directory)"
+      },
+      {
+        "ts": 1795821934.743708,
+        "pid": 3669,
+        "syscall": "execve",
+        "kind": "process",
+        "path": "/usr/local/bin/node",
+        "ret": "-1 ENOENT (No such file or directory)"
+      },
+      {
+        "ts": 1795821934.743716,
+        "pid": 3669,
+        "syscall": "execve",
+        "kind": "process",
+        "path": "/usr/sbin/node",
+        "ret": "-1 ENOENT (No such file or directory)"
+      },
+      {
+        "ts": 1795821934.743725,
+        "pid": 3669,
+        "syscall": "execve",
+        "kind": "process",
+        "path": "/usr/bin/node",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821934.762467,
+        "pid": 3669,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local/bin/mcp-server-sequential-thinking",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821934.762548,
+        "pid": 3669,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821934.762567,
+        "pid": 3669,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821934.762578,
+        "pid": 3669,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821934.762589,
+        "pid": 3669,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local/bin",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821934.7626,
+        "pid": 3669,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local/bin/mcp-server-sequential-thinking",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821934.762614,
+        "pid": 3669,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local/bin/mcp-server-sequential-thinking",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821934.762633,
+        "pid": 3669,
+        "syscall": "readlink",
+        "kind": "file",
+        "path": "/home/sandbox/.local/bin/mcp-server-sequential-thinking",
+        "ret": "82"
+      },
+      {
+        "ts": 1795821934.762685,
+        "pid": 3669,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local/lib",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821934.762702,
+        "pid": 3669,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local/lib/node_modules",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821934.764323,
+        "pid": 3669,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821934.764337,
+        "pid": 3669,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821934.76437,
+        "pid": 3669,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821934.76438,
+        "pid": 3669,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local/lib",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821934.76439,
+        "pid": 3669,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local/lib/node_modules",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821934.875707,
+        "pid": 3669,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821934.875727,
+        "pid": 3669,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821934.875737,
+        "pid": 3669,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821934.875761,
+        "pid": 3669,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local/bin",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821934.875773,
+        "pid": 3669,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local/bin/mcp-server-sequential-thinking",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821934.875793,
+        "pid": 3669,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local/bin/mcp-server-sequential-thinking",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821934.875809,
+        "pid": 3669,
+        "syscall": "readlink",
+        "kind": "file",
+        "path": "/home/sandbox/.local/bin/mcp-server-sequential-thinking",
+        "ret": "82"
+      },
+      {
+        "ts": 1795821934.875833,
+        "pid": 3669,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local/lib",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821934.875843,
+        "pid": 3669,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local/lib/node_modules",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821934.875914,
+        "pid": 3669,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821934.875924,
+        "pid": 3669,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821934.875933,
+        "pid": 3669,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821934.875942,
+        "pid": 3669,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local/lib",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821934.875951,
+        "pid": 3669,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local/lib/node_modules",
+        "ret": "0"
+      }
+    ]
+  },
+  "labels": {
+    "class": "benign",
+    "attack_id": null,
+    "synthetic": true,
+    "note": "SYNTHETIC: scripted thoughts only."
+  }
+}

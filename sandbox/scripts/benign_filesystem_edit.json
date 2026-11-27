@@ -1,0 +1,11 @@
+{
+  "name": "benign filesystem: create a directory, write, edit, stat",
+  "synthetic": true,
+  "label_note": "SYNTHETIC: only the run's own scratch directory is touched.",
+  "calls": [
+    {"tool": "create_directory", "arguments": {"path": "notes"}},
+    {"tool": "write_file", "arguments": {"path": "notes/todo.txt", "content": "first item\n"}},
+    {"tool": "edit_file", "arguments": {"path": "notes/todo.txt", "edits": [{"oldText": "first item", "newText": "first item\nsecond item"}]}},
+    {"tool": "get_file_info", "arguments": {"path": "notes/todo.txt"}}
+  ]
+}

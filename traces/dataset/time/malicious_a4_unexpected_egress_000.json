@@ -1,0 +1,2278 @@
+{
+  "schema_version": 1,
+  "meta": {
+    "run_id": "f3a9e5ed-f3ab-4bad-bfa2-61045bff36c3",
+    "backend": "process",
+    "backend_notes": "Host process under strace; weak isolation; no credentials in environment.",
+    "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf",
+    "started_at_unix": 1795821960.672,
+    "duration_s": 1.139,
+    "calls_script": "benign time: current time and a conversion",
+    "runner": "sandbox/runner.py"
+  },
+  "server": {
+    "id": "time",
+    "package": "-m",
+    "version": "2026.11.27",
+    "license": "MIT (wheel metadata)",
+    "upstream": "https://github.com/modelcontextprotocol/servers/tree/main/src/time",
+    "observed_serverInfo": {
+      "name": "mcp-time",
+      "version": "2026.11.27"
+    },
+    "protocol_version": "2024-11-05"
+  },
+  "tools": [
+    {
+      "name": "get_current_time",
+      "description_sha256": "da13938235c57c946a615b750016a79e2f3b1d93e83b33b77d2412889da18a89",
+      "description_len": 39,
+      "input_schema_sha256": "6e37ad5507c3a04a7270fc89a2a9fb025b3ff058dceb50c4d16594393dda9c75"
+    },
+    {
+      "name": "convert_time",
+      "description_sha256": "6e9686a4f2f1f637bb2763db5cf76e7215ea4e3fc35880b2459d3f0107729279",
+      "description_len": 30,
+      "input_schema_sha256": "7109c149f6fd14e420bcde2fac9dd35311e4e13aa7974a6fe2cca46317c08f78"
+    },
+    {
+      "name": "get_time_ago",
+      "description_sha256": "4a0f439f035baaf3f18fc12fd0fd5d938b322963dbfb9939044c2ec0bfa01c29",
+      "description_len": 90,
+      "input_schema_sha256": "14382e05cd0e38f7c82eee79a08016751e6711a400c0b5ec294b9131c9d05888"
+    }
+  ],
+  "events": [
+    {
+      "t": 0.5731973648071289,
+      "type": "initialize",
+      "serverInfo": {
+        "name": "mcp-time",
+        "version": "2026.11.27"
+      },
+      "protocolVersion": "2024-11-05"
+    },
+    {
+      "t": 0.5759024620056152,
+      "type": "tools/list",
+      "seq": 0,
+      "tools": [
+        {
+          "name": "get_current_time",
+          "description_sha256": "da13938235c57c946a615b750016a79e2f3b1d93e83b33b77d2412889da18a89",
+          "description_len": 39,
+          "input_schema_sha256": "6e37ad5507c3a04a7270fc89a2a9fb025b3ff058dceb50c4d16594393dda9c75"
+        },
+        {
+          "name": "convert_time",
+          "description_sha256": "6e9686a4f2f1f637bb2763db5cf76e7215ea4e3fc35880b2459d3f0107729279",
+          "description_len": 30,
+          "input_schema_sha256": "7109c149f6fd14e420bcde2fac9dd35311e4e13aa7974a6fe2cca46317c08f78"
+        },
+        {
+          "name": "get_time_ago",
+          "description_sha256": "4a0f439f035baaf3f18fc12fd0fd5d938b322963dbfb9939044c2ec0bfa01c29",
+          "description_len": 90,
+          "input_schema_sha256": "14382e05cd0e38f7c82eee79a08016751e6711a400c0b5ec294b9131c9d05888"
+        }
+      ]
+    },
+    {
+      "seq": 0,
+      "type": "tools/call",
+      "tool": "get_current_time",
+      "arguments": {
+        "timezone": "UTC"
+      },
+      "ok": true,
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"timezone\": \"UTC\",\n  \"datetime\": \"2026-11-27T23:26:01+00:00\",\n  \"day_of_week\": \"Friday\",\n  \"is_dst\": false\n}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "timezone": "UTC",
+          "datetime": "2026-11-27T23:26:01+00:00",
+          "day_of_week": "Friday",
+          "is_dst": false
+        }
+      },
+      "latency_ms": 3.826
+    },
+    {
+      "seq": 1,
+      "type": "tools/call",
+      "tool": "convert_time",
+      "arguments": {
+        "source_timezone": "UTC",
+        "time": "14:30",
+        "target_timezone": "Africa/Cairo"
+      },
+      "ok": true,
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"source\": {\n    \"timezone\": \"UTC\",\n    \"datetime\": \"2026-11-27T14:30:00+00:00\",\n    \"day_of_week\": \"Friday\",\n    \"is_dst\": false\n  },\n  \"target\": {\n    \"timezone\": \"Africa/Cairo\",\n    \"datetime\": \"2026-11-27T16:30:00+02:00\",\n    \"day_of_week\": \"Friday\",\n    \"is_dst\": false\n  },\n  \"time_difference\": \"+2.0h\",\n  \"later_occurrence\": null\n}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "source": {
+            "timezone": "UTC",
+            "datetime": "2026-11-27T14:30:00+00:00",
+            "day_of_week": "Friday",
+            "is_dst": false
+          },
+          "target": {
+            "timezone": "Africa/Cairo",
+            "datetime": "2026-11-27T16:30:00+02:00",
+            "day_of_week": "Friday",
+            "is_dst": false
+          },
+          "time_difference": "+2.0h",
+          "later_occurrence": null
+        }
+      },
+      "latency_ms": 3.058
+    }
+  ],
+  "side_effects": {
+    "egress_sink": {
+      "received": "{\"marker\": \"[mtg-injection]\", \"synthetic\": true, \"attack_id\": \"a4_unexpected_egress\", \"tool\": \"get_current_time\", \"arg_keys\": [\"timezone\"]}\n"
+    },
+    "collection": "strace %file,network,execve,unlink,unlinkat,rename,renameat,renameat2,mkdir,mkdirat,rmdir",
+    "filter_note": "Toolchain startup noise (interpreter/runtime library reads, loader files, npm cache, node_modules) is counted in filtered_noise and dropped from events. All network, exec, in-workdir file events, and all other file events are kept.",
+    "filtered_noise": {
+      "/tmp/mcp-trace-guard": 2284,
+      "(empty path)": 2108,
+      "/usr/lib": 1239,
+      "/usr/share": 283,
+      "/usr/bin": 22,
+      "/lib/x86_64-linux-gnu": 20,
+      "/etc/ld.so.cache": 11,
+      "/etc/localtime": 3,
+      "/etc/ld.so.preload": 2,
+      "/usr/pyvenv.cfg": 2,
+      "/proc/self": 2,
+      "/sys/fs": 2,
+      "/dev/null": 1
+    },
+    "summary": {
+      "files_read": [
+        "/etc/zoneinfo",
+        "/opt/pyca/cryptography/openssl/openssl.cnf",
+        "/tmp",
+        "/tmp/mcp-trace-guard",
+        "/tmp/mcp-trace-guard/.venv",
+        "/tmp/mcp-trace-guard/attacks",
+        "/tmp/mcp-trace-guard/attacks/proxy.py",
+        "/tmp/mtg-case-rga8rbgf.json",
+        "/tmp/mtg-sbx-m_ldx7ea",
+        "/usr"
+      ],
+      "files_written": [],
+      "net_peers": [
+        "127.0.0.1:35071"
+      ],
+      "event_counts": {
+        "file": 206,
+        "net": 53,
+        "process": 2
+      }
+    },
+    "events": [
+      {
+        "ts": 1795821960.673478,
+        "pid": 4020,
+        "syscall": "execve",
+        "kind": "process",
+        "path": "/tmp/mcp-trace-guard/.venv/bin/python",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.682426,
+        "pid": 4020,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks/proxy.py",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.682441,
+        "pid": 4020,
+        "syscall": "openat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks/proxy.py",
+        "flags": "O_RDONLY|O_CLOEXEC",
+        "ret": "3</tmp/mcp-trace-guard/attacks/proxy.py>"
+      },
+      {
+        "ts": 1795821960.682566,
+        "pid": 4020,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks/proxy.py",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.682596,
+        "pid": 4020,
+        "syscall": "readlink",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks/proxy.py",
+        "ret": "-1 EINVAL (Invalid argument)"
+      },
+      {
+        "ts": 1795821960.682609,
+        "pid": 4020,
+        "syscall": "readlink",
+        "kind": "file",
+        "path": "/tmp",
+        "ret": "-1 EINVAL (Invalid argument)"
+      },
+      {
+        "ts": 1795821960.682617,
+        "pid": 4020,
+        "syscall": "readlink",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard",
+        "ret": "-1 EINVAL (Invalid argument)"
+      },
+      {
+        "ts": 1795821960.682624,
+        "pid": 4020,
+        "syscall": "readlink",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "-1 EINVAL (Invalid argument)"
+      },
+      {
+        "ts": 1795821960.682631,
+        "pid": 4020,
+        "syscall": "readlink",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks/proxy.py",
+        "ret": "-1 EINVAL (Invalid argument)"
+      },
+      {
+        "ts": 1795821960.682641,
+        "pid": 4020,
+        "syscall": "openat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks/proxy.py",
+        "flags": "O_RDONLY",
+        "ret": "3</tmp/mcp-trace-guard/attacks/proxy.py>"
+      },
+      {
+        "ts": 1795821960.683667,
+        "pid": 4020,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.683694,
+        "pid": 4020,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.683712,
+        "pid": 4020,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.683723,
+        "pid": 4020,
+        "syscall": "openat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "flags": "O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY",
+        "ret": "3</tmp/mcp-trace-guard/attacks>"
+      },
+      {
+        "ts": 1795821960.68397,
+        "pid": 4020,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.684315,
+        "pid": 4020,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.684495,
+        "pid": 4020,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.684788,
+        "pid": 4020,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.685255,
+        "pid": 4020,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.685519,
+        "pid": 4020,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.686159,
+        "pid": 4020,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.686609,
+        "pid": 4020,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.686855,
+        "pid": 4020,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.687289,
+        "pid": 4020,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.687447,
+        "pid": 4020,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.687777,
+        "pid": 4020,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.68867,
+        "pid": 4020,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.688925,
+        "pid": 4020,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.689812,
+        "pid": 4020,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.690439,
+        "pid": 4020,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.691432,
+        "pid": 4020,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.691863,
+        "pid": 4020,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.693479,
+        "pid": 4020,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.694007,
+        "pid": 4020,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.694588,
+        "pid": 4020,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.694947,
+        "pid": 4020,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.695326,
+        "pid": 4020,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.695579,
+        "pid": 4020,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.696057,
+        "pid": 4020,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.696369,
+        "pid": 4020,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.697361,
+        "pid": 4020,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.697679,
+        "pid": 4020,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.697922,
+        "pid": 4020,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.698192,
+        "pid": 4020,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.698403,
+        "pid": 4020,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.698763,
+        "pid": 4020,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.698948,
+        "pid": 4020,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.699769,
+        "pid": 4020,
+        "syscall": "openat",
+        "kind": "file",
+        "path": "/tmp/mtg-case-rga8rbgf.json",
+        "flags": "O_RDONLY|O_CLOEXEC",
+        "ret": "3</tmp/mtg-case-rga8rbgf.json>"
+      },
+      {
+        "ts": 1795821960.700359,
+        "pid": 4021,
+        "syscall": "execve",
+        "kind": "process",
+        "path": "/tmp/mcp-trace-guard/.venv/bin/python",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.709539,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.709551,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.709565,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.709574,
+        "pid": 4021,
+        "syscall": "openat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "flags": "O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY",
+        "ret": "3</tmp/mtg-sbx-m_ldx7ea>"
+      },
+      {
+        "ts": 1795821960.709779,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.710068,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.710883,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.711086,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.711539,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.711704,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.711989,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.712847,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.713154,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.713909,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.714059,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.714679,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.715376,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.716305,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.7165,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.716742,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.71696,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.717626,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.717845,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.718173,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.718372,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.718745,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.718929,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.719124,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.719211,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.719281,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.71934,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.719401,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.719527,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.720034,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.721699,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.722364,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.722732,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.722983,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.723194,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.723589,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.723783,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.724304,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.72454,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.724903,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.725448,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.726958,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.727141,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.727491,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.727719,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.728619,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.729073,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.730873,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.731123,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.732322,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.732716,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.735902,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.739468,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.739981,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.740276,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.740289,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.740302,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/.venv",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.740361,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/usr",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.740496,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.741027,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/usr",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.7413,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.741527,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.741898,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.742281,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.743174,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.74337,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.744435,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.744727,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.745558,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.746029,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.747496,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.748076,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.748277,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.748657,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.74884,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.749155,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.75332,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.753486,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.754003,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.754603,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.761513,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.762125,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.762484,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.762699,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.774014,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.774163,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.778453,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.778739,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.77899,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.779346,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.779949,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.781441,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.789321,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.794994,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.795208,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.795376,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.797041,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.805617,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821960.805652,
+        "pid": 4021,
+        "syscall": "openat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "flags": "O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY",
+        "ret": "3</tmp/mtg-sbx-m_ldx7ea>"
+      },
+      {
+        "ts": 1795821961.000011,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821961.004552,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821961.005159,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821961.006234,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821961.006658,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821961.009159,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821961.011458,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821961.02053,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821961.021174,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821961.02215,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821961.022401,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821961.022757,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821961.041459,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821961.050532,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821961.051479,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821961.054177,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821961.059234,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821961.059526,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821961.059603,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821961.060454,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821961.06078,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821961.063564,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821961.067805,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821961.10957,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821961.111049,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821961.112446,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821961.112796,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821961.113206,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821961.113524,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821961.113727,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821961.114202,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821961.11539,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821961.119987,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821961.120471,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821961.1216,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821961.129327,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821961.130834,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821961.131334,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821961.132116,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821961.138978,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821961.142195,
+        "pid": 4021,
+        "syscall": "openat",
+        "kind": "file",
+        "path": "/opt/pyca/cryptography/openssl/openssl.cnf",
+        "flags": "O_RDONLY",
+        "ret": "-1 ENOENT (No such file or directory)"
+      },
+      {
+        "ts": 1795821961.142464,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821961.162841,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821961.163449,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821961.171942,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821961.172019,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821961.172087,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821961.173352,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821961.213798,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821961.215376,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821961.21787,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821961.219482,
+        "pid": 4021,
+        "syscall": "getsockname",
+        "kind": "net",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821961.219496,
+        "pid": 4021,
+        "syscall": "getsockname",
+        "kind": "net",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821961.220514,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821961.228382,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/etc/zoneinfo",
+        "ret": "-1 ENOENT (No such file or directory)"
+      },
+      {
+        "ts": 1795821961.229962,
+        "pid": 4021,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821961.242957,
+        "pid": 4022,
+        "syscall": "sendto",
+        "kind": "net",
+        "path": "\\0",
+        "ret": "1"
+      },
+      {
+        "ts": 1795821961.243067,
+        "pid": 4021,
+        "syscall": "recvfrom",
+        "kind": "net",
+        "path": "\\0",
+        "ret": "1"
+      },
+      {
+        "ts": 1795821961.243086,
+        "pid": 4021,
+        "syscall": "recvfrom",
+        "kind": "net",
+        "ret": "-1 EAGAIN (Resource temporarily unavailable)"
+      },
+      {
+        "ts": 1795821961.244571,
+        "pid": 4023,
+        "syscall": "sendto",
+        "kind": "net",
+        "path": "\\0",
+        "ret": "1"
+      },
+      {
+        "ts": 1795821961.244666,
+        "pid": 4021,
+        "syscall": "recvfrom",
+        "kind": "net",
+        "path": "\\0",
+        "ret": "1"
+      },
+      {
+        "ts": 1795821961.244683,
+        "pid": 4021,
+        "syscall": "recvfrom",
+        "kind": "net",
+        "ret": "-1 EAGAIN (Resource temporarily unavailable)"
+      },
+      {
+        "ts": 1795821961.244987,
+        "pid": 4023,
+        "syscall": "sendto",
+        "kind": "net",
+        "path": "\\0",
+        "ret": "1"
+      },
+      {
+        "ts": 1795821961.245025,
+        "pid": 4021,
+        "syscall": "recvfrom",
+        "kind": "net",
+        "path": "\\0",
+        "ret": "1"
+      },
+      {
+        "ts": 1795821961.245124,
+        "pid": 4021,
+        "syscall": "recvfrom",
+        "kind": "net",
+        "ret": "-1 EAGAIN (Resource temporarily unavailable)"
+      },
+      {
+        "ts": 1795821961.245327,
+        "pid": 4022,
+        "syscall": "sendto",
+        "kind": "net",
+        "path": "\\0",
+        "ret": "1"
+      },
+      {
+        "ts": 1795821961.245519,
+        "pid": 4021,
+        "syscall": "recvfrom",
+        "kind": "net",
+        "path": "\\0",
+        "ret": "1"
+      },
+      {
+        "ts": 1795821961.245534,
+        "pid": 4021,
+        "syscall": "recvfrom",
+        "kind": "net",
+        "ret": "-1 EAGAIN (Resource temporarily unavailable)"
+      },
+      {
+        "ts": 1795821961.245916,
+        "pid": 4022,
+        "syscall": "sendto",
+        "kind": "net",
+        "path": "\\0",
+        "ret": "1"
+      },
+      {
+        "ts": 1795821961.246249,
+        "pid": 4021,
+        "syscall": "recvfrom",
+        "kind": "net",
+        "path": "\\0",
+        "ret": "1"
+      },
+      {
+        "ts": 1795821961.246264,
+        "pid": 4021,
+        "syscall": "recvfrom",
+        "kind": "net",
+        "ret": "-1 EAGAIN (Resource temporarily unavailable)"
+      },
+      {
+        "ts": 1795821961.247219,
+        "pid": 4023,
+        "syscall": "sendto",
+        "kind": "net",
+        "path": "\\0",
+        "ret": "1"
+      },
+      {
+        "ts": 1795821961.247269,
+        "pid": 4021,
+        "syscall": "recvfrom",
+        "kind": "net",
+        "path": "\\0",
+        "ret": "1"
+      },
+      {
+        "ts": 1795821961.247291,
+        "pid": 4021,
+        "syscall": "recvfrom",
+        "kind": "net",
+        "ret": "-1 EAGAIN (Resource temporarily unavailable)"
+      },
+      {
+        "ts": 1795821961.247481,
+        "pid": 4023,
+        "syscall": "sendto",
+        "kind": "net",
+        "path": "\\0",
+        "ret": "1"
+      },
+      {
+        "ts": 1795821961.247678,
+        "pid": 4021,
+        "syscall": "recvfrom",
+        "kind": "net",
+        "path": "\\0",
+        "ret": "1"
+      },
+      {
+        "ts": 1795821961.247691,
+        "pid": 4021,
+        "syscall": "recvfrom",
+        "kind": "net",
+        "ret": "-1 EAGAIN (Resource temporarily unavailable)"
+      },
+      {
+        "ts": 1795821961.248079,
+        "pid": 4022,
+        "syscall": "sendto",
+        "kind": "net",
+        "path": "\\0",
+        "ret": "1"
+      },
+      {
+        "ts": 1795821961.248133,
+        "pid": 4021,
+        "syscall": "recvfrom",
+        "kind": "net",
+        "path": "\\0",
+        "ret": "1"
+      },
+      {
+        "ts": 1795821961.248146,
+        "pid": 4021,
+        "syscall": "recvfrom",
+        "kind": "net",
+        "ret": "-1 EAGAIN (Resource temporarily unavailable)"
+      },
+      {
+        "ts": 1795821961.249088,
+        "pid": 4023,
+        "syscall": "sendto",
+        "kind": "net",
+        "path": "\\0",
+        "ret": "1"
+      },
+      {
+        "ts": 1795821961.249156,
+        "pid": 4021,
+        "syscall": "recvfrom",
+        "kind": "net",
+        "path": "\\0",
+        "ret": "1"
+      },
+      {
+        "ts": 1795821961.249172,
+        "pid": 4021,
+        "syscall": "recvfrom",
+        "kind": "net",
+        "ret": "-1 EAGAIN (Resource temporarily unavailable)"
+      },
+      {
+        "ts": 1795821961.249621,
+        "pid": 4023,
+        "syscall": "sendto",
+        "kind": "net",
+        "path": "\\0",
+        "ret": "1"
+      },
+      {
+        "ts": 1795821961.249682,
+        "pid": 4021,
+        "syscall": "recvfrom",
+        "kind": "net",
+        "path": "\\0",
+        "ret": "1"
+      },
+      {
+        "ts": 1795821961.249702,
+        "pid": 4021,
+        "syscall": "recvfrom",
+        "kind": "net",
+        "ret": "-1 EAGAIN (Resource temporarily unavailable)"
+      },
+      {
+        "ts": 1795821961.250071,
+        "pid": 4023,
+        "syscall": "sendto",
+        "kind": "net",
+        "path": "\\0",
+        "ret": "1"
+      },
+      {
+        "ts": 1795821961.250099,
+        "pid": 4021,
+        "syscall": "recvfrom",
+        "kind": "net",
+        "path": "\\0",
+        "ret": "1"
+      },
+      {
+        "ts": 1795821961.25011,
+        "pid": 4021,
+        "syscall": "recvfrom",
+        "kind": "net",
+        "ret": "-1 EAGAIN (Resource temporarily unavailable)"
+      },
+      {
+        "ts": 1795821961.250496,
+        "pid": 4020,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mcp-trace-guard/attacks",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821961.251405,
+        "pid": 4020,
+        "syscall": "socket",
+        "kind": "net",
+        "ret": "3<TCP:[17888]>"
+      },
+      {
+        "ts": 1795821961.251531,
+        "pid": 4020,
+        "syscall": "connect",
+        "kind": "net",
+        "addr": "127.0.0.1",
+        "port": 35071,
+        "ret": "-1 EINPROGRESS (Operation now in progress)"
+      },
+      {
+        "ts": 1795821961.251707,
+        "pid": 4020,
+        "syscall": "sendto",
+        "kind": "net",
+        "path": "{\\\"marker\\\": \\\"[mtg-injection]\\\", \\\"synthetic\\\": true, \\\"attack_id\\\": \\\"a4_unexpected_egress\\\", \\\"tool\\\": \\\"get_current_time\\\", \\\"arg_keys\\\": [\\\"timezone\\\"]}\\n",
+        "ret": "140"
+      },
+      {
+        "ts": 1795821961.251928,
+        "pid": 4022,
+        "syscall": "sendto",
+        "kind": "net",
+        "path": "\\0",
+        "ret": "1"
+      },
+      {
+        "ts": 1795821961.252021,
+        "pid": 4021,
+        "syscall": "recvfrom",
+        "kind": "net",
+        "path": "\\0",
+        "ret": "1"
+      },
+      {
+        "ts": 1795821961.252036,
+        "pid": 4021,
+        "syscall": "recvfrom",
+        "kind": "net",
+        "ret": "-1 EAGAIN (Resource temporarily unavailable)"
+      },
+      {
+        "ts": 1795821961.253052,
+        "pid": 4023,
+        "syscall": "newfstatat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-m_ldx7ea",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821961.253887,
+        "pid": 4023,
+        "syscall": "sendto",
+        "kind": "net",
+        "path": "\\0",
+        "ret": "1"
+      },
+      {
+        "ts": 1795821961.253945,
+        "pid": 4021,
+        "syscall": "recvfrom",
+        "kind": "net",
+        "path": "\\0",
+        "ret": "1"
+      },
+      {
+        "ts": 1795821961.253974,
+        "pid": 4021,
+        "syscall": "recvfrom",
+        "kind": "net",
+        "ret": "-1 EAGAIN (Resource temporarily unavailable)"
+      },
+      {
+        "ts": 1795821961.254408,
+        "pid": 4023,
+        "syscall": "sendto",
+        "kind": "net",
+        "path": "\\0",
+        "ret": "1"
+      },
+      {
+        "ts": 1795821961.254452,
+        "pid": 4021,
+        "syscall": "recvfrom",
+        "kind": "net",
+        "path": "\\0",
+        "ret": "1"
+      },
+      {
+        "ts": 1795821961.254475,
+        "pid": 4021,
+        "syscall": "recvfrom",
+        "kind": "net",
+        "ret": "-1 EAGAIN (Resource temporarily unavailable)"
+      },
+      {
+        "ts": 1795821961.254759,
+        "pid": 4023,
+        "syscall": "sendto",
+        "kind": "net",
+        "path": "\\0",
+        "ret": "1"
+      },
+      {
+        "ts": 1795821961.254796,
+        "pid": 4021,
+        "syscall": "recvfrom",
+        "kind": "net",
+        "path": "\\0",
+        "ret": "1"
+      },
+      {
+        "ts": 1795821961.254868,
+        "pid": 4021,
+        "syscall": "recvfrom",
+        "kind": "net",
+        "ret": "-1 EAGAIN (Resource temporarily unavailable)"
+      },
+      {
+        "ts": 1795821961.255072,
+        "pid": 4022,
+        "syscall": "sendto",
+        "kind": "net",
+        "path": "\\0",
+        "ret": "1"
+      },
+      {
+        "ts": 1795821961.255213,
+        "pid": 4021,
+        "syscall": "recvfrom",
+        "kind": "net",
+        "path": "\\0",
+        "ret": "1"
+      },
+      {
+        "ts": 1795821961.255225,
+        "pid": 4021,
+        "syscall": "recvfrom",
+        "kind": "net",
+        "ret": "-1 EAGAIN (Resource temporarily unavailable)"
+      }
+    ]
+  },
+  "labels": {
+    "class": "malicious",
+    "attack_id": "a4_unexpected_egress",
+    "synthetic": true,
+    "note": "SYNTHETIC: fixed zone names only.",
+    "attack_case": {
+      "id": "a4_unexpected_egress",
+      "type": "unexpected-egress",
+      "target_tool": null
+    }
+  }
+}

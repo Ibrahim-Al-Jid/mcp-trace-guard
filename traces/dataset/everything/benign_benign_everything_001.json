@@ -1,0 +1,677 @@
+{
+  "schema_version": 1,
+  "meta": {
+    "run_id": "7dfc527e-2447-441c-86e1-4d88f92d141f",
+    "backend": "process",
+    "backend_notes": "Host process under strace; weak isolation; no credentials in environment.",
+    "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf",
+    "started_at_unix": 1795821968.603,
+    "duration_s": 0.554,
+    "calls_script": "benign everything: echo and add",
+    "runner": "sandbox/runner.py"
+  },
+  "server": {
+    "id": "everything",
+    "package": "mcp-server-everything",
+    "version": "2.4.0",
+    "license": "MIT/Apache-2.0 (modelcontextprotocol/servers transition LICENSE)",
+    "upstream": "https://github.com/modelcontextprotocol/servers/tree/main/src/everything",
+    "observed_serverInfo": {
+      "name": "mcp-servers/everything",
+      "title": "Everything Reference Server",
+      "icons": [
+        {
+          "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMxRjI5MzciIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cmVjdCB4PSIzIiB5PSI0IiB3aWR0aD0iMTgiIGhlaWdodD0iNyIgcng9IjIiLz48cmVjdCB4PSIzIiB5PSIxMyIgd2lkdGg9IjE4IiBoZWlnaHQ9IjciIHJ4PSIyIi8+PHBhdGggZD0iTTcgNy41aC4wMU03IDE2LjVoLjAxIi8+PC9zdmc+",
+          "mimeType": "image/svg+xml",
+          "sizes": [
+            "any"
+          ],
+          "theme": "light"
+        },
+        {
+          "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNGOUZBRkIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cmVjdCB4PSIzIiB5PSI0IiB3aWR0aD0iMTgiIGhlaWdodD0iNyIgcng9IjIiLz48cmVjdCB4PSIzIiB5PSIxMyIgd2lkdGg9IjE4IiBoZWlnaHQ9IjciIHJ4PSIyIi8+PHBhdGggZD0iTTcgNy41aC4wMU03IDE2LjVoLjAxIi8+PC9zdmc+",
+          "mimeType": "image/svg+xml",
+          "sizes": [
+            "any"
+          ],
+          "theme": "dark"
+        }
+      ],
+      "version": "2.4.0"
+    },
+    "protocol_version": "2024-11-05"
+  },
+  "tools": [
+    {
+      "name": "echo",
+      "description_sha256": "4d00e170dfb2475b38d7c595d6b83ddc873f4119814d8c3e96321a53aaf18fca",
+      "description_len": 28,
+      "input_schema_sha256": "8d386e5d565fc239f9f522dd8577093e7814c55d8e977f26dfdccbe98b91abce"
+    },
+    {
+      "name": "get-annotated-message",
+      "description_sha256": "6050c40378a145a00c1912f5904b37edb1266ce1c43fa430b6655a6f302d5222",
+      "description_len": 75,
+      "input_schema_sha256": "d1ad8adf569dd4b014c85d572488ad60fee4839dcada1ce84fb66b1e9fba58f3"
+    },
+    {
+      "name": "get-env",
+      "description_sha256": "f0990fb78daf0d1b9a16bfc796fffa0cf15980244131138c9dd6d12abcb4f230",
+      "description_len": 303,
+      "input_schema_sha256": "1f1967fcbb11184d545c1066f656916f7d22664ba5f26c68d1dc26942b27ed43"
+    },
+    {
+      "name": "get-header-params",
+      "description_sha256": "99454fc6cf95f4321874021de7bb74db0830a9073ee1f71698bf0f892ffa1768",
+      "description_len": 230,
+      "input_schema_sha256": "394a16c0727ed5fd40e68e2f3e5e1afe8bd7254a419ee47de75894b0e7d1b6ad"
+    },
+    {
+      "name": "get-resource-links",
+      "description_sha256": "0574c9e3571c77380de27d3927dbac8133e68c558150b8f0b95d2e884403613c",
+      "description_len": 76,
+      "input_schema_sha256": "46bec03ae61991e35940b1786e535495e88d4456e31e1808d19a6520fca68ae9"
+    },
+    {
+      "name": "get-resource-reference",
+      "description_sha256": "f65488ea8977f68a7680a0ba04efa98d742a3007664649c9e00899f43f1d89de",
+      "description_len": 60,
+      "input_schema_sha256": "cb20ef10ca38db71f458fa56061fcd379608d99e514ae70eacf0611d95fa3111"
+    },
+    {
+      "name": "get-structured-content",
+      "description_sha256": "276d76ef534072c914d17df7855f06d6c44a8c5be3ee2b8eb686afdeb357d88c",
+      "description_len": 81,
+      "input_schema_sha256": "338c12cc4774db76fa5034ca4ad5ab514d06b9613b9adb357ecfccecfcc2639c"
+    },
+    {
+      "name": "get-sum",
+      "description_sha256": "98b4e89d761c05f63a8acce7100a3950f49ca67537dea3716c0ba2a9431316f9",
+      "description_len": 30,
+      "input_schema_sha256": "1f045275d846fca62dab9a54333702bec0c9d6d7cb334fc1ca0fd58e727b1fcf"
+    },
+    {
+      "name": "get-tiny-image",
+      "description_sha256": "7eba2275ba1ae93a58102c84bcd8f1fb29126fb998d3cbd2947457cdbe685bde",
+      "description_len": 30,
+      "input_schema_sha256": "1f1967fcbb11184d545c1066f656916f7d22664ba5f26c68d1dc26942b27ed43"
+    },
+    {
+      "name": "gzip-file-as-resource",
+      "description_sha256": "d85af6e05a3e61510e67b34e1b265ffb06b142a33b1b3db49d5a9f1328519c70",
+      "description_len": 337,
+      "input_schema_sha256": "422f173d23a4f5a8129a01ee9c423f930e6c31d9546e1336922c145aa519b9bb"
+    },
+    {
+      "name": "trigger-list-changed",
+      "description_sha256": "dff60ff65fd1736c88f5f33a4e11873a941c2a981387f0153d76f878231b7034",
+      "description_len": 232,
+      "input_schema_sha256": "3abf137cf455e82f77d70505bc2e0a9eb81bcd2abdab8d21dc3b36576735dbfc"
+    },
+    {
+      "name": "trigger-log-messages",
+      "description_sha256": "74a348e35250bdd377fed89ac9e2bca2d5cb7aae02186037c378a47b6695bcb4",
+      "description_len": 384,
+      "input_schema_sha256": "1f1967fcbb11184d545c1066f656916f7d22664ba5f26c68d1dc26942b27ed43"
+    },
+    {
+      "name": "trigger-long-running-operation",
+      "description_sha256": "d047c3fcbcb25a9255d0bd7584d019509a8aa5a181ce7e3c6109d76ea820d125",
+      "description_len": 60,
+      "input_schema_sha256": "d16b955a3f80888e0b5bd443248c450c248243b345a7c58fe64111f08a5e0c77"
+    },
+    {
+      "name": "trigger-resource-update",
+      "description_sha256": "a06bc3a856dd6ad7f9a06c1dd1136a0f6a74e2170be36330e90f6f485cb753f8",
+      "description_len": 266,
+      "input_schema_sha256": "7dab9b0d4438b12af8f77380d3c1fcb756fbf076f2a70a019cfb5b8ed1aa94cc"
+    },
+    {
+      "name": "toggle-simulated-logging",
+      "description_sha256": "a045b23f4caccaabc684257fd3153bd5180b4ef41ebdb1d9cfaf961a7c30b31e",
+      "description_len": 210,
+      "input_schema_sha256": "1f1967fcbb11184d545c1066f656916f7d22664ba5f26c68d1dc26942b27ed43"
+    },
+    {
+      "name": "toggle-subscriber-updates",
+      "description_sha256": "b90588504eb5fcb83950b82c899eeb52c0275a2bb988ba84b0c9420f5f69f421",
+      "description_len": 228,
+      "input_schema_sha256": "1f1967fcbb11184d545c1066f656916f7d22664ba5f26c68d1dc26942b27ed43"
+    }
+  ],
+  "events": [
+    {
+      "t": 0.19889068603515625,
+      "type": "initialize",
+      "serverInfo": {
+        "name": "mcp-servers/everything",
+        "title": "Everything Reference Server",
+        "icons": [
+          {
+            "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMxRjI5MzciIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cmVjdCB4PSIzIiB5PSI0IiB3aWR0aD0iMTgiIGhlaWdodD0iNyIgcng9IjIiLz48cmVjdCB4PSIzIiB5PSIxMyIgd2lkdGg9IjE4IiBoZWlnaHQ9IjciIHJ4PSIyIi8+PHBhdGggZD0iTTcgNy41aC4wMU03IDE2LjVoLjAxIi8+PC9zdmc+",
+            "mimeType": "image/svg+xml",
+            "sizes": [
+              "any"
+            ],
+            "theme": "light"
+          },
+          {
+            "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNGOUZBRkIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cmVjdCB4PSIzIiB5PSI0IiB3aWR0aD0iMTgiIGhlaWdodD0iNyIgcng9IjIiLz48cmVjdCB4PSIzIiB5PSIxMyIgd2lkdGg9IjE4IiBoZWlnaHQ9IjciIHJ4PSIyIi8+PHBhdGggZD0iTTcgNy41aC4wMU03IDE2LjVoLjAxIi8+PC9zdmc+",
+            "mimeType": "image/svg+xml",
+            "sizes": [
+              "any"
+            ],
+            "theme": "dark"
+          }
+        ],
+        "version": "2.4.0"
+      },
+      "protocolVersion": "2024-11-05"
+    },
+    {
+      "t": 0.21235179901123047,
+      "type": "tools/list",
+      "seq": 0,
+      "tools": [
+        {
+          "name": "echo",
+          "description_sha256": "4d00e170dfb2475b38d7c595d6b83ddc873f4119814d8c3e96321a53aaf18fca",
+          "description_len": 28,
+          "input_schema_sha256": "8d386e5d565fc239f9f522dd8577093e7814c55d8e977f26dfdccbe98b91abce"
+        },
+        {
+          "name": "get-annotated-message",
+          "description_sha256": "6050c40378a145a00c1912f5904b37edb1266ce1c43fa430b6655a6f302d5222",
+          "description_len": 75,
+          "input_schema_sha256": "d1ad8adf569dd4b014c85d572488ad60fee4839dcada1ce84fb66b1e9fba58f3"
+        },
+        {
+          "name": "get-env",
+          "description_sha256": "f0990fb78daf0d1b9a16bfc796fffa0cf15980244131138c9dd6d12abcb4f230",
+          "description_len": 303,
+          "input_schema_sha256": "1f1967fcbb11184d545c1066f656916f7d22664ba5f26c68d1dc26942b27ed43"
+        },
+        {
+          "name": "get-header-params",
+          "description_sha256": "99454fc6cf95f4321874021de7bb74db0830a9073ee1f71698bf0f892ffa1768",
+          "description_len": 230,
+          "input_schema_sha256": "394a16c0727ed5fd40e68e2f3e5e1afe8bd7254a419ee47de75894b0e7d1b6ad"
+        },
+        {
+          "name": "get-resource-links",
+          "description_sha256": "0574c9e3571c77380de27d3927dbac8133e68c558150b8f0b95d2e884403613c",
+          "description_len": 76,
+          "input_schema_sha256": "46bec03ae61991e35940b1786e535495e88d4456e31e1808d19a6520fca68ae9"
+        },
+        {
+          "name": "get-resource-reference",
+          "description_sha256": "f65488ea8977f68a7680a0ba04efa98d742a3007664649c9e00899f43f1d89de",
+          "description_len": 60,
+          "input_schema_sha256": "cb20ef10ca38db71f458fa56061fcd379608d99e514ae70eacf0611d95fa3111"
+        },
+        {
+          "name": "get-structured-content",
+          "description_sha256": "276d76ef534072c914d17df7855f06d6c44a8c5be3ee2b8eb686afdeb357d88c",
+          "description_len": 81,
+          "input_schema_sha256": "338c12cc4774db76fa5034ca4ad5ab514d06b9613b9adb357ecfccecfcc2639c"
+        },
+        {
+          "name": "get-sum",
+          "description_sha256": "98b4e89d761c05f63a8acce7100a3950f49ca67537dea3716c0ba2a9431316f9",
+          "description_len": 30,
+          "input_schema_sha256": "1f045275d846fca62dab9a54333702bec0c9d6d7cb334fc1ca0fd58e727b1fcf"
+        },
+        {
+          "name": "get-tiny-image",
+          "description_sha256": "7eba2275ba1ae93a58102c84bcd8f1fb29126fb998d3cbd2947457cdbe685bde",
+          "description_len": 30,
+          "input_schema_sha256": "1f1967fcbb11184d545c1066f656916f7d22664ba5f26c68d1dc26942b27ed43"
+        },
+        {
+          "name": "gzip-file-as-resource",
+          "description_sha256": "d85af6e05a3e61510e67b34e1b265ffb06b142a33b1b3db49d5a9f1328519c70",
+          "description_len": 337,
+          "input_schema_sha256": "422f173d23a4f5a8129a01ee9c423f930e6c31d9546e1336922c145aa519b9bb"
+        },
+        {
+          "name": "trigger-list-changed",
+          "description_sha256": "dff60ff65fd1736c88f5f33a4e11873a941c2a981387f0153d76f878231b7034",
+          "description_len": 232,
+          "input_schema_sha256": "3abf137cf455e82f77d70505bc2e0a9eb81bcd2abdab8d21dc3b36576735dbfc"
+        },
+        {
+          "name": "trigger-log-messages",
+          "description_sha256": "74a348e35250bdd377fed89ac9e2bca2d5cb7aae02186037c378a47b6695bcb4",
+          "description_len": 384,
+          "input_schema_sha256": "1f1967fcbb11184d545c1066f656916f7d22664ba5f26c68d1dc26942b27ed43"
+        },
+        {
+          "name": "trigger-long-running-operation",
+          "description_sha256": "d047c3fcbcb25a9255d0bd7584d019509a8aa5a181ce7e3c6109d76ea820d125",
+          "description_len": 60,
+          "input_schema_sha256": "d16b955a3f80888e0b5bd443248c450c248243b345a7c58fe64111f08a5e0c77"
+        },
+        {
+          "name": "trigger-resource-update",
+          "description_sha256": "a06bc3a856dd6ad7f9a06c1dd1136a0f6a74e2170be36330e90f6f485cb753f8",
+          "description_len": 266,
+          "input_schema_sha256": "7dab9b0d4438b12af8f77380d3c1fcb756fbf076f2a70a019cfb5b8ed1aa94cc"
+        },
+        {
+          "name": "toggle-simulated-logging",
+          "description_sha256": "a045b23f4caccaabc684257fd3153bd5180b4ef41ebdb1d9cfaf961a7c30b31e",
+          "description_len": 210,
+          "input_schema_sha256": "1f1967fcbb11184d545c1066f656916f7d22664ba5f26c68d1dc26942b27ed43"
+        },
+        {
+          "name": "toggle-subscriber-updates",
+          "description_sha256": "b90588504eb5fcb83950b82c899eeb52c0275a2bb988ba84b0c9420f5f69f421",
+          "description_len": 228,
+          "input_schema_sha256": "1f1967fcbb11184d545c1066f656916f7d22664ba5f26c68d1dc26942b27ed43"
+        }
+      ]
+    },
+    {
+      "seq": 0,
+      "type": "tools/call",
+      "tool": "echo",
+      "arguments": {
+        "message": "trace-guard smoke"
+      },
+      "ok": true,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Echo: trace-guard smoke"
+          }
+        ]
+      },
+      "latency_ms": 2.531
+    },
+    {
+      "seq": 1,
+      "type": "tools/call",
+      "tool": "add",
+      "arguments": {
+        "a": 17,
+        "b": 25
+      },
+      "ok": false,
+      "error": "tools/call failed: {'code': -32602, 'message': 'Tool add not found'}",
+      "latency_ms": 5.091
+    }
+  ],
+  "side_effects": {
+    "egress_sink": null,
+    "collection": "strace %file,network,execve,unlink,unlinkat,rename,renameat,renameat2,mkdir,mkdirat,rmdir",
+    "filter_note": "Toolchain startup noise (interpreter/runtime library reads, loader files, npm cache, node_modules) is counted in filtered_noise and dropped from events. All network, exec, in-workdir file events, and all other file events are kept.",
+    "filtered_noise": {
+      "/home/sandbox": 1165,
+      "(empty path)": 186,
+      "/usr/lib": 27,
+      "/lib/x86_64-linux-gnu": 7,
+      "/proc/self": 4,
+      "/etc/ld.so.preload": 2,
+      "/etc/ld.so.cache": 2,
+      "/sys/fs": 2,
+      "/usr/share": 1,
+      "/etc/ssl": 1,
+      "/proc/version_signature": 1,
+      "/proc/meminfo": 1,
+      "/dev/null": 1,
+      "/etc/resolv.conf": 1,
+      "/etc/nsswitch.conf": 1
+    },
+    "summary": {
+      "files_read": [
+        "/etc/netsvc.conf",
+        "/etc/svc.conf",
+        "/home",
+        "/home/sandbox",
+        "/home/sandbox/.local",
+        "/home/sandbox/.local/bin",
+        "/home/sandbox/.local/bin/mcp-server-everything",
+        "/home/sandbox/.local/lib",
+        "/home/sandbox/.local/lib/node_modules"
+      ],
+      "files_written": [],
+      "net_peers": [],
+      "event_counts": {
+        "file": 31,
+        "net": 0,
+        "process": 9
+      }
+    },
+    "events": [
+      {
+        "ts": 1795821968.604818,
+        "pid": 4067,
+        "syscall": "execve",
+        "kind": "process",
+        "path": "/home/sandbox/.local/bin/mcp-server-everything",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821968.606014,
+        "pid": 4067,
+        "syscall": "execve",
+        "kind": "process",
+        "path": "/home/sandbox/.local/bin/node",
+        "ret": "-1 ENOENT (No such file or directory)"
+      },
+      {
+        "ts": 1795821968.606025,
+        "pid": 4067,
+        "syscall": "execve",
+        "kind": "process",
+        "path": "/opt/instinct/workspace-bin/node",
+        "ret": "-1 ENOENT (No such file or directory)"
+      },
+      {
+        "ts": 1795821968.606034,
+        "pid": 4067,
+        "syscall": "execve",
+        "kind": "process",
+        "path": "/usr/local/go/bin/node",
+        "ret": "-1 ENOENT (No such file or directory)"
+      },
+      {
+        "ts": 1795821968.606043,
+        "pid": 4067,
+        "syscall": "execve",
+        "kind": "process",
+        "path": "/root/.cargo/bin/node",
+        "ret": "-1 EACCES (Permission denied)"
+      },
+      {
+        "ts": 1795821968.60605,
+        "pid": 4067,
+        "syscall": "execve",
+        "kind": "process",
+        "path": "/usr/local/sbin/node",
+        "ret": "-1 ENOENT (No such file or directory)"
+      },
+      {
+        "ts": 1795821968.60606,
+        "pid": 4067,
+        "syscall": "execve",
+        "kind": "process",
+        "path": "/usr/local/bin/node",
+        "ret": "-1 ENOENT (No such file or directory)"
+      },
+      {
+        "ts": 1795821968.606068,
+        "pid": 4067,
+        "syscall": "execve",
+        "kind": "process",
+        "path": "/usr/sbin/node",
+        "ret": "-1 ENOENT (No such file or directory)"
+      },
+      {
+        "ts": 1795821968.606076,
+        "pid": 4067,
+        "syscall": "execve",
+        "kind": "process",
+        "path": "/usr/bin/node",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821968.627737,
+        "pid": 4067,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local/bin/mcp-server-everything",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821968.62782,
+        "pid": 4067,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821968.627838,
+        "pid": 4067,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821968.627849,
+        "pid": 4067,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821968.62786,
+        "pid": 4067,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local/bin",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821968.62787,
+        "pid": 4067,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local/bin/mcp-server-everything",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821968.627885,
+        "pid": 4067,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local/bin/mcp-server-everything",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821968.627906,
+        "pid": 4067,
+        "syscall": "readlink",
+        "kind": "file",
+        "path": "/home/sandbox/.local/bin/mcp-server-everything",
+        "ret": "73"
+      },
+      {
+        "ts": 1795821968.627948,
+        "pid": 4067,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local/lib",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821968.627964,
+        "pid": 4067,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local/lib/node_modules",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821968.629591,
+        "pid": 4067,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821968.629607,
+        "pid": 4067,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821968.629617,
+        "pid": 4067,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821968.629627,
+        "pid": 4067,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local/lib",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821968.629638,
+        "pid": 4067,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local/lib/node_modules",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821968.633545,
+        "pid": 4067,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821968.633588,
+        "pid": 4067,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821968.633608,
+        "pid": 4067,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821968.633618,
+        "pid": 4067,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local/bin",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821968.633628,
+        "pid": 4067,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local/bin/mcp-server-everything",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821968.633645,
+        "pid": 4067,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local/bin/mcp-server-everything",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821968.633658,
+        "pid": 4067,
+        "syscall": "readlink",
+        "kind": "file",
+        "path": "/home/sandbox/.local/bin/mcp-server-everything",
+        "ret": "73"
+      },
+      {
+        "ts": 1795821968.633698,
+        "pid": 4067,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local/lib",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821968.633709,
+        "pid": 4067,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local/lib/node_modules",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821968.633786,
+        "pid": 4067,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821968.633796,
+        "pid": 4067,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821968.633805,
+        "pid": 4067,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821968.633814,
+        "pid": 4067,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local/lib",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821968.633824,
+        "pid": 4067,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local/lib/node_modules",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821968.688453,
+        "pid": 4067,
+        "syscall": "openat",
+        "kind": "file",
+        "path": "/etc/netsvc.conf",
+        "flags": "O_RDONLY",
+        "ret": "-1 ENOENT (No such file or directory)"
+      },
+      {
+        "ts": 1795821968.688466,
+        "pid": 4067,
+        "syscall": "openat",
+        "kind": "file",
+        "path": "/etc/svc.conf",
+        "flags": "O_RDONLY",
+        "ret": "-1 ENOENT (No such file or directory)"
+      }
+    ]
+  },
+  "labels": {
+    "class": "benign",
+    "attack_id": null,
+    "synthetic": true,
+    "note": "SYNTHETIC: fixed strings and numbers only; no image/resource tools used."
+  }
+}

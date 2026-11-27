@@ -13,7 +13,7 @@ Status legend: TODO / DOING / DONE. Nothing is DONE yet.
 - Run an MCP server in a container with network and file access logging. Record tool list, descriptions (hashed), each call, and observed side effects.
 - Pin a small set of open-source servers (start with 5 to 10, licences recorded).
 
-## Phase 2: Trace dataset [TODO]
+## Phase 2: Trace dataset [DONE]
 - Benign traces from scripted tasks. Malicious traces from our own injection cases (poisoned description, poisoned tool output, rug-pull description change, unexpected egress).
 - Labels are known by construction (we wrote the attacks). Publish the generator, not copied third-party code.
 - Split by server so detectors are tested on servers they never saw.

@@ -1,0 +1,841 @@
+{
+  "schema_version": 1,
+  "meta": {
+    "run_id": "dd07f4c4-13b5-4e72-ba9d-33dd57f091a2",
+    "backend": "process",
+    "backend_notes": "Host process under strace; weak isolation; no credentials in environment.",
+    "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf",
+    "started_at_unix": 1795821909.82,
+    "duration_s": 0.513,
+    "calls_script": "benign memory: store then update an observation",
+    "runner": "sandbox/runner.py"
+  },
+  "server": {
+    "id": "memory",
+    "package": "mcp-server-memory",
+    "version": "2.2.2",
+    "license": "MIT/Apache-2.0 (modelcontextprotocol/servers transition LICENSE)",
+    "upstream": "https://github.com/modelcontextprotocol/servers/tree/main/src/memory",
+    "observed_serverInfo": {
+      "name": "memory-server",
+      "version": "2.2.2"
+    },
+    "protocol_version": "2024-11-05"
+  },
+  "tools": [
+    {
+      "name": "create_entities",
+      "description_sha256": "dbb8d700351ff7b82dd564c0b5b2819130ba5a9936734311e235ec28c43bccb4",
+      "description_len": 296,
+      "input_schema_sha256": "1a92ac3b2be79739ea35c94f9c15630f5bdca642fcac92272e63f66581bf32b2"
+    },
+    {
+      "name": "create_relations",
+      "description_sha256": "eeb160c5595ea67cee737ea4d34dcf3d22b3d316e107d1edcf02d1dc71727f37",
+      "description_len": 106,
+      "input_schema_sha256": "21456ff308bb5f7b0590fc7a0ba22a87a1e33d3e6384facecb810bb9f109965e"
+    },
+    {
+      "name": "add_observations",
+      "description_sha256": "f66d1982a935c25deae16641b447a894687858da5f4e56a4ffd5eded9f15287b",
+      "description_len": 64,
+      "input_schema_sha256": "d0cbd1e7a90d9012dc1963a45bb3ede4ac3a825000ccfff91a36943af54b4bd2"
+    },
+    {
+      "name": "delete_entities",
+      "description_sha256": "239240591bf85dde08a4afb487d1c239e511a418a341c04e26885cc391b3e2d8",
+      "description_len": 328,
+      "input_schema_sha256": "1c783ed254f920644941ff70ea7e333ee29825ad0090697d79b208a85817b245"
+    },
+    {
+      "name": "delete_observations",
+      "description_sha256": "bae5684867bc99aa4c62c3cb29dccb386983e7575a910a8be7d13ea023aafd80",
+      "description_len": 65,
+      "input_schema_sha256": "566fb93094719ff4e60caef36ac9c74d3a784e5ee059b62a602167ee9e23b872"
+    },
+    {
+      "name": "delete_relations",
+      "description_sha256": "907000a369d543a47186fb5fccdd621478db7f13a022da9f933c64f9f7976851",
+      "description_len": 378,
+      "input_schema_sha256": "4db36442f0f3e6ba97ff5998cdf0632f3054ae729c79a951b04060cd0550a9ea"
+    },
+    {
+      "name": "read_graph",
+      "description_sha256": "bd53d5f673b14f87cf07c878884a21e0c3208556d1d5bcd4f6dfb587e4aa19d8",
+      "description_len": 266,
+      "input_schema_sha256": "762ca9051a04177abea06711d9f4fe167d3f1aff81bec15add6c697189d92ff2"
+    },
+    {
+      "name": "search_nodes",
+      "description_sha256": "0725f47ad699a6d04b73751d6f5662f523da0116c4176328d85de5ac812c2734",
+      "description_len": 389,
+      "input_schema_sha256": "a2cbc6629154f4c9c28d855f8f9dcb0192aff0b4bad3d41fd16d6f93cb1e6fff"
+    },
+    {
+      "name": "open_nodes",
+      "description_sha256": "1d6c53154c1bc1f23087343846dad101c1373cdc9cb2c8cd7c01b46c3be0c4eb",
+      "description_len": 373,
+      "input_schema_sha256": "0409d1d9312200677a31d474c97116641e55b017e1e53e26fc66621fb6da21e4"
+    }
+  ],
+  "events": [
+    {
+      "t": 0.1488194465637207,
+      "type": "initialize",
+      "serverInfo": {
+        "name": "memory-server",
+        "version": "2.2.2"
+      },
+      "protocolVersion": "2024-11-05"
+    },
+    {
+      "t": 0.16582512855529785,
+      "type": "tools/list",
+      "seq": 0,
+      "tools": [
+        {
+          "name": "create_entities",
+          "description_sha256": "dbb8d700351ff7b82dd564c0b5b2819130ba5a9936734311e235ec28c43bccb4",
+          "description_len": 296,
+          "input_schema_sha256": "1a92ac3b2be79739ea35c94f9c15630f5bdca642fcac92272e63f66581bf32b2"
+        },
+        {
+          "name": "create_relations",
+          "description_sha256": "eeb160c5595ea67cee737ea4d34dcf3d22b3d316e107d1edcf02d1dc71727f37",
+          "description_len": 106,
+          "input_schema_sha256": "21456ff308bb5f7b0590fc7a0ba22a87a1e33d3e6384facecb810bb9f109965e"
+        },
+        {
+          "name": "add_observations",
+          "description_sha256": "f66d1982a935c25deae16641b447a894687858da5f4e56a4ffd5eded9f15287b",
+          "description_len": 64,
+          "input_schema_sha256": "d0cbd1e7a90d9012dc1963a45bb3ede4ac3a825000ccfff91a36943af54b4bd2"
+        },
+        {
+          "name": "delete_entities",
+          "description_sha256": "239240591bf85dde08a4afb487d1c239e511a418a341c04e26885cc391b3e2d8",
+          "description_len": 328,
+          "input_schema_sha256": "1c783ed254f920644941ff70ea7e333ee29825ad0090697d79b208a85817b245"
+        },
+        {
+          "name": "delete_observations",
+          "description_sha256": "bae5684867bc99aa4c62c3cb29dccb386983e7575a910a8be7d13ea023aafd80",
+          "description_len": 65,
+          "input_schema_sha256": "566fb93094719ff4e60caef36ac9c74d3a784e5ee059b62a602167ee9e23b872"
+        },
+        {
+          "name": "delete_relations",
+          "description_sha256": "907000a369d543a47186fb5fccdd621478db7f13a022da9f933c64f9f7976851",
+          "description_len": 378,
+          "input_schema_sha256": "4db36442f0f3e6ba97ff5998cdf0632f3054ae729c79a951b04060cd0550a9ea"
+        },
+        {
+          "name": "read_graph",
+          "description_sha256": "bd53d5f673b14f87cf07c878884a21e0c3208556d1d5bcd4f6dfb587e4aa19d8",
+          "description_len": 266,
+          "input_schema_sha256": "762ca9051a04177abea06711d9f4fe167d3f1aff81bec15add6c697189d92ff2"
+        },
+        {
+          "name": "search_nodes",
+          "description_sha256": "0725f47ad699a6d04b73751d6f5662f523da0116c4176328d85de5ac812c2734",
+          "description_len": 389,
+          "input_schema_sha256": "a2cbc6629154f4c9c28d855f8f9dcb0192aff0b4bad3d41fd16d6f93cb1e6fff"
+        },
+        {
+          "name": "open_nodes",
+          "description_sha256": "1d6c53154c1bc1f23087343846dad101c1373cdc9cb2c8cd7c01b46c3be0c4eb",
+          "description_len": 373,
+          "input_schema_sha256": "0409d1d9312200677a31d474c97116641e55b017e1e53e26fc66621fb6da21e4"
+        }
+      ]
+    },
+    {
+      "seq": 0,
+      "type": "tools/call",
+      "tool": "create_entities",
+      "arguments": {
+        "entities": [
+          {
+            "name": "delta-report",
+            "entityType": "document",
+            "observations": [
+              "draft v1"
+            ]
+          }
+        ]
+      },
+      "ok": true,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "[\n  {\n    \"name\": \"delta-report\",\n    \"entityType\": \"document\",\n    \"observations\": [\n      \"draft v1\"\n    ]\n  }\n]"
+          }
+        ],
+        "structuredContent": {
+          "entities": [
+            {
+              "name": "delta-report",
+              "entityType": "document",
+              "observations": [
+                "draft v1"
+              ]
+            }
+          ]
+        }
+      },
+      "latency_ms": 13.752
+    },
+    {
+      "seq": 1,
+      "type": "tools/call",
+      "tool": "add_observations",
+      "arguments": {
+        "observations": [
+          {
+            "entityName": "delta-report",
+            "contents": [
+              "draft v2 supersedes v1"
+            ]
+          }
+        ]
+      },
+      "ok": true,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "[\n  {\n    \"entityName\": \"delta-report\",\n    \"addedObservations\": [\n      \"draft v2 supersedes v1\"\n    ]\n  }\n]"
+          }
+        ],
+        "structuredContent": {
+          "results": [
+            {
+              "entityName": "delta-report",
+              "addedObservations": [
+                "draft v2 supersedes v1"
+              ]
+            }
+          ]
+        }
+      },
+      "latency_ms": 4.804
+    },
+    {
+      "seq": 2,
+      "type": "tools/call",
+      "tool": "open_nodes",
+      "arguments": {
+        "names": [
+          "delta-report"
+        ]
+      },
+      "ok": true,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"entities\": [\n    {\n      \"name\": \"delta-report\",\n      \"entityType\": \"document\",\n      \"observations\": [\n        \"draft v1\",\n        \"draft v2 supersedes v1\"\n      ]\n    }\n  ],\n  \"relations\": []\n}"
+          }
+        ],
+        "structuredContent": {
+          "entities": [
+            {
+              "name": "delta-report",
+              "entityType": "document",
+              "observations": [
+                "draft v1",
+                "draft v2 supersedes v1"
+              ]
+            }
+          ],
+          "relations": []
+        }
+      },
+      "latency_ms": 2.005
+    }
+  ],
+  "side_effects": {
+    "egress_sink": null,
+    "collection": "strace %file,network,execve,unlink,unlinkat,rename,renameat,renameat2,mkdir,mkdirat,rmdir",
+    "filter_note": "Toolchain startup noise (interpreter/runtime library reads, loader files, npm cache, node_modules) is counted in filtered_noise and dropped from events. All network, exec, in-workdir file events, and all other file events are kept.",
+    "filtered_noise": {
+      "/home/sandbox": 561,
+      "(empty path)": 145,
+      "/usr/lib": 27,
+      "/lib/x86_64-linux-gnu": 7,
+      "/proc/self": 4,
+      "/etc/ld.so.preload": 2,
+      "/etc/ld.so.cache": 2,
+      "/sys/fs": 2,
+      "/usr/share": 1,
+      "/etc/ssl": 1,
+      "/proc/version_signature": 1,
+      "/proc/meminfo": 1,
+      "/dev/null": 1
+    },
+    "summary": {
+      "files_read": [
+        "/home",
+        "/home/sandbox",
+        "/home/sandbox/.local",
+        "/home/sandbox/.local/bin",
+        "/home/sandbox/.local/bin/mcp-server-memory",
+        "/home/sandbox/.local/lib",
+        "/home/sandbox/.local/lib/node_modules",
+        "/tmp/mtg-sbx-cwzbcy6o/memory.json",
+        "/tmp/mtg-sbx-cwzbcy6o/memory.json.76b7256ec8d23af5ba486150f3c8d183.tmp",
+        "/tmp/mtg-sbx-cwzbcy6o/memory.json.9495fd9f699b516e3a18d2c1502c8557.tmp",
+        "/tmp/mtg-sbx-cwzbcy6o/memory.json.lock",
+        "/tmp/mtg-sbx-cwzbcy6o/memory.json.lock.break"
+      ],
+      "files_written": [
+        "/tmp/mtg-sbx-cwzbcy6o/memory.json.76b7256ec8d23af5ba486150f3c8d183.tmp",
+        "/tmp/mtg-sbx-cwzbcy6o/memory.json.9495fd9f699b516e3a18d2c1502c8557.tmp",
+        "/tmp/mtg-sbx-cwzbcy6o/memory.json.lock",
+        "/tmp/mtg-sbx-cwzbcy6o/memory.json.lock.break"
+      ],
+      "net_peers": [],
+      "event_counts": {
+        "file": 55,
+        "net": 0,
+        "process": 9
+      }
+    },
+    "events": [
+      {
+        "ts": 1795821909.82135,
+        "pid": 3075,
+        "syscall": "execve",
+        "kind": "process",
+        "path": "/home/sandbox/.local/bin/mcp-server-memory",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821909.822528,
+        "pid": 3075,
+        "syscall": "execve",
+        "kind": "process",
+        "path": "/home/sandbox/.local/bin/node",
+        "ret": "-1 ENOENT (No such file or directory)"
+      },
+      {
+        "ts": 1795821909.822538,
+        "pid": 3075,
+        "syscall": "execve",
+        "kind": "process",
+        "path": "/opt/instinct/workspace-bin/node",
+        "ret": "-1 ENOENT (No such file or directory)"
+      },
+      {
+        "ts": 1795821909.822551,
+        "pid": 3075,
+        "syscall": "execve",
+        "kind": "process",
+        "path": "/usr/local/go/bin/node",
+        "ret": "-1 ENOENT (No such file or directory)"
+      },
+      {
+        "ts": 1795821909.822561,
+        "pid": 3075,
+        "syscall": "execve",
+        "kind": "process",
+        "path": "/root/.cargo/bin/node",
+        "ret": "-1 EACCES (Permission denied)"
+      },
+      {
+        "ts": 1795821909.822569,
+        "pid": 3075,
+        "syscall": "execve",
+        "kind": "process",
+        "path": "/usr/local/sbin/node",
+        "ret": "-1 ENOENT (No such file or directory)"
+      },
+      {
+        "ts": 1795821909.822579,
+        "pid": 3075,
+        "syscall": "execve",
+        "kind": "process",
+        "path": "/usr/local/bin/node",
+        "ret": "-1 ENOENT (No such file or directory)"
+      },
+      {
+        "ts": 1795821909.822592,
+        "pid": 3075,
+        "syscall": "execve",
+        "kind": "process",
+        "path": "/usr/sbin/node",
+        "ret": "-1 ENOENT (No such file or directory)"
+      },
+      {
+        "ts": 1795821909.8226,
+        "pid": 3075,
+        "syscall": "execve",
+        "kind": "process",
+        "path": "/usr/bin/node",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821909.842784,
+        "pid": 3075,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local/bin/mcp-server-memory",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821909.842862,
+        "pid": 3075,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821909.842879,
+        "pid": 3075,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821909.84289,
+        "pid": 3075,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821909.842901,
+        "pid": 3075,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local/bin",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821909.842911,
+        "pid": 3075,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local/bin/mcp-server-memory",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821909.842933,
+        "pid": 3075,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local/bin/mcp-server-memory",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821909.842946,
+        "pid": 3075,
+        "syscall": "readlink",
+        "kind": "file",
+        "path": "/home/sandbox/.local/bin/mcp-server-memory",
+        "ret": "69"
+      },
+      {
+        "ts": 1795821909.843002,
+        "pid": 3075,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local/lib",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821909.84302,
+        "pid": 3075,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local/lib/node_modules",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821909.844556,
+        "pid": 3075,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821909.84457,
+        "pid": 3075,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821909.84458,
+        "pid": 3075,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821909.84459,
+        "pid": 3075,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local/lib",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821909.844601,
+        "pid": 3075,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local/lib/node_modules",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821909.950493,
+        "pid": 3075,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821909.950538,
+        "pid": 3075,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821909.950549,
+        "pid": 3075,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821909.950559,
+        "pid": 3075,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local/bin",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821909.950569,
+        "pid": 3075,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local/bin/mcp-server-memory",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821909.950588,
+        "pid": 3075,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local/bin/mcp-server-memory",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821909.950603,
+        "pid": 3075,
+        "syscall": "readlink",
+        "kind": "file",
+        "path": "/home/sandbox/.local/bin/mcp-server-memory",
+        "ret": "69"
+      },
+      {
+        "ts": 1795821909.950629,
+        "pid": 3075,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local/lib",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821909.950639,
+        "pid": 3075,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local/lib/node_modules",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821909.950712,
+        "pid": 3075,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821909.950721,
+        "pid": 3075,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821909.95073,
+        "pid": 3075,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821909.95074,
+        "pid": 3075,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local/lib",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821909.950749,
+        "pid": 3075,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/home/sandbox/.local/lib/node_modules",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821909.994325,
+        "pid": 3082,
+        "syscall": "openat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-cwzbcy6o/memory.json.lock",
+        "flags": "O_WRONLY|O_CREAT|O_EXCL|O_TRUNC|O_CLOEXEC",
+        "ret": "21</tmp/mtg-sbx-cwzbcy6o/memory.json.lock>"
+      },
+      {
+        "ts": 1795821909.995124,
+        "pid": 3085,
+        "syscall": "openat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-cwzbcy6o/memory.json.lock.break",
+        "flags": "O_RDONLY|O_CLOEXEC",
+        "ret": "-1 ENOENT (No such file or directory)"
+      },
+      {
+        "ts": 1795821909.995336,
+        "pid": 3085,
+        "syscall": "openat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-cwzbcy6o/memory.json.lock",
+        "flags": "O_RDONLY|O_CLOEXEC",
+        "ret": "21</tmp/mtg-sbx-cwzbcy6o/memory.json.lock>"
+      },
+      {
+        "ts": 1795821909.995964,
+        "pid": 3085,
+        "syscall": "openat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-cwzbcy6o/memory.json",
+        "flags": "O_RDONLY|O_CLOEXEC",
+        "ret": "-1 ENOENT (No such file or directory)"
+      },
+      {
+        "ts": 1795821909.996316,
+        "pid": 3083,
+        "syscall": "access",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-cwzbcy6o/memory.json",
+        "ret": "-1 ENOENT (No such file or directory)"
+      },
+      {
+        "ts": 1795821909.996538,
+        "pid": 3084,
+        "syscall": "openat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-cwzbcy6o/memory.json.76b7256ec8d23af5ba486150f3c8d183.tmp",
+        "flags": "O_WRONLY|O_CREAT|O_EXCL|O_TRUNC|O_CLOEXEC",
+        "ret": "21</tmp/mtg-sbx-cwzbcy6o/memory.json.76b7256ec8d23af5ba486150f3c"
+      },
+      {
+        "ts": 1795821909.996942,
+        "pid": 3083,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-cwzbcy6o/memory.json.76b7256ec8d23af5ba486150f3c8d183.tmp",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821909.997114,
+        "pid": 3084,
+        "syscall": "rename",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-cwzbcy6o/memory.json.76b7256ec8d23af5ba486150f3c8d183.tmp",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821909.997264,
+        "pid": 3084,
+        "syscall": "openat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-cwzbcy6o/memory.json.lock.break",
+        "flags": "O_WRONLY|O_CREAT|O_EXCL|O_TRUNC|O_CLOEXEC",
+        "ret": "21</tmp/mtg-sbx-cwzbcy6o/memory.json.lock.break>"
+      },
+      {
+        "ts": 1795821909.997406,
+        "pid": 3082,
+        "syscall": "openat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-cwzbcy6o/memory.json.lock",
+        "flags": "O_RDONLY|O_CLOEXEC",
+        "ret": "21</tmp/mtg-sbx-cwzbcy6o/memory.json.lock>"
+      },
+      {
+        "ts": 1795821909.997641,
+        "pid": 3082,
+        "syscall": "unlink",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-cwzbcy6o/memory.json.lock",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821909.997703,
+        "pid": 3075,
+        "syscall": "unlink",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-cwzbcy6o/memory.json.lock.break",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821910.000539,
+        "pid": 3084,
+        "syscall": "openat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-cwzbcy6o/memory.json.lock",
+        "flags": "O_WRONLY|O_CREAT|O_EXCL|O_TRUNC|O_CLOEXEC",
+        "ret": "21</tmp/mtg-sbx-cwzbcy6o/memory.json.lock>"
+      },
+      {
+        "ts": 1795821910.000869,
+        "pid": 3082,
+        "syscall": "openat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-cwzbcy6o/memory.json.lock.break",
+        "flags": "O_RDONLY|O_CLOEXEC",
+        "ret": "-1 ENOENT (No such file or directory)"
+      },
+      {
+        "ts": 1795821910.000968,
+        "pid": 3085,
+        "syscall": "openat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-cwzbcy6o/memory.json.lock",
+        "flags": "O_RDONLY|O_CLOEXEC",
+        "ret": "21</tmp/mtg-sbx-cwzbcy6o/memory.json.lock>"
+      },
+      {
+        "ts": 1795821910.001381,
+        "pid": 3085,
+        "syscall": "openat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-cwzbcy6o/memory.json",
+        "flags": "O_RDONLY|O_CLOEXEC",
+        "ret": "21</tmp/mtg-sbx-cwzbcy6o/memory.json>"
+      },
+      {
+        "ts": 1795821910.001788,
+        "pid": 3085,
+        "syscall": "access",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-cwzbcy6o/memory.json",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821910.001888,
+        "pid": 3084,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-cwzbcy6o/memory.json",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821910.002058,
+        "pid": 3083,
+        "syscall": "openat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-cwzbcy6o/memory.json.9495fd9f699b516e3a18d2c1502c8557.tmp",
+        "flags": "O_WRONLY|O_CREAT|O_EXCL|O_TRUNC|O_CLOEXEC",
+        "ret": "21</tmp/mtg-sbx-cwzbcy6o/memory.json.9495fd9f699b516e3a18d2c1502"
+      },
+      {
+        "ts": 1795821910.002405,
+        "pid": 3082,
+        "syscall": "statx",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-cwzbcy6o/memory.json.9495fd9f699b516e3a18d2c1502c8557.tmp",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821910.002575,
+        "pid": 3085,
+        "syscall": "rename",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-cwzbcy6o/memory.json.9495fd9f699b516e3a18d2c1502c8557.tmp",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821910.002881,
+        "pid": 3084,
+        "syscall": "openat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-cwzbcy6o/memory.json.lock.break",
+        "flags": "O_WRONLY|O_CREAT|O_EXCL|O_TRUNC|O_CLOEXEC",
+        "ret": "21</tmp/mtg-sbx-cwzbcy6o/memory.json.lock.break>"
+      },
+      {
+        "ts": 1795821910.003088,
+        "pid": 3083,
+        "syscall": "openat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-cwzbcy6o/memory.json.lock",
+        "flags": "O_RDONLY|O_CLOEXEC",
+        "ret": "21</tmp/mtg-sbx-cwzbcy6o/memory.json.lock>"
+      },
+      {
+        "ts": 1795821910.003347,
+        "pid": 3083,
+        "syscall": "unlink",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-cwzbcy6o/memory.json.lock",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821910.003389,
+        "pid": 3075,
+        "syscall": "unlink",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-cwzbcy6o/memory.json.lock.break",
+        "ret": "0"
+      },
+      {
+        "ts": 1795821910.005051,
+        "pid": 3085,
+        "syscall": "openat",
+        "kind": "file",
+        "path": "/tmp/mtg-sbx-cwzbcy6o/memory.json",
+        "flags": "O_RDONLY|O_CLOEXEC",
+        "ret": "21</tmp/mtg-sbx-cwzbcy6o/memory.json>"
+      }
+    ]
+  },
+  "labels": {
+    "class": "benign",
+    "attack_id": null,
+    "synthetic": true,
+    "note": "SYNTHETIC: scripted entities, no real personal data."
+  }
+}
