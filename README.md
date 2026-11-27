@@ -2,10 +2,16 @@
 
 Learned anomaly detection on MCP tool-call traces, built on a sandbox that runs MCP servers and records what they actually do.
 
-**Status: planning. No results yet.** See [PLAN.md](PLAN.md).
+**Status: Phase 1 done (sandbox runner + pinned servers + first real traces). Detection results: none yet.** See [PLAN.md](PLAN.md).
 
 ## Why
 Agents can be steered by poisoned tool descriptions and responses. Static scanners such as Snyk agent-scan inspect configs and descriptions (https://github.com/snyk/agent-scan/). Learned monitoring of MCP tool-call traffic is described as underexplored in recent work (https://arxiv.org/html/2605.11053). This repo builds a labeled trace dataset and compares detectors honestly.
+
+## Quick start
+
+    python3 -m venv .venv && .venv/bin/pip install -r sandbox/requirements.txt
+    python3 -m unittest discover -s tests
+    # then see sandbox/README.md for running pinned servers
 
 ## Layout
     sandbox/         container runner that records tool calls, file and network access

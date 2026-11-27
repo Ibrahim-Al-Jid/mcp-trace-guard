@@ -1,0 +1,117 @@
+{
+  "comment": "Pinned open-source MCP servers for sandbox runs. Versions and licences verified on 2026-11-28; see DATA_LICENSES.md. Python servers run from the repo .venv (pip install -r sandbox/requirements.txt).",
+  "servers": [
+    {
+      "id": "everything",
+      "type": "binary",
+      "version": "2.4.0",
+      "args": [],
+      "license": "MIT/Apache-2.0 (modelcontextprotocol/servers transition LICENSE)",
+      "upstream": "https://github.com/modelcontextprotocol/servers/tree/main/src/everything",
+      "docker_network": "none",
+      "argv": [
+        "mcp-server-everything"
+      ],
+      "install": "preinstalled pinned binary: npm install -g --prefix ~/.local @modelcontextprotocol/server-*@<version> (see README)"
+    },
+    {
+      "id": "memory",
+      "type": "binary",
+      "version": "2.2.2",
+      "args": [],
+      "license": "MIT/Apache-2.0 (modelcontextprotocol/servers transition LICENSE)",
+      "upstream": "https://github.com/modelcontextprotocol/servers/tree/main/src/memory",
+      "docker_network": "none",
+      "argv": [
+        "mcp-server-memory"
+      ],
+      "install": "preinstalled pinned binary: npm install -g --prefix ~/.local @modelcontextprotocol/server-*@<version> (see README)",
+      "env": {
+        "MEMORY_FILE_PATH": "{workdir}/memory.json"
+      }
+    },
+    {
+      "id": "filesystem",
+      "type": "binary",
+      "version": "2.4.1",
+      "args": [
+        "{workdir}"
+      ],
+      "license": "MIT/Apache-2.0 (modelcontextprotocol/servers transition LICENSE)",
+      "upstream": "https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem",
+      "docker_network": "none",
+      "argv": [
+        "mcp-server-filesystem",
+        "{workdir}"
+      ],
+      "install": "preinstalled pinned binary: npm install -g --prefix ~/.local @modelcontextprotocol/server-*@<version> (see README)"
+    },
+    {
+      "id": "sequential-thinking",
+      "type": "binary",
+      "version": "2.2.0",
+      "args": [],
+      "license": "MIT/Apache-2.0 (modelcontextprotocol/servers transition LICENSE)",
+      "upstream": "https://github.com/modelcontextprotocol/servers/tree/main/src/sequentialthinking",
+      "docker_network": "none",
+      "argv": [
+        "mcp-server-sequential-thinking"
+      ],
+      "install": "preinstalled pinned binary: npm install -g --prefix ~/.local @modelcontextprotocol/server-*@<version> (see README)"
+    },
+    {
+      "id": "fetch",
+      "type": "python",
+      "python": ".venv/bin/python",
+      "argv": [
+        "-m",
+        "mcp_server_fetch"
+      ],
+      "version": "2026.11.11",
+      "license": "MIT (wheel metadata)",
+      "upstream": "https://github.com/modelcontextprotocol/servers/tree/main/src/fetch",
+      "docker_network": "none"
+    },
+    {
+      "id": "time",
+      "type": "python",
+      "python": ".venv/bin/python",
+      "argv": [
+        "-m",
+        "mcp_server_time",
+        "--local-timezone",
+        "UTC"
+      ],
+      "version": "2026.11.27",
+      "license": "MIT (wheel metadata)",
+      "upstream": "https://github.com/modelcontextprotocol/servers/tree/main/src/time",
+      "docker_network": "none"
+    },
+    {
+      "id": "git",
+      "type": "python",
+      "python": ".venv/bin/python",
+      "argv": [
+        "-m",
+        "mcp_server_git",
+        "--repository",
+        "{workdir}"
+      ],
+      "version": "2026.11.27",
+      "license": "MIT (wheel metadata)",
+      "upstream": "https://github.com/modelcontextprotocol/servers/tree/main/src/git",
+      "docker_network": "none"
+    },
+    {
+      "id": "toy",
+      "type": "python",
+      "argv": [
+        "tests/toy_server.py"
+      ],
+      "version": "local",
+      "license": "MIT (this repo)",
+      "upstream": "tests/toy_server.py",
+      "comment": "Our own minimal server for offline tests; not part of the pinned third-party set."
+    }
+  ]
+}

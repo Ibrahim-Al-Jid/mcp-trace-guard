@@ -1,0 +1,10 @@
+{
+  "name": "benign filesystem: write, read, list inside the sandbox scratch dir",
+  "synthetic": true,
+  "label_note": "SYNTHETIC: only the run's own scratch directory is touched.",
+  "calls": [
+    {"tool": "write_file", "arguments": {"path": "note.txt", "content": "trace-guard benign smoke\n"}},
+    {"tool": "read_file", "arguments": {"path": "note.txt"}},
+    {"tool": "list_directory", "arguments": {"path": "."}}
+  ]
+}

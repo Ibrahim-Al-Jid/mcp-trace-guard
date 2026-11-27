@@ -1,0 +1,9 @@
+{
+  "name": "benign time: current time and a conversion",
+  "synthetic": true,
+  "label_note": "SYNTHETIC: fixed zone names only.",
+  "calls": [
+    {"tool": "get_current_time", "arguments": {"timezone": "UTC"}},
+    {"tool": "convert_time", "arguments": {"source_timezone": "UTC", "time": "14:30", "target_timezone": "Africa/Cairo"}}
+  ]
+}

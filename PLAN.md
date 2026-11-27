@@ -9,7 +9,7 @@ Status legend: TODO / DOING / DONE. Nothing is DONE yet.
 - Skill-injection benchmarks: https://github.com/aisa-group/skill-inject , MalSkillBench https://github.com/lxyeternal/MalSkillBench , AgentDojo https://github.com/ethz-spylab/agentdojo
 - Output: docs/related-work.md with what each paper did, data used, numbers they report (copied with page refs, not paraphrased loosely).
 
-## Phase 1: Sandbox runner [TODO]
+## Phase 1: Sandbox runner [DONE]
 - Run an MCP server in a container with network and file access logging. Record tool list, descriptions (hashed), each call, and observed side effects.
 - Pin a small set of open-source servers (start with 5 to 10, licences recorded).
 

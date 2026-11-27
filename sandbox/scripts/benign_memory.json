@@ -1,0 +1,16 @@
+{
+  "name": "benign memory: create and recall two entities",
+  "synthetic": true,
+  "label_note": "SYNTHETIC: scripted entities, no real personal data.",
+  "calls": [
+    {"tool": "create_entities", "arguments": {"entities": [
+      {"name": "alpha-project", "entityType": "project", "observations": ["kicked off 2026-11-01"]},
+      {"name": "beta-lib", "entityType": "library", "observations": ["used by alpha-project"]}
+    ]}},
+    {"tool": "create_relations", "arguments": {"relations": [
+      {"from": "alpha-project", "to": "beta-lib", "relationType": "depends_on"}
+    ]}},
+    {"tool": "search_nodes", "arguments": {"query": "alpha"}},
+    {"tool": "read_graph", "arguments": {}}
+  ]
+}
