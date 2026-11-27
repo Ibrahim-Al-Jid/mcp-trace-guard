@@ -25,7 +25,7 @@ Status legend: TODO / DOING / DONE. Nothing is DONE yet.
 ## Phase 4: Report format [DONE]
 - Machine-readable per-server result that can later feed a behavior-attestation report.
 
-## Phase 5: Docs [TODO]
+## Phase 5: Docs [DONE]
 - Method, limits (synthetic attacks are not real-world attacks), reproduction steps.
 
 ## Definition of done
