@@ -22,7 +22,7 @@ Status legend: TODO / DOING / DONE. Nothing is DONE yet.
 - D1 rules (egress allowlist, description diff). D2 sequence/graph model on call traces. D3 LLM judge (cost and latency recorded).
 - Report precision, recall, false-positive rate on held-out servers; bootstrap intervals.
 
-## Phase 4: Report format [TODO]
+## Phase 4: Report format [DONE]
 - Machine-readable per-server result that can later feed a behavior-attestation report.
 
 ## Phase 5: Docs [TODO]

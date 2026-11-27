@@ -9,3 +9,5 @@
 - 2026-11-28: Phase 2 dataset. attacks/proxy.py + 4 attack cases (poisoned description/output, rug-pull, localhost egress). scripts/generate_dataset.py produced 84 traces (24 benign / 60 malicious, 5 servers, 3 reps, 0 failures); labels audited by construction evidence; no non-local peers. docs/dataset.md. SYNTHETIC throughout.
 
 - 2026-11-28: Phase 3 D1 rules + D2 sequence/content model with held-out-server evaluation (results/results.md, results/results_a4494f937eba.json). D1: P=1.0 R=0.5 FPR=0 (catches rug-pull + egress by design, blind to content attacks). D2: P=1.0 R=0.5 FPR=0 on 33 held-out traces; small-data limitation stated. D3 LLM judge: harness only, NOT RUN (needs user API key). Bootstrap CIs (2000 resamples).
+
+- 2026-11-28: Phase 4 machine-readable per-server report (scripts/report_format.py -> results/server_report.json), sourced from traces + eval results.
