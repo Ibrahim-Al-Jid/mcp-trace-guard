@@ -1,0 +1,19 @@
+# mcp-trace-guard
+
+Learned anomaly detection on MCP tool-call traces, built on a sandbox that runs MCP servers and records what they actually do.
+
+**Status: planning. No results yet.** See [PLAN.md](PLAN.md).
+
+## Why
+Agents can be steered by poisoned tool descriptions and responses. Static scanners such as Snyk agent-scan inspect configs and descriptions (https://github.com/snyk/agent-scan/). Learned monitoring of MCP tool-call traffic is described as underexplored in recent work (https://arxiv.org/html/2605.11053). This repo builds a labeled trace dataset and compares detectors honestly.
+
+## Layout
+    sandbox/         container runner that records tool calls, file and network access
+    traces/          generated trace manifests (not raw third-party code)
+    src/guard/       features, detectors (rules, sequence model, LLM judge), evaluation
+    attacks/         injection cases we write ourselves (benign and malicious)
+    docs/
+    tests/
+
+## Safety
+Attack cases are written by us and run only inside the sandbox against servers we run locally. No real third-party service is attacked.
