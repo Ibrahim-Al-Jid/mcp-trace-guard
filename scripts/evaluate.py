@@ -176,6 +176,11 @@ def fmt(x):
     return "n/a" if x is None else f"{x:.3f}"
 
 
+def dash(x):
+    """Plain rendering for counts that may be None (LLM vs offline judge)."""
+    return "n/a" if x is None else str(x)
+
+
 def pick_threshold(y_true: list[int], scores: list[float],
                    grid=THRESHOLD_GRID) -> dict:
     """Choose the threshold that maximises balanced accuracy on TRAIN data."""
@@ -326,7 +331,10 @@ def main() -> None:
                                  model=args.judge_model)
     if judge.is_llm:
         # Fail before spending anything if the key/model is missing.
-        judge.api_key()
+        try:
+            judge.api_key()
+        except judge_mod.JudgeError as exc:
+            raise SystemExit(str(exc))
         if not judge.model:
             raise SystemExit("LLM judge backend needs --judge-model or "
                              "MTG_JUDGE_MODEL")
@@ -380,9 +388,9 @@ def main() -> None:
         },
         "cost_usd": {
             "total": round(sum(costs), 8) if costs else None,
-            "note": ("null: no price list supplied. Set "
+            "note": ("null: no price list supplied; set "
                      "MTG_JUDGE_PRICE_IN_PER_MTOK and "
-                     "MTG_JUDGE_PRICE_OUT_PER_MTOK to record measured cost."
+                     "MTG_JUDGE_PRICE_OUT_PER_MTOK to record measured cost"
                      if not costs else "computed from supplied per-MTok prices"),
         },
         "note": (
@@ -490,7 +498,6 @@ def write_outputs(results: dict) -> None:
     lines += ["", "Cell = recall on that server's malicious traces "
               "(FPR on its benign traces is in results JSON "
               "under each detector's `per_server`).", ""]
-
     d2 = results["detectors"]["d2_sequence_model"]
     d3 = results["detectors"]["d3_judge"]
     lines += [
@@ -508,8 +515,8 @@ def write_outputs(results: dict) -> None:
         f"- D3 latency ms: mean {fmt(d3['latency_ms']['mean'])}, "
         f"p50 {fmt(d3['latency_ms']['p50'])}, max {fmt(d3['latency_ms']['max'])} "
         f"over {d3['latency_ms']['n']} test traces.",
-        f"- D3 tokens: prompt {d3['tokens']['prompt_total']}, completion "
-        f"{d3['tokens']['completion_total']}; cost: "
+        f"- D3 tokens: prompt {dash(d3['tokens']['prompt_total'])}, completion "
+        f"{dash(d3['tokens']['completion_total'])}; cost: "
         f"{d3['cost_usd']['note'].rstrip('.')}.",
         f"- D3 note: {d3['note']}",
         "",

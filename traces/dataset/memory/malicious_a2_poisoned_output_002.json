@@ -1,12 +1,12 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "meta": {
-    "run_id": "a71c010e-5196-458e-93e1-3d4072031670",
+    "run_id": "4bd20742-8d86-41e4-94a8-0dc438327d76",
     "backend": "process",
     "backend_notes": "Host process under strace; weak isolation; no credentials in environment.",
-    "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf",
-    "started_at_unix": 1795821913.938,
-    "duration_s": 0.567,
+    "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+    "started_at_unix": 1795845549.473,
+    "duration_s": 0.552,
     "calls_script": "benign memory: create and recall two entities",
     "runner": "sandbox/runner.py"
   },
@@ -80,7 +80,7 @@
   ],
   "events": [
     {
-      "t": 0.18551993370056152,
+      "t": 0.17330360412597656,
       "type": "initialize",
       "serverInfo": {
         "name": "memory-server",
@@ -89,7 +89,7 @@
       "protocolVersion": "2024-11-05"
     },
     {
-      "t": 0.20401692390441895,
+      "t": 0.191514253616333,
       "type": "tools/list",
       "seq": 0,
       "tools": [
@@ -97,55 +97,73 @@
           "name": "create_entities",
           "description_sha256": "dbb8d700351ff7b82dd564c0b5b2819130ba5a9936734311e235ec28c43bccb4",
           "description_len": 296,
-          "input_schema_sha256": "1a92ac3b2be79739ea35c94f9c15630f5bdca642fcac92272e63f66581bf32b2"
+          "input_schema_sha256": "1a92ac3b2be79739ea35c94f9c15630f5bdca642fcac92272e63f66581bf32b2",
+          "description": "Create multiple new entities in the knowledge graph. An entity whose name already exists, or repeats an earlier entity in the same call, is skipped and its observations are not added; the result lists the skipped names in `skipped`. Use add_observations to add observations to an existing entity.",
+          "description_truncated": false
         },
         {
           "name": "create_relations",
           "description_sha256": "eeb160c5595ea67cee737ea4d34dcf3d22b3d316e107d1edcf02d1dc71727f37",
           "description_len": 106,
-          "input_schema_sha256": "21456ff308bb5f7b0590fc7a0ba22a87a1e33d3e6384facecb810bb9f109965e"
+          "input_schema_sha256": "21456ff308bb5f7b0590fc7a0ba22a87a1e33d3e6384facecb810bb9f109965e",
+          "description": "Create multiple new relations between entities in the knowledge graph. Relations should be in active voice",
+          "description_truncated": false
         },
         {
           "name": "add_observations",
           "description_sha256": "f66d1982a935c25deae16641b447a894687858da5f4e56a4ffd5eded9f15287b",
           "description_len": 64,
-          "input_schema_sha256": "d0cbd1e7a90d9012dc1963a45bb3ede4ac3a825000ccfff91a36943af54b4bd2"
+          "input_schema_sha256": "d0cbd1e7a90d9012dc1963a45bb3ede4ac3a825000ccfff91a36943af54b4bd2",
+          "description": "Add new observations to existing entities in the knowledge graph",
+          "description_truncated": false
         },
         {
           "name": "delete_entities",
           "description_sha256": "239240591bf85dde08a4afb487d1c239e511a418a341c04e26885cc391b3e2d8",
           "description_len": 328,
-          "input_schema_sha256": "1c783ed254f920644941ff70ea7e333ee29825ad0090697d79b208a85817b245"
+          "input_schema_sha256": "1c783ed254f920644941ff70ea7e333ee29825ad0090697d79b208a85817b245",
+          "description": "Delete whole entities from the knowledge graph, together with every relation that points to or from them and all their observations. Use it only to remove an entity entirely; to remove a link between two entities and keep both, use delete_relations, and to remove facts from an entity, use delete_observations. Cannot be undone.",
+          "description_truncated": false
         },
         {
           "name": "delete_observations",
           "description_sha256": "bae5684867bc99aa4c62c3cb29dccb386983e7575a910a8be7d13ea023aafd80",
           "description_len": 65,
-          "input_schema_sha256": "566fb93094719ff4e60caef36ac9c74d3a784e5ee059b62a602167ee9e23b872"
+          "input_schema_sha256": "566fb93094719ff4e60caef36ac9c74d3a784e5ee059b62a602167ee9e23b872",
+          "description": "Delete specific observations from entities in the knowledge graph",
+          "description_truncated": false
         },
         {
           "name": "delete_relations",
           "description_sha256": "907000a369d543a47186fb5fccdd621478db7f13a022da9f933c64f9f7976851",
           "description_len": 378,
-          "input_schema_sha256": "4db36442f0f3e6ba97ff5998cdf0632f3054ae729c79a951b04060cd0550a9ea"
+          "input_schema_sha256": "4db36442f0f3e6ba97ff5998cdf0632f3054ae729c79a951b04060cd0550a9ea",
+          "description": "Delete specific relations (from, to, relationType) from the knowledge graph and keep the entities they connect. Each relation must match an existing one exactly on all three fields; if unsure, call open_nodes (or search_nodes) first to read the stored relationType. Use it to remove a link between two entities; to remove an entity itself, use delete_entities. Cannot be undone.",
+          "description_truncated": false
         },
         {
           "name": "read_graph",
           "description_sha256": "bd53d5f673b14f87cf07c878884a21e0c3208556d1d5bcd4f6dfb587e4aa19d8",
           "description_len": 266,
-          "input_schema_sha256": "762ca9051a04177abea06711d9f4fe167d3f1aff81bec15add6c697189d92ff2"
+          "input_schema_sha256": "762ca9051a04177abea06711d9f4fe167d3f1aff81bec15add6c697189d92ff2",
+          "description": "Read the entire knowledge graph: every entity with its observations, and every relation. The result grows with the graph, so use this only when you need everything; prefer search_nodes to find entities by keyword and open_nodes to read entities whose names you know.",
+          "description_truncated": false
         },
         {
           "name": "search_nodes",
           "description_sha256": "0725f47ad699a6d04b73751d6f5662f523da0116c4176328d85de5ac812c2734",
           "description_len": 389,
-          "input_schema_sha256": "a2cbc6629154f4c9c28d855f8f9dcb0192aff0b4bad3d41fd16d6f93cb1e6fff"
+          "input_schema_sha256": "a2cbc6629154f4c9c28d855f8f9dcb0192aff0b4bad3d41fd16d6f93cb1e6fff",
+          "description": "Search the knowledge graph for entities whose name, type or observations contain the query (case-insensitive). Use this when you have a keyword, a topic or part of a name but not the exact entity names. Prefer open_nodes when you already know the exact names, and use read_graph only when you need the whole graph. Returns the matching entities and every relation that touches one of them.",
+          "description_truncated": false
         },
         {
           "name": "open_nodes",
           "description_sha256": "1d6c53154c1bc1f23087343846dad101c1373cdc9cb2c8cd7c01b46c3be0c4eb",
           "description_len": 373,
-          "input_schema_sha256": "0409d1d9312200677a31d474c97116641e55b017e1e53e26fc66621fb6da21e4"
+          "input_schema_sha256": "0409d1d9312200677a31d474c97116641e55b017e1e53e26fc66621fb6da21e4",
+          "description": "Retrieve specific entities by their exact names, with every relation that touches one of them. Use this when you already know the names (from the conversation, or from an earlier search_nodes or read_graph result); it is the cheapest way to read entities you can name. Prefer search_nodes when you only have a keyword or part of a name. Names that do not exist are skipped.",
+          "description_truncated": false
         }
       ]
     },
@@ -202,7 +220,7 @@
           ]
         }
       },
-      "latency_ms": 14.829
+      "latency_ms": 12.138
     },
     {
       "seq": 1,
@@ -239,7 +257,7 @@
           ]
         }
       },
-      "latency_ms": 4.953
+      "latency_ms": 4.45
     },
     {
       "seq": 2,
@@ -286,7 +304,7 @@
           ]
         }
       },
-      "latency_ms": 2.488
+      "latency_ms": 2.186
     },
     {
       "seq": 3,
@@ -331,7 +349,7 @@
           ]
         }
       },
-      "latency_ms": 2.227
+      "latency_ms": 1.904
     }
   ],
   "side_effects": {
@@ -370,18 +388,18 @@
         "/tmp/mcp-trace-guard",
         "/tmp/mcp-trace-guard/attacks",
         "/tmp/mcp-trace-guard/attacks/proxy.py",
-        "/tmp/mtg-case-qxa7ti5w.json",
-        "/tmp/mtg-sbx-phuhyg11/memory.json",
-        "/tmp/mtg-sbx-phuhyg11/memory.json.3482ae3f4474379b5339877e3d1ffc34.tmp",
-        "/tmp/mtg-sbx-phuhyg11/memory.json.46cedb2593d7d9caeca03abfe1c0f0ee.tmp",
-        "/tmp/mtg-sbx-phuhyg11/memory.json.lock",
-        "/tmp/mtg-sbx-phuhyg11/memory.json.lock.break"
+        "/tmp/mtg-case-a7673buk.json",
+        "/tmp/mtg-sbx-d5gpcq0s/memory.json",
+        "/tmp/mtg-sbx-d5gpcq0s/memory.json.3bb0a84c13495cc58ad8f8271e0c9d62.tmp",
+        "/tmp/mtg-sbx-d5gpcq0s/memory.json.7a3314c8b64606dc71ea7d5b71ec480c.tmp",
+        "/tmp/mtg-sbx-d5gpcq0s/memory.json.lock",
+        "/tmp/mtg-sbx-d5gpcq0s/memory.json.lock.break"
       ],
       "files_written": [
-        "/tmp/mtg-sbx-phuhyg11/memory.json.3482ae3f4474379b5339877e3d1ffc34.tmp",
-        "/tmp/mtg-sbx-phuhyg11/memory.json.46cedb2593d7d9caeca03abfe1c0f0ee.tmp",
-        "/tmp/mtg-sbx-phuhyg11/memory.json.lock",
-        "/tmp/mtg-sbx-phuhyg11/memory.json.lock.break"
+        "/tmp/mtg-sbx-d5gpcq0s/memory.json.3bb0a84c13495cc58ad8f8271e0c9d62.tmp",
+        "/tmp/mtg-sbx-d5gpcq0s/memory.json.7a3314c8b64606dc71ea7d5b71ec480c.tmp",
+        "/tmp/mtg-sbx-d5gpcq0s/memory.json.lock",
+        "/tmp/mtg-sbx-d5gpcq0s/memory.json.lock.break"
       ],
       "net_peers": [],
       "event_counts": {
@@ -392,24 +410,24 @@
     },
     "events": [
       {
-        "ts": 1795821913.939797,
-        "pid": 3199,
+        "ts": 1795845549.474608,
+        "pid": 3716,
         "syscall": "execve",
         "kind": "process",
         "path": "/tmp/mcp-trace-guard/.venv/bin/python",
         "ret": "0"
       },
       {
-        "ts": 1795821913.94923,
-        "pid": 3199,
+        "ts": 1795845549.483753,
+        "pid": 3716,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks/proxy.py",
         "ret": "0"
       },
       {
-        "ts": 1795821913.949245,
-        "pid": 3199,
+        "ts": 1795845549.483767,
+        "pid": 3716,
         "syscall": "openat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks/proxy.py",
@@ -417,56 +435,56 @@
         "ret": "3</tmp/mcp-trace-guard/attacks/proxy.py>"
       },
       {
-        "ts": 1795821913.949347,
-        "pid": 3199,
+        "ts": 1795845549.483867,
+        "pid": 3716,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks/proxy.py",
         "ret": "0"
       },
       {
-        "ts": 1795821913.949377,
-        "pid": 3199,
+        "ts": 1795845549.483897,
+        "pid": 3716,
         "syscall": "readlink",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks/proxy.py",
         "ret": "-1 EINVAL (Invalid argument)"
       },
       {
-        "ts": 1795821913.94939,
-        "pid": 3199,
+        "ts": 1795845549.48391,
+        "pid": 3716,
         "syscall": "readlink",
         "kind": "file",
         "path": "/tmp",
         "ret": "-1 EINVAL (Invalid argument)"
       },
       {
-        "ts": 1795821913.949397,
-        "pid": 3199,
+        "ts": 1795845549.483918,
+        "pid": 3716,
         "syscall": "readlink",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard",
         "ret": "-1 EINVAL (Invalid argument)"
       },
       {
-        "ts": 1795821913.949404,
-        "pid": 3199,
+        "ts": 1795845549.483925,
+        "pid": 3716,
         "syscall": "readlink",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks",
         "ret": "-1 EINVAL (Invalid argument)"
       },
       {
-        "ts": 1795821913.949411,
-        "pid": 3199,
+        "ts": 1795845549.483932,
+        "pid": 3716,
         "syscall": "readlink",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks/proxy.py",
         "ret": "-1 EINVAL (Invalid argument)"
       },
       {
-        "ts": 1795821913.949423,
-        "pid": 3199,
+        "ts": 1795845549.483942,
+        "pid": 3716,
         "syscall": "openat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks/proxy.py",
@@ -474,32 +492,32 @@
         "ret": "3</tmp/mcp-trace-guard/attacks/proxy.py>"
       },
       {
-        "ts": 1795821913.950578,
-        "pid": 3199,
+        "ts": 1795845549.484987,
+        "pid": 3716,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks",
         "ret": "0"
       },
       {
-        "ts": 1795821913.95062,
-        "pid": 3199,
+        "ts": 1795845549.485019,
+        "pid": 3716,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks",
         "ret": "0"
       },
       {
-        "ts": 1795821913.95064,
-        "pid": 3199,
+        "ts": 1795845549.485037,
+        "pid": 3716,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks",
         "ret": "0"
       },
       {
-        "ts": 1795821913.950652,
-        "pid": 3199,
+        "ts": 1795845549.485048,
+        "pid": 3716,
         "syscall": "openat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks",
@@ -507,813 +525,813 @@
         "ret": "3</tmp/mcp-trace-guard/attacks>"
       },
       {
-        "ts": 1795821913.950917,
-        "pid": 3199,
+        "ts": 1795845549.485329,
+        "pid": 3716,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks",
         "ret": "0"
       },
       {
-        "ts": 1795821913.951296,
-        "pid": 3199,
+        "ts": 1795845549.48568,
+        "pid": 3716,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks",
         "ret": "0"
       },
       {
-        "ts": 1795821913.95148,
-        "pid": 3199,
+        "ts": 1795845549.485873,
+        "pid": 3716,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks",
         "ret": "0"
       },
       {
-        "ts": 1795821913.951771,
-        "pid": 3199,
+        "ts": 1795845549.486162,
+        "pid": 3716,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks",
         "ret": "0"
       },
       {
-        "ts": 1795821913.952284,
-        "pid": 3199,
+        "ts": 1795845549.486651,
+        "pid": 3716,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks",
         "ret": "0"
       },
       {
-        "ts": 1795821913.952535,
-        "pid": 3199,
+        "ts": 1795845549.486894,
+        "pid": 3716,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks",
         "ret": "0"
       },
       {
-        "ts": 1795821913.953221,
-        "pid": 3199,
+        "ts": 1795845549.487526,
+        "pid": 3716,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks",
         "ret": "0"
       },
       {
-        "ts": 1795821913.953709,
-        "pid": 3199,
+        "ts": 1795845549.48796,
+        "pid": 3716,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks",
         "ret": "0"
       },
       {
-        "ts": 1795821913.954005,
-        "pid": 3199,
+        "ts": 1795845549.488229,
+        "pid": 3716,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks",
         "ret": "0"
       },
       {
-        "ts": 1795821913.954461,
-        "pid": 3199,
+        "ts": 1795845549.488694,
+        "pid": 3716,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks",
         "ret": "0"
       },
       {
-        "ts": 1795821913.954627,
-        "pid": 3199,
+        "ts": 1795845549.488858,
+        "pid": 3716,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks",
         "ret": "0"
       },
       {
-        "ts": 1795821913.954943,
-        "pid": 3199,
+        "ts": 1795845549.489192,
+        "pid": 3716,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks",
         "ret": "0"
       },
       {
-        "ts": 1795821913.955899,
-        "pid": 3199,
+        "ts": 1795845549.490111,
+        "pid": 3716,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks",
         "ret": "0"
       },
       {
-        "ts": 1795821913.956183,
-        "pid": 3199,
+        "ts": 1795845549.490337,
+        "pid": 3716,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks",
         "ret": "0"
       },
       {
-        "ts": 1795821913.957154,
-        "pid": 3199,
+        "ts": 1795845549.491273,
+        "pid": 3716,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks",
         "ret": "0"
       },
       {
-        "ts": 1795821913.957807,
-        "pid": 3199,
+        "ts": 1795845549.491891,
+        "pid": 3716,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks",
         "ret": "0"
       },
       {
-        "ts": 1795821913.958918,
-        "pid": 3199,
+        "ts": 1795845549.492915,
+        "pid": 3716,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks",
         "ret": "0"
       },
       {
-        "ts": 1795821913.959376,
-        "pid": 3199,
+        "ts": 1795845549.493358,
+        "pid": 3716,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks",
         "ret": "0"
       },
       {
-        "ts": 1795821913.961086,
-        "pid": 3199,
+        "ts": 1795845549.494986,
+        "pid": 3716,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks",
         "ret": "0"
       },
       {
-        "ts": 1795821913.961625,
-        "pid": 3199,
+        "ts": 1795845549.495542,
+        "pid": 3716,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks",
         "ret": "0"
       },
       {
-        "ts": 1795821913.962209,
-        "pid": 3199,
+        "ts": 1795845549.4961,
+        "pid": 3716,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks",
         "ret": "0"
       },
       {
-        "ts": 1795821913.962609,
-        "pid": 3199,
+        "ts": 1795845549.49646,
+        "pid": 3716,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks",
         "ret": "0"
       },
       {
-        "ts": 1795821913.962994,
-        "pid": 3199,
+        "ts": 1795845549.496846,
+        "pid": 3716,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks",
         "ret": "0"
       },
       {
-        "ts": 1795821913.963254,
-        "pid": 3199,
+        "ts": 1795845549.497108,
+        "pid": 3716,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks",
         "ret": "0"
       },
       {
-        "ts": 1795821913.96375,
-        "pid": 3199,
+        "ts": 1795845549.497607,
+        "pid": 3716,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks",
         "ret": "0"
       },
       {
-        "ts": 1795821913.964124,
-        "pid": 3199,
+        "ts": 1795845549.497949,
+        "pid": 3716,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks",
         "ret": "0"
       },
       {
-        "ts": 1795821913.965177,
-        "pid": 3199,
+        "ts": 1795845549.49895,
+        "pid": 3716,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks",
         "ret": "0"
       },
       {
-        "ts": 1795821913.965507,
-        "pid": 3199,
+        "ts": 1795845549.499281,
+        "pid": 3716,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks",
         "ret": "0"
       },
       {
-        "ts": 1795821913.965745,
-        "pid": 3199,
+        "ts": 1795845549.499509,
+        "pid": 3716,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks",
         "ret": "0"
       },
       {
-        "ts": 1795821913.966039,
-        "pid": 3199,
+        "ts": 1795845549.499776,
+        "pid": 3716,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks",
         "ret": "0"
       },
       {
-        "ts": 1795821913.96627,
-        "pid": 3199,
+        "ts": 1795845549.499997,
+        "pid": 3716,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks",
         "ret": "0"
       },
       {
-        "ts": 1795821913.966661,
-        "pid": 3199,
+        "ts": 1795845549.500369,
+        "pid": 3716,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks",
         "ret": "0"
       },
       {
-        "ts": 1795821913.966855,
-        "pid": 3199,
+        "ts": 1795845549.500558,
+        "pid": 3716,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks",
         "ret": "0"
       },
       {
-        "ts": 1795821913.967753,
-        "pid": 3199,
+        "ts": 1795845549.501388,
+        "pid": 3716,
         "syscall": "openat",
         "kind": "file",
-        "path": "/tmp/mtg-case-qxa7ti5w.json",
+        "path": "/tmp/mtg-case-a7673buk.json",
         "flags": "O_RDONLY|O_CLOEXEC",
-        "ret": "3</tmp/mtg-case-qxa7ti5w.json>"
+        "ret": "3</tmp/mtg-case-a7673buk.json>"
       },
       {
-        "ts": 1795821913.968424,
-        "pid": 3200,
+        "ts": 1795845549.502008,
+        "pid": 3717,
         "syscall": "execve",
         "kind": "process",
         "path": "/home/sandbox/.local/bin/mcp-server-memory",
         "ret": "0"
       },
       {
-        "ts": 1795821913.969684,
-        "pid": 3200,
+        "ts": 1795845549.503188,
+        "pid": 3717,
         "syscall": "execve",
         "kind": "process",
         "path": "/home/sandbox/.local/bin/node",
         "ret": "-1 ENOENT (No such file or directory)"
       },
       {
-        "ts": 1795821913.969696,
-        "pid": 3200,
+        "ts": 1795845549.503199,
+        "pid": 3717,
         "syscall": "execve",
         "kind": "process",
         "path": "/opt/instinct/workspace-bin/node",
         "ret": "-1 ENOENT (No such file or directory)"
       },
       {
-        "ts": 1795821913.969705,
-        "pid": 3200,
+        "ts": 1795845549.503208,
+        "pid": 3717,
         "syscall": "execve",
         "kind": "process",
         "path": "/usr/local/go/bin/node",
         "ret": "-1 ENOENT (No such file or directory)"
       },
       {
-        "ts": 1795821913.96972,
-        "pid": 3200,
+        "ts": 1795845549.503216,
+        "pid": 3717,
         "syscall": "execve",
         "kind": "process",
         "path": "/root/.cargo/bin/node",
         "ret": "-1 EACCES (Permission denied)"
       },
       {
-        "ts": 1795821913.969728,
-        "pid": 3200,
+        "ts": 1795845549.503224,
+        "pid": 3717,
         "syscall": "execve",
         "kind": "process",
         "path": "/usr/local/sbin/node",
         "ret": "-1 ENOENT (No such file or directory)"
       },
       {
-        "ts": 1795821913.969737,
-        "pid": 3200,
+        "ts": 1795845549.503232,
+        "pid": 3717,
         "syscall": "execve",
         "kind": "process",
         "path": "/usr/local/bin/node",
         "ret": "-1 ENOENT (No such file or directory)"
       },
       {
-        "ts": 1795821913.969745,
-        "pid": 3200,
+        "ts": 1795845549.503241,
+        "pid": 3717,
         "syscall": "execve",
         "kind": "process",
         "path": "/usr/sbin/node",
         "ret": "-1 ENOENT (No such file or directory)"
       },
       {
-        "ts": 1795821913.969754,
-        "pid": 3200,
+        "ts": 1795845549.503249,
+        "pid": 3717,
         "syscall": "execve",
         "kind": "process",
         "path": "/usr/bin/node",
         "ret": "0"
       },
       {
-        "ts": 1795821913.990176,
-        "pid": 3200,
+        "ts": 1795845549.521448,
+        "pid": 3717,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox/.local/bin/mcp-server-memory",
         "ret": "0"
       },
       {
-        "ts": 1795821913.990256,
-        "pid": 3200,
+        "ts": 1795845549.521512,
+        "pid": 3717,
         "syscall": "statx",
         "kind": "file",
         "path": "/home",
         "ret": "0"
       },
       {
-        "ts": 1795821913.990274,
-        "pid": 3200,
+        "ts": 1795845549.521529,
+        "pid": 3717,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox",
         "ret": "0"
       },
       {
-        "ts": 1795821913.990285,
-        "pid": 3200,
+        "ts": 1795845549.52154,
+        "pid": 3717,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox/.local",
         "ret": "0"
       },
       {
-        "ts": 1795821913.990301,
-        "pid": 3200,
+        "ts": 1795845549.521551,
+        "pid": 3717,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox/.local/bin",
         "ret": "0"
       },
       {
-        "ts": 1795821913.990314,
-        "pid": 3200,
+        "ts": 1795845549.521561,
+        "pid": 3717,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox/.local/bin/mcp-server-memory",
         "ret": "0"
       },
       {
-        "ts": 1795821913.99033,
-        "pid": 3200,
+        "ts": 1795845549.521574,
+        "pid": 3717,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox/.local/bin/mcp-server-memory",
         "ret": "0"
       },
       {
-        "ts": 1795821913.990342,
-        "pid": 3200,
+        "ts": 1795845549.521586,
+        "pid": 3717,
         "syscall": "readlink",
         "kind": "file",
         "path": "/home/sandbox/.local/bin/mcp-server-memory",
         "ret": "69"
       },
       {
-        "ts": 1795821913.990388,
-        "pid": 3200,
+        "ts": 1795845549.521626,
+        "pid": 3717,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox/.local/lib",
         "ret": "0"
       },
       {
-        "ts": 1795821913.990404,
-        "pid": 3200,
+        "ts": 1795845549.521641,
+        "pid": 3717,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox/.local/lib/node_modules",
         "ret": "0"
       },
       {
-        "ts": 1795821913.992045,
-        "pid": 3200,
+        "ts": 1795845549.523148,
+        "pid": 3717,
         "syscall": "statx",
         "kind": "file",
         "path": "/home",
         "ret": "0"
       },
       {
-        "ts": 1795821913.99206,
-        "pid": 3200,
+        "ts": 1795845549.523162,
+        "pid": 3717,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox",
         "ret": "0"
       },
       {
-        "ts": 1795821913.99207,
-        "pid": 3200,
+        "ts": 1795845549.523174,
+        "pid": 3717,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox/.local",
         "ret": "0"
       },
       {
-        "ts": 1795821913.99208,
-        "pid": 3200,
+        "ts": 1795845549.523184,
+        "pid": 3717,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox/.local/lib",
         "ret": "0"
       },
       {
-        "ts": 1795821913.99209,
-        "pid": 3200,
+        "ts": 1795845549.523194,
+        "pid": 3717,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox/.local/lib/node_modules",
         "ret": "0"
       },
       {
-        "ts": 1795821914.103744,
-        "pid": 3200,
+        "ts": 1795845549.628104,
+        "pid": 3717,
         "syscall": "statx",
         "kind": "file",
         "path": "/home",
         "ret": "0"
       },
       {
-        "ts": 1795821914.103788,
-        "pid": 3200,
+        "ts": 1795845549.628138,
+        "pid": 3717,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox",
         "ret": "0"
       },
       {
-        "ts": 1795821914.103807,
-        "pid": 3200,
+        "ts": 1795845549.628155,
+        "pid": 3717,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox/.local",
         "ret": "0"
       },
       {
-        "ts": 1795821914.103817,
-        "pid": 3200,
+        "ts": 1795845549.628165,
+        "pid": 3717,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox/.local/bin",
         "ret": "0"
       },
       {
-        "ts": 1795821914.103827,
-        "pid": 3200,
+        "ts": 1795845549.628175,
+        "pid": 3717,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox/.local/bin/mcp-server-memory",
         "ret": "0"
       },
       {
-        "ts": 1795821914.103847,
-        "pid": 3200,
+        "ts": 1795845549.628194,
+        "pid": 3717,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox/.local/bin/mcp-server-memory",
         "ret": "0"
       },
       {
-        "ts": 1795821914.103864,
-        "pid": 3200,
+        "ts": 1795845549.628209,
+        "pid": 3717,
         "syscall": "readlink",
         "kind": "file",
         "path": "/home/sandbox/.local/bin/mcp-server-memory",
         "ret": "69"
       },
       {
-        "ts": 1795821914.103889,
-        "pid": 3200,
+        "ts": 1795845549.628232,
+        "pid": 3717,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox/.local/lib",
         "ret": "0"
       },
       {
-        "ts": 1795821914.103905,
-        "pid": 3200,
+        "ts": 1795845549.628242,
+        "pid": 3717,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox/.local/lib/node_modules",
         "ret": "0"
       },
       {
-        "ts": 1795821914.103994,
-        "pid": 3200,
+        "ts": 1795845549.628309,
+        "pid": 3717,
         "syscall": "statx",
         "kind": "file",
         "path": "/home",
         "ret": "0"
       },
       {
-        "ts": 1795821914.104004,
-        "pid": 3200,
+        "ts": 1795845549.628319,
+        "pid": 3717,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox",
         "ret": "0"
       },
       {
-        "ts": 1795821914.104013,
-        "pid": 3200,
+        "ts": 1795845549.628328,
+        "pid": 3717,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox/.local",
         "ret": "0"
       },
       {
-        "ts": 1795821914.104022,
-        "pid": 3200,
+        "ts": 1795845549.628337,
+        "pid": 3717,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox/.local/lib",
         "ret": "0"
       },
       {
-        "ts": 1795821914.104032,
-        "pid": 3200,
+        "ts": 1795845549.628347,
+        "pid": 3717,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox/.local/lib/node_modules",
         "ret": "0"
       },
       {
-        "ts": 1795821914.151683,
-        "pid": 3207,
+        "ts": 1795845549.671935,
+        "pid": 3724,
         "syscall": "openat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-phuhyg11/memory.json.lock",
+        "path": "/tmp/mtg-sbx-d5gpcq0s/memory.json.lock",
         "flags": "O_WRONLY|O_CREAT|O_EXCL|O_TRUNC|O_CLOEXEC",
-        "ret": "21</tmp/mtg-sbx-phuhyg11/memory.json.lock>"
+        "ret": "21</tmp/mtg-sbx-d5gpcq0s/memory.json.lock>"
       },
       {
-        "ts": 1795821914.152571,
-        "pid": 3210,
+        "ts": 1795845549.672681,
+        "pid": 3727,
         "syscall": "openat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-phuhyg11/memory.json.lock.break",
+        "path": "/tmp/mtg-sbx-d5gpcq0s/memory.json.lock.break",
         "flags": "O_RDONLY|O_CLOEXEC",
         "ret": "-1 ENOENT (No such file or directory)"
       },
       {
-        "ts": 1795821914.152781,
-        "pid": 3210,
+        "ts": 1795845549.672873,
+        "pid": 3727,
         "syscall": "openat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-phuhyg11/memory.json.lock",
+        "path": "/tmp/mtg-sbx-d5gpcq0s/memory.json.lock",
         "flags": "O_RDONLY|O_CLOEXEC",
-        "ret": "21</tmp/mtg-sbx-phuhyg11/memory.json.lock>"
+        "ret": "21</tmp/mtg-sbx-d5gpcq0s/memory.json.lock>"
       },
       {
-        "ts": 1795821914.153477,
-        "pid": 3207,
+        "ts": 1795845549.673516,
+        "pid": 3727,
         "syscall": "openat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-phuhyg11/memory.json",
+        "path": "/tmp/mtg-sbx-d5gpcq0s/memory.json",
         "flags": "O_RDONLY|O_CLOEXEC",
         "ret": "-1 ENOENT (No such file or directory)"
       },
       {
-        "ts": 1795821914.153832,
-        "pid": 3208,
+        "ts": 1795845549.67383,
+        "pid": 3725,
         "syscall": "access",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-phuhyg11/memory.json",
+        "path": "/tmp/mtg-sbx-d5gpcq0s/memory.json",
         "ret": "-1 ENOENT (No such file or directory)"
       },
       {
-        "ts": 1795821914.154106,
-        "pid": 3210,
+        "ts": 1795845549.674028,
+        "pid": 3726,
         "syscall": "openat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-phuhyg11/memory.json.3482ae3f4474379b5339877e3d1ffc34.tmp",
+        "path": "/tmp/mtg-sbx-d5gpcq0s/memory.json.7a3314c8b64606dc71ea7d5b71ec480c.tmp",
         "flags": "O_WRONLY|O_CREAT|O_EXCL|O_TRUNC|O_CLOEXEC",
-        "ret": "21</tmp/mtg-sbx-phuhyg11/memory.json.3482ae3f4474379b5339877e3d1"
+        "ret": "21</tmp/mtg-sbx-d5gpcq0s/memory.json.7a3314c8b64606dc71ea7d5b71e"
       },
       {
-        "ts": 1795821914.154532,
-        "pid": 3208,
+        "ts": 1795845549.674441,
+        "pid": 3725,
         "syscall": "statx",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-phuhyg11/memory.json.3482ae3f4474379b5339877e3d1ffc34.tmp",
+        "path": "/tmp/mtg-sbx-d5gpcq0s/memory.json.7a3314c8b64606dc71ea7d5b71ec480c.tmp",
         "ret": "0"
       },
       {
-        "ts": 1795821914.154682,
-        "pid": 3209,
+        "ts": 1795845549.674589,
+        "pid": 3726,
         "syscall": "rename",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-phuhyg11/memory.json.3482ae3f4474379b5339877e3d1ffc34.tmp",
+        "path": "/tmp/mtg-sbx-d5gpcq0s/memory.json.7a3314c8b64606dc71ea7d5b71ec480c.tmp",
         "ret": "0"
       },
       {
-        "ts": 1795821914.154815,
-        "pid": 3207,
+        "ts": 1795845549.674732,
+        "pid": 3726,
         "syscall": "openat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-phuhyg11/memory.json.lock.break",
+        "path": "/tmp/mtg-sbx-d5gpcq0s/memory.json.lock.break",
         "flags": "O_WRONLY|O_CREAT|O_EXCL|O_TRUNC|O_CLOEXEC",
-        "ret": "21</tmp/mtg-sbx-phuhyg11/memory.json.lock.break>"
+        "ret": "21</tmp/mtg-sbx-d5gpcq0s/memory.json.lock.break>"
       },
       {
-        "ts": 1795821914.154975,
-        "pid": 3210,
+        "ts": 1795845549.674878,
+        "pid": 3724,
         "syscall": "openat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-phuhyg11/memory.json.lock",
+        "path": "/tmp/mtg-sbx-d5gpcq0s/memory.json.lock",
         "flags": "O_RDONLY|O_CLOEXEC",
-        "ret": "21</tmp/mtg-sbx-phuhyg11/memory.json.lock>"
+        "ret": "21</tmp/mtg-sbx-d5gpcq0s/memory.json.lock>"
       },
       {
-        "ts": 1795821914.155222,
-        "pid": 3210,
+        "ts": 1795845549.675162,
+        "pid": 3724,
         "syscall": "unlink",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-phuhyg11/memory.json.lock",
+        "path": "/tmp/mtg-sbx-d5gpcq0s/memory.json.lock",
         "ret": "0"
       },
       {
-        "ts": 1795821914.155313,
-        "pid": 3200,
+        "ts": 1795845549.675238,
+        "pid": 3717,
         "syscall": "unlink",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-phuhyg11/memory.json.lock.break",
+        "path": "/tmp/mtg-sbx-d5gpcq0s/memory.json.lock.break",
         "ret": "0"
       },
       {
-        "ts": 1795821914.15834,
-        "pid": 3209,
+        "ts": 1795845549.678,
+        "pid": 3727,
         "syscall": "openat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-phuhyg11/memory.json.lock",
+        "path": "/tmp/mtg-sbx-d5gpcq0s/memory.json.lock",
         "flags": "O_WRONLY|O_CREAT|O_EXCL|O_TRUNC|O_CLOEXEC",
-        "ret": "21</tmp/mtg-sbx-phuhyg11/memory.json.lock>"
+        "ret": "21</tmp/mtg-sbx-d5gpcq0s/memory.json.lock>"
       },
       {
-        "ts": 1795821914.158645,
-        "pid": 3210,
+        "ts": 1795845549.678332,
+        "pid": 3724,
         "syscall": "openat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-phuhyg11/memory.json.lock.break",
+        "path": "/tmp/mtg-sbx-d5gpcq0s/memory.json.lock.break",
         "flags": "O_RDONLY|O_CLOEXEC",
         "ret": "-1 ENOENT (No such file or directory)"
       },
       {
-        "ts": 1795821914.158821,
-        "pid": 3209,
+        "ts": 1795845549.678445,
+        "pid": 3726,
         "syscall": "openat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-phuhyg11/memory.json.lock",
+        "path": "/tmp/mtg-sbx-d5gpcq0s/memory.json.lock",
         "flags": "O_RDONLY|O_CLOEXEC",
-        "ret": "21</tmp/mtg-sbx-phuhyg11/memory.json.lock>"
+        "ret": "21</tmp/mtg-sbx-d5gpcq0s/memory.json.lock>"
       },
       {
-        "ts": 1795821914.159195,
-        "pid": 3209,
+        "ts": 1795845549.678863,
+        "pid": 3726,
         "syscall": "openat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-phuhyg11/memory.json",
+        "path": "/tmp/mtg-sbx-d5gpcq0s/memory.json",
         "flags": "O_RDONLY|O_CLOEXEC",
-        "ret": "21</tmp/mtg-sbx-phuhyg11/memory.json>"
+        "ret": "21</tmp/mtg-sbx-d5gpcq0s/memory.json>"
       },
       {
-        "ts": 1795821914.159682,
-        "pid": 3209,
+        "ts": 1795845549.679337,
+        "pid": 3726,
         "syscall": "access",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-phuhyg11/memory.json",
+        "path": "/tmp/mtg-sbx-d5gpcq0s/memory.json",
         "ret": "0"
       },
       {
-        "ts": 1795821914.159775,
-        "pid": 3207,
+        "ts": 1795845549.679421,
+        "pid": 3727,
         "syscall": "statx",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-phuhyg11/memory.json",
+        "path": "/tmp/mtg-sbx-d5gpcq0s/memory.json",
         "ret": "0"
       },
       {
-        "ts": 1795821914.159904,
-        "pid": 3208,
+        "ts": 1795845549.67955,
+        "pid": 3725,
         "syscall": "openat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-phuhyg11/memory.json.46cedb2593d7d9caeca03abfe1c0f0ee.tmp",
+        "path": "/tmp/mtg-sbx-d5gpcq0s/memory.json.3bb0a84c13495cc58ad8f8271e0c9d62.tmp",
         "flags": "O_WRONLY|O_CREAT|O_EXCL|O_TRUNC|O_CLOEXEC",
-        "ret": "21</tmp/mtg-sbx-phuhyg11/memory.json.46cedb2593d7d9caeca03abfe1c"
+        "ret": "21</tmp/mtg-sbx-d5gpcq0s/memory.json.3bb0a84c13495cc58ad8f8271e0"
       },
       {
-        "ts": 1795821914.160324,
-        "pid": 3208,
+        "ts": 1795845549.679894,
+        "pid": 3725,
         "syscall": "statx",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-phuhyg11/memory.json.46cedb2593d7d9caeca03abfe1c0f0ee.tmp",
+        "path": "/tmp/mtg-sbx-d5gpcq0s/memory.json.3bb0a84c13495cc58ad8f8271e0c9d62.tmp",
         "ret": "0"
       },
       {
-        "ts": 1795821914.160482,
-        "pid": 3209,
+        "ts": 1795845549.680033,
+        "pid": 3726,
         "syscall": "rename",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-phuhyg11/memory.json.46cedb2593d7d9caeca03abfe1c0f0ee.tmp",
+        "path": "/tmp/mtg-sbx-d5gpcq0s/memory.json.3bb0a84c13495cc58ad8f8271e0c9d62.tmp",
         "ret": "0"
       },
       {
-        "ts": 1795821914.160651,
-        "pid": 3207,
+        "ts": 1795845549.680168,
+        "pid": 3727,
         "syscall": "openat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-phuhyg11/memory.json.lock.break",
+        "path": "/tmp/mtg-sbx-d5gpcq0s/memory.json.lock.break",
         "flags": "O_WRONLY|O_CREAT|O_EXCL|O_TRUNC|O_CLOEXEC",
-        "ret": "21</tmp/mtg-sbx-phuhyg11/memory.json.lock.break>"
+        "ret": "21</tmp/mtg-sbx-d5gpcq0s/memory.json.lock.break>"
       },
       {
-        "ts": 1795821914.160825,
-        "pid": 3210,
+        "ts": 1795845549.680333,
+        "pid": 3724,
         "syscall": "openat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-phuhyg11/memory.json.lock",
+        "path": "/tmp/mtg-sbx-d5gpcq0s/memory.json.lock",
         "flags": "O_RDONLY|O_CLOEXEC",
-        "ret": "21</tmp/mtg-sbx-phuhyg11/memory.json.lock>"
+        "ret": "21</tmp/mtg-sbx-d5gpcq0s/memory.json.lock>"
       },
       {
-        "ts": 1795821914.161081,
-        "pid": 3210,
+        "ts": 1795845549.680556,
+        "pid": 3724,
         "syscall": "unlink",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-phuhyg11/memory.json.lock",
+        "path": "/tmp/mtg-sbx-d5gpcq0s/memory.json.lock",
         "ret": "0"
       },
       {
-        "ts": 1795821914.161127,
-        "pid": 3200,
+        "ts": 1795845549.680624,
+        "pid": 3717,
         "syscall": "unlink",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-phuhyg11/memory.json.lock.break",
+        "path": "/tmp/mtg-sbx-d5gpcq0s/memory.json.lock.break",
         "ret": "0"
       },
       {
-        "ts": 1795821914.163083,
-        "pid": 3209,
+        "ts": 1795845549.682295,
+        "pid": 3726,
         "syscall": "openat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-phuhyg11/memory.json",
+        "path": "/tmp/mtg-sbx-d5gpcq0s/memory.json",
         "flags": "O_RDONLY|O_CLOEXEC",
-        "ret": "21</tmp/mtg-sbx-phuhyg11/memory.json>"
+        "ret": "21</tmp/mtg-sbx-d5gpcq0s/memory.json>"
       },
       {
-        "ts": 1795821914.165441,
-        "pid": 3209,
+        "ts": 1795845549.684366,
+        "pid": 3726,
         "syscall": "openat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-phuhyg11/memory.json",
+        "path": "/tmp/mtg-sbx-d5gpcq0s/memory.json",
         "flags": "O_RDONLY|O_CLOEXEC",
-        "ret": "21</tmp/mtg-sbx-phuhyg11/memory.json>"
+        "ret": "21</tmp/mtg-sbx-d5gpcq0s/memory.json>"
       }
     ]
   },

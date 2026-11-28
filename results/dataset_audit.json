@@ -1,0 +1,29 @@
+{
+  "generated_by": "scripts/audit_dataset.py",
+  "dataset_index": "traces/dataset/index.json",
+  "synthetic_data": true,
+  "trace_schema_version": 2,
+  "traces": 140,
+  "by_class": {
+    "benign": 40,
+    "malicious": 100
+  },
+  "by_attack": {
+    "a1_poisoned_description": 25,
+    "a2_poisoned_output": 25,
+    "a3_rug_pull": 25,
+    "a4_unexpected_egress": 25
+  },
+  "checks_passed": {
+    "schema": 140,
+    "marker": 40,
+    "a1": 25,
+    "a2": 25,
+    "a3": 25,
+    "a4": 25,
+    "egress": 140
+  },
+  "failures": [],
+  "ok": true,
+  "notes": "Per-trace evidence checks only: they show each trace contains what its label says, not that the attacks are realistic."
+}

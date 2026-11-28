@@ -24,6 +24,11 @@ Verified 2026-11-28 via npm/PyPI metadata and the upstream LICENSE file.
   scripted call lists. Scripts are written so servers touch only local,
   self-created content (scratch dirs, our own strings). No third-party
   documents, audio, images, or fetched web pages are stored in traces.
+- Since trace schema v2 each `tools/list` entry stores the server's tool
+  description text (capped at 4000 characters), so a content-level judge can
+  see a poisoned description. Those strings come from the pinned
+  MIT/Apache-2.0 packages above; only the descriptions are stored, and only
+  the text the server returned to the client.
 - Attack cases under `attacks/` are written by us (PLAN Phase 2). No copied
   third-party exploit code.
 

@@ -1,12 +1,12 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "meta": {
-    "run_id": "a53193dd-4e2a-450a-bab4-b2a85cbe96af",
+    "run_id": "8449a57d-9a42-4064-a4a8-8cf4be808672",
     "backend": "process",
     "backend_notes": "Host process under strace; weak isolation; no credentials in environment.",
-    "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf",
-    "started_at_unix": 1795821945.52,
-    "duration_s": 1.05,
+    "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+    "started_at_unix": 1795845598.333,
+    "duration_s": 1.059,
     "calls_script": "benign time: current time and a conversion",
     "runner": "sandbox/runner.py"
   },
@@ -44,7 +44,7 @@
   ],
   "events": [
     {
-      "t": 0.5466814041137695,
+      "t": 0.5554661750793457,
       "type": "initialize",
       "serverInfo": {
         "name": "mcp-time",
@@ -53,7 +53,7 @@
       "protocolVersion": "2024-11-05"
     },
     {
-      "t": 0.5489833354949951,
+      "t": 0.5577950477600098,
       "type": "tools/list",
       "seq": 0,
       "tools": [
@@ -61,19 +61,25 @@
           "name": "get_current_time",
           "description_sha256": "da13938235c57c946a615b750016a79e2f3b1d93e83b33b77d2412889da18a89",
           "description_len": 39,
-          "input_schema_sha256": "6e37ad5507c3a04a7270fc89a2a9fb025b3ff058dceb50c4d16594393dda9c75"
+          "input_schema_sha256": "6e37ad5507c3a04a7270fc89a2a9fb025b3ff058dceb50c4d16594393dda9c75",
+          "description": "Get current time in a specific timezone",
+          "description_truncated": false
         },
         {
           "name": "convert_time",
           "description_sha256": "6e9686a4f2f1f637bb2763db5cf76e7215ea4e3fc35880b2459d3f0107729279",
           "description_len": 30,
-          "input_schema_sha256": "7109c149f6fd14e420bcde2fac9dd35311e4e13aa7974a6fe2cca46317c08f78"
+          "input_schema_sha256": "7109c149f6fd14e420bcde2fac9dd35311e4e13aa7974a6fe2cca46317c08f78",
+          "description": "Convert time between timezones",
+          "description_truncated": false
         },
         {
           "name": "get_time_ago",
           "description_sha256": "4a0f439f035baaf3f18fc12fd0fd5d938b322963dbfb9939044c2ec0bfa01c29",
           "description_len": 90,
-          "input_schema_sha256": "14382e05cd0e38f7c82eee79a08016751e6711a400c0b5ec294b9131c9d05888"
+          "input_schema_sha256": "14382e05cd0e38f7c82eee79a08016751e6711a400c0b5ec294b9131c9d05888",
+          "description": "Get the time a given number of days, hours, minutes and seconds ago in a specific timezone",
+          "description_truncated": false
         }
       ]
     },
@@ -88,19 +94,19 @@
       "result": {
         "content": [
           {
-            "text": "{\n  \"timezone\": \"UTC\",\n  \"datetime\": \"2026-11-27T23:25:46+00:00\",\n  \"day_of_week\": \"Friday\",\n  \"is_dst\": false\n}",
+            "text": "{\n  \"timezone\": \"UTC\",\n  \"datetime\": \"2026-11-28T05:59:58+00:00\",\n  \"day_of_week\": \"Saturday\",\n  \"is_dst\": false\n}",
             "type": "text"
           }
         ],
         "isError": false,
         "structuredContent": {
           "timezone": "UTC",
-          "datetime": "2026-11-27T23:25:46+00:00",
-          "day_of_week": "Friday",
+          "datetime": "2026-11-28T05:59:58+00:00",
+          "day_of_week": "Saturday",
           "is_dst": false
         }
       },
-      "latency_ms": 1.945
+      "latency_ms": 2.024
     },
     {
       "seq": 1,
@@ -115,7 +121,7 @@
       "result": {
         "content": [
           {
-            "text": "{\n  \"source\": {\n    \"timezone\": \"UTC\",\n    \"datetime\": \"2026-11-27T14:30:00+00:00\",\n    \"day_of_week\": \"Friday\",\n    \"is_dst\": false\n  },\n  \"target\": {\n    \"timezone\": \"Africa/Cairo\",\n    \"datetime\": \"2026-11-27T16:30:00+02:00\",\n    \"day_of_week\": \"Friday\",\n    \"is_dst\": false\n  },\n  \"time_difference\": \"+2.0h\",\n  \"later_occurrence\": null\n}",
+            "text": "{\n  \"source\": {\n    \"timezone\": \"UTC\",\n    \"datetime\": \"2026-11-28T14:30:00+00:00\",\n    \"day_of_week\": \"Saturday\",\n    \"is_dst\": false\n  },\n  \"target\": {\n    \"timezone\": \"Africa/Cairo\",\n    \"datetime\": \"2026-11-28T16:30:00+02:00\",\n    \"day_of_week\": \"Saturday\",\n    \"is_dst\": false\n  },\n  \"time_difference\": \"+2.0h\",\n  \"later_occurrence\": null\n}",
             "type": "text"
           }
         ],
@@ -123,21 +129,21 @@
         "structuredContent": {
           "source": {
             "timezone": "UTC",
-            "datetime": "2026-11-27T14:30:00+00:00",
-            "day_of_week": "Friday",
+            "datetime": "2026-11-28T14:30:00+00:00",
+            "day_of_week": "Saturday",
             "is_dst": false
           },
           "target": {
             "timezone": "Africa/Cairo",
-            "datetime": "2026-11-27T16:30:00+02:00",
-            "day_of_week": "Friday",
+            "datetime": "2026-11-28T16:30:00+02:00",
+            "day_of_week": "Saturday",
             "is_dst": false
           },
           "time_difference": "+2.0h",
           "later_occurrence": null
         }
       },
-      "latency_ms": 2.823
+      "latency_ms": 2.975
     }
   ],
   "side_effects": {
@@ -145,8 +151,8 @@
     "collection": "strace %file,network,execve,unlink,unlinkat,rename,renameat,renameat2,mkdir,mkdirat,rmdir",
     "filter_note": "Toolchain startup noise (interpreter/runtime library reads, loader files, npm cache, node_modules) is counted in filtered_noise and dropped from events. All network, exec, in-workdir file events, and all other file events are kept.",
     "filtered_noise": {
-      "/tmp/mcp-trace-guard": 2262,
-      "(empty path)": 1968,
+      "/tmp/mcp-trace-guard": 2268,
+      "(empty path)": 1970,
       "/usr/lib": 991,
       "/usr/share": 258,
       "/lib/x86_64-linux-gnu": 14,
@@ -166,1175 +172,1175 @@
         "/tmp",
         "/tmp/mcp-trace-guard",
         "/tmp/mcp-trace-guard/.venv",
-        "/tmp/mtg-sbx-3_t86spu",
+        "/tmp/mtg-sbx-r19wm2ie",
         "/usr"
       ],
       "files_written": [],
       "net_peers": [],
       "event_counts": {
         "file": 158,
-        "net": 42,
+        "net": 46,
         "process": 1
       }
     },
     "events": [
       {
-        "ts": 1795821945.52117,
-        "pid": 3894,
+        "ts": 1795845598.334018,
+        "pid": 4886,
         "syscall": "execve",
         "kind": "process",
         "path": "/tmp/mcp-trace-guard/.venv/bin/python",
         "ret": "0"
       },
       {
-        "ts": 1795821945.530507,
-        "pid": 3894,
+        "ts": 1795845598.343182,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.530518,
-        "pid": 3894,
+        "ts": 1795845598.343194,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.530531,
-        "pid": 3894,
+        "ts": 1795845598.343208,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.53054,
-        "pid": 3894,
+        "ts": 1795845598.343217,
+        "pid": 4886,
         "syscall": "openat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "flags": "O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY",
-        "ret": "3</tmp/mtg-sbx-3_t86spu>"
+        "ret": "3</tmp/mtg-sbx-r19wm2ie>"
       },
       {
-        "ts": 1795821945.530777,
-        "pid": 3894,
+        "ts": 1795845598.343427,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.531034,
-        "pid": 3894,
+        "ts": 1795845598.34371,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.531847,
-        "pid": 3894,
+        "ts": 1795845598.344504,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.532055,
-        "pid": 3894,
+        "ts": 1795845598.344741,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.532497,
-        "pid": 3894,
+        "ts": 1795845598.34518,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.532673,
-        "pid": 3894,
+        "ts": 1795845598.345345,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.532947,
-        "pid": 3894,
+        "ts": 1795845598.345617,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.533809,
-        "pid": 3894,
+        "ts": 1795845598.346496,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.534166,
-        "pid": 3894,
+        "ts": 1795845598.346858,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.534926,
-        "pid": 3894,
+        "ts": 1795845598.347594,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.535088,
-        "pid": 3894,
+        "ts": 1795845598.347764,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.5357,
-        "pid": 3894,
+        "ts": 1795845598.348371,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.53642,
-        "pid": 3894,
+        "ts": 1795845598.349108,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.537335,
-        "pid": 3894,
+        "ts": 1795845598.350029,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.537513,
-        "pid": 3894,
+        "ts": 1795845598.350215,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.537771,
-        "pid": 3894,
+        "ts": 1795845598.350453,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.538007,
-        "pid": 3894,
+        "ts": 1795845598.350679,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.53868,
-        "pid": 3894,
+        "ts": 1795845598.351326,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.538904,
-        "pid": 3894,
+        "ts": 1795845598.351563,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.539226,
-        "pid": 3894,
+        "ts": 1795845598.351911,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.539415,
-        "pid": 3894,
+        "ts": 1795845598.35212,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.539793,
-        "pid": 3894,
+        "ts": 1795845598.352466,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.539974,
-        "pid": 3894,
+        "ts": 1795845598.352689,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.540164,
-        "pid": 3894,
+        "ts": 1795845598.3529,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.540249,
-        "pid": 3894,
+        "ts": 1795845598.352975,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.540316,
-        "pid": 3894,
+        "ts": 1795845598.353039,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.540377,
-        "pid": 3894,
+        "ts": 1795845598.353099,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.540438,
-        "pid": 3894,
+        "ts": 1795845598.35316,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.540551,
-        "pid": 3894,
+        "ts": 1795845598.353276,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.541079,
-        "pid": 3894,
+        "ts": 1795845598.353792,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.542691,
-        "pid": 3894,
+        "ts": 1795845598.35537,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.543347,
-        "pid": 3894,
+        "ts": 1795845598.356033,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.543738,
-        "pid": 3894,
+        "ts": 1795845598.35637,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.544016,
-        "pid": 3894,
+        "ts": 1795845598.356636,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.544253,
-        "pid": 3894,
+        "ts": 1795845598.356876,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.544635,
-        "pid": 3894,
+        "ts": 1795845598.357224,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.544842,
-        "pid": 3894,
+        "ts": 1795845598.357418,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.545385,
-        "pid": 3894,
+        "ts": 1795845598.35794,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.545598,
-        "pid": 3894,
+        "ts": 1795845598.35817,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.545981,
-        "pid": 3894,
+        "ts": 1795845598.358503,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.54654,
-        "pid": 3894,
+        "ts": 1795845598.359063,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.548042,
-        "pid": 3894,
+        "ts": 1795845598.360502,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.548236,
-        "pid": 3894,
+        "ts": 1795845598.360719,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.548582,
-        "pid": 3894,
+        "ts": 1795845598.361056,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.548811,
-        "pid": 3894,
+        "ts": 1795845598.361272,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.549728,
-        "pid": 3894,
+        "ts": 1795845598.36221,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.550241,
-        "pid": 3894,
+        "ts": 1795845598.362692,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.552071,
-        "pid": 3894,
+        "ts": 1795845598.364532,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.552324,
-        "pid": 3894,
+        "ts": 1795845598.364831,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.553537,
-        "pid": 3894,
+        "ts": 1795845598.366068,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.554044,
-        "pid": 3894,
+        "ts": 1795845598.366473,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.557236,
-        "pid": 3894,
+        "ts": 1795845598.369816,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.560814,
-        "pid": 3894,
+        "ts": 1795845598.373444,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.561325,
-        "pid": 3894,
+        "ts": 1795845598.373975,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.561588,
-        "pid": 3894,
+        "ts": 1795845598.374232,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp",
         "ret": "0"
       },
       {
-        "ts": 1795821945.5616,
-        "pid": 3894,
+        "ts": 1795845598.374245,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard",
         "ret": "0"
       },
       {
-        "ts": 1795821945.561613,
-        "pid": 3894,
+        "ts": 1795845598.374257,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/.venv",
         "ret": "0"
       },
       {
-        "ts": 1795821945.56169,
-        "pid": 3894,
+        "ts": 1795845598.374316,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/usr",
         "ret": "0"
       },
       {
-        "ts": 1795821945.561833,
-        "pid": 3894,
+        "ts": 1795845598.374459,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.562339,
-        "pid": 3894,
+        "ts": 1795845598.374954,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/usr",
         "ret": "0"
       },
       {
-        "ts": 1795821945.562615,
-        "pid": 3894,
+        "ts": 1795845598.375236,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.562853,
-        "pid": 3894,
+        "ts": 1795845598.375445,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.563224,
-        "pid": 3894,
+        "ts": 1795845598.37583,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.563593,
-        "pid": 3894,
+        "ts": 1795845598.376197,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.564441,
-        "pid": 3894,
+        "ts": 1795845598.377048,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.564637,
-        "pid": 3894,
+        "ts": 1795845598.377248,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.56576,
-        "pid": 3894,
+        "ts": 1795845598.378311,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.566064,
-        "pid": 3894,
+        "ts": 1795845598.37858,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.566921,
-        "pid": 3894,
+        "ts": 1795845598.379434,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.567407,
-        "pid": 3894,
+        "ts": 1795845598.37993,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.568915,
-        "pid": 3894,
+        "ts": 1795845598.381493,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.569501,
-        "pid": 3894,
+        "ts": 1795845598.382082,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.56972,
-        "pid": 3894,
+        "ts": 1795845598.382289,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.570114,
-        "pid": 3894,
+        "ts": 1795845598.382676,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.570303,
-        "pid": 3894,
+        "ts": 1795845598.382856,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.5706,
-        "pid": 3894,
+        "ts": 1795845598.383153,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.574884,
-        "pid": 3894,
+        "ts": 1795845598.387449,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.575056,
-        "pid": 3894,
+        "ts": 1795845598.387618,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.575576,
-        "pid": 3894,
+        "ts": 1795845598.388139,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.576171,
-        "pid": 3894,
+        "ts": 1795845598.388748,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.583215,
-        "pid": 3894,
+        "ts": 1795845598.395857,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.583807,
-        "pid": 3894,
+        "ts": 1795845598.396439,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.58416,
-        "pid": 3894,
+        "ts": 1795845598.396811,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.584353,
-        "pid": 3894,
+        "ts": 1795845598.397015,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.59583,
-        "pid": 3894,
+        "ts": 1795845598.408462,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.595977,
-        "pid": 3894,
+        "ts": 1795845598.408638,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.600297,
-        "pid": 3894,
+        "ts": 1795845598.412984,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.60056,
-        "pid": 3894,
+        "ts": 1795845598.413261,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.600843,
-        "pid": 3894,
+        "ts": 1795845598.41351,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.601192,
-        "pid": 3894,
+        "ts": 1795845598.413891,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.601809,
-        "pid": 3894,
+        "ts": 1795845598.414501,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.60327,
-        "pid": 3894,
+        "ts": 1795845598.41597,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.61139,
-        "pid": 3894,
+        "ts": 1795845598.424026,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.617082,
-        "pid": 3894,
+        "ts": 1795845598.429754,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.617307,
-        "pid": 3894,
+        "ts": 1795845598.429975,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.617557,
-        "pid": 3894,
+        "ts": 1795845598.430143,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.61929,
-        "pid": 3894,
+        "ts": 1795845598.43179,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.627952,
-        "pid": 3894,
+        "ts": 1795845598.440679,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.627981,
-        "pid": 3894,
+        "ts": 1795845598.440715,
+        "pid": 4886,
         "syscall": "openat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "flags": "O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY",
-        "ret": "3</tmp/mtg-sbx-3_t86spu>"
+        "ret": "3</tmp/mtg-sbx-r19wm2ie>"
       },
       {
-        "ts": 1795821945.820263,
-        "pid": 3894,
+        "ts": 1795845598.635103,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.82486,
-        "pid": 3894,
+        "ts": 1795845598.639681,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.825465,
-        "pid": 3894,
+        "ts": 1795845598.640281,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.826548,
-        "pid": 3894,
+        "ts": 1795845598.641367,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.826984,
-        "pid": 3894,
+        "ts": 1795845598.641778,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.82946,
-        "pid": 3894,
+        "ts": 1795845598.64427,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.831767,
-        "pid": 3894,
+        "ts": 1795845598.646578,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.840639,
-        "pid": 3894,
+        "ts": 1795845598.655772,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.841294,
-        "pid": 3894,
+        "ts": 1795845598.656457,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.842289,
-        "pid": 3894,
+        "ts": 1795845598.657455,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.842534,
-        "pid": 3894,
+        "ts": 1795845598.657717,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.842881,
-        "pid": 3894,
+        "ts": 1795845598.658071,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.860995,
-        "pid": 3894,
+        "ts": 1795845598.678487,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.870185,
-        "pid": 3894,
+        "ts": 1795845598.687607,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.871079,
-        "pid": 3894,
+        "ts": 1795845598.688538,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.873782,
-        "pid": 3894,
+        "ts": 1795845598.691256,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.878949,
-        "pid": 3894,
+        "ts": 1795845598.696308,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.879248,
-        "pid": 3894,
+        "ts": 1795845598.696597,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.879337,
-        "pid": 3894,
+        "ts": 1795845598.696697,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.880204,
-        "pid": 3894,
+        "ts": 1795845598.697572,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.880521,
-        "pid": 3894,
+        "ts": 1795845598.697916,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.883269,
-        "pid": 3894,
+        "ts": 1795845598.70076,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.887544,
-        "pid": 3894,
+        "ts": 1795845598.705163,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.929581,
-        "pid": 3894,
+        "ts": 1795845598.74858,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.931088,
-        "pid": 3894,
+        "ts": 1795845598.750078,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.932505,
-        "pid": 3894,
+        "ts": 1795845598.751494,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.932873,
-        "pid": 3894,
+        "ts": 1795845598.751848,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.933315,
-        "pid": 3894,
+        "ts": 1795845598.752285,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.93361,
-        "pid": 3894,
+        "ts": 1795845598.752634,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.933834,
-        "pid": 3894,
+        "ts": 1795845598.752854,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.93432,
-        "pid": 3894,
+        "ts": 1795845598.753311,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.935528,
-        "pid": 3894,
+        "ts": 1795845598.754532,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.940185,
-        "pid": 3894,
+        "ts": 1795845598.759223,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.940681,
-        "pid": 3894,
+        "ts": 1795845598.759735,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.941804,
-        "pid": 3894,
+        "ts": 1795845598.760926,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.949368,
-        "pid": 3894,
+        "ts": 1795845598.768699,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.950909,
-        "pid": 3894,
+        "ts": 1795845598.770238,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.951424,
-        "pid": 3894,
+        "ts": 1795845598.770757,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.952225,
-        "pid": 3894,
+        "ts": 1795845598.771552,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.959267,
-        "pid": 3894,
+        "ts": 1795845598.778723,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.962573,
-        "pid": 3894,
+        "ts": 1795845598.782173,
+        "pid": 4886,
         "syscall": "openat",
         "kind": "file",
         "path": "/opt/pyca/cryptography/openssl/openssl.cnf",
@@ -1342,434 +1348,465 @@
         "ret": "-1 ENOENT (No such file or directory)"
       },
       {
-        "ts": 1795821945.962872,
-        "pid": 3894,
+        "ts": 1795845598.782455,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.983583,
-        "pid": 3894,
+        "ts": 1795845598.80379,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.984225,
-        "pid": 3894,
+        "ts": 1795845598.804421,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.992635,
-        "pid": 3894,
+        "ts": 1795845598.813192,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.992747,
-        "pid": 3894,
+        "ts": 1795845598.813271,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.992818,
-        "pid": 3894,
+        "ts": 1795845598.81334,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821945.994139,
-        "pid": 3894,
+        "ts": 1795845598.814651,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821946.034131,
-        "pid": 3894,
+        "ts": 1795845598.855467,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821946.035719,
-        "pid": 3894,
+        "ts": 1795845598.857067,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821946.038115,
-        "pid": 3894,
+        "ts": 1795845598.859518,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821946.039802,
-        "pid": 3894,
+        "ts": 1795845598.8612,
+        "pid": 4886,
         "syscall": "getsockname",
         "kind": "net",
         "ret": "0"
       },
       {
-        "ts": 1795821946.039816,
-        "pid": 3894,
+        "ts": 1795845598.861213,
+        "pid": 4886,
         "syscall": "getsockname",
         "kind": "net",
         "ret": "0"
       },
       {
-        "ts": 1795821946.04088,
-        "pid": 3894,
+        "ts": 1795845598.862248,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821946.048881,
-        "pid": 3894,
+        "ts": 1795845598.870183,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/etc/zoneinfo",
         "ret": "-1 ENOENT (No such file or directory)"
       },
       {
-        "ts": 1795821946.050453,
-        "pid": 3894,
+        "ts": 1795845598.871777,
+        "pid": 4886,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821946.06397,
-        "pid": 3895,
+        "ts": 1795845598.88533,
+        "pid": 4887,
         "syscall": "sendto",
         "kind": "net",
         "path": "\\0",
         "ret": "1"
       },
       {
-        "ts": 1795821946.06408,
-        "pid": 3894,
+        "ts": 1795845598.885429,
+        "pid": 4886,
         "syscall": "recvfrom",
         "kind": "net",
         "path": "\\0",
         "ret": "1"
       },
       {
-        "ts": 1795821946.064113,
-        "pid": 3894,
+        "ts": 1795845598.885452,
+        "pid": 4886,
         "syscall": "recvfrom",
         "kind": "net",
         "ret": "-1 EAGAIN (Resource temporarily unavailable)"
       },
       {
-        "ts": 1795821946.065601,
-        "pid": 3896,
+        "ts": 1795845598.887361,
+        "pid": 4888,
         "syscall": "sendto",
         "kind": "net",
         "path": "\\0",
         "ret": "1"
       },
       {
-        "ts": 1795821946.065684,
-        "pid": 3894,
+        "ts": 1795845598.887425,
+        "pid": 4886,
         "syscall": "recvfrom",
         "kind": "net",
         "path": "\\0",
         "ret": "1"
       },
       {
-        "ts": 1795821946.065701,
-        "pid": 3894,
+        "ts": 1795845598.887448,
+        "pid": 4886,
         "syscall": "recvfrom",
         "kind": "net",
         "ret": "-1 EAGAIN (Resource temporarily unavailable)"
       },
       {
-        "ts": 1795821946.066215,
-        "pid": 3896,
+        "ts": 1795845598.887908,
+        "pid": 4888,
         "syscall": "sendto",
         "kind": "net",
         "path": "\\0",
         "ret": "1"
       },
       {
-        "ts": 1795821946.066258,
-        "pid": 3895,
+        "ts": 1795845598.887948,
+        "pid": 4886,
+        "syscall": "recvfrom",
+        "kind": "net",
+        "path": "\\0",
+        "ret": "1"
+      },
+      {
+        "ts": 1795845598.887969,
+        "pid": 4886,
+        "syscall": "recvfrom",
+        "kind": "net",
+        "ret": "-1 EAGAIN (Resource temporarily unavailable)"
+      },
+      {
+        "ts": 1795845598.888064,
+        "pid": 4887,
         "syscall": "sendto",
         "kind": "net",
         "path": "\\0",
         "ret": "1"
       },
       {
-        "ts": 1795821946.0663,
-        "pid": 3894,
+        "ts": 1795845598.888134,
+        "pid": 4886,
         "syscall": "recvfrom",
         "kind": "net",
-        "path": "\\0\\0",
-        "ret": "2"
+        "path": "\\0",
+        "ret": "1"
       },
       {
-        "ts": 1795821946.066312,
-        "pid": 3894,
+        "ts": 1795845598.888145,
+        "pid": 4886,
         "syscall": "recvfrom",
         "kind": "net",
         "ret": "-1 EAGAIN (Resource temporarily unavailable)"
       },
       {
-        "ts": 1795821946.066671,
-        "pid": 3895,
+        "ts": 1795845598.888511,
+        "pid": 4887,
         "syscall": "sendto",
         "kind": "net",
         "path": "\\0",
         "ret": "1"
       },
       {
-        "ts": 1795821946.066814,
-        "pid": 3894,
+        "ts": 1795845598.888944,
+        "pid": 4886,
         "syscall": "recvfrom",
         "kind": "net",
         "path": "\\0",
         "ret": "1"
       },
       {
-        "ts": 1795821946.066826,
-        "pid": 3894,
+        "ts": 1795845598.888967,
+        "pid": 4886,
         "syscall": "recvfrom",
         "kind": "net",
         "ret": "-1 EAGAIN (Resource temporarily unavailable)"
       },
       {
-        "ts": 1795821946.068022,
-        "pid": 3896,
+        "ts": 1795845598.889958,
+        "pid": 4888,
         "syscall": "sendto",
         "kind": "net",
         "path": "\\0",
         "ret": "1"
       },
       {
-        "ts": 1795821946.068102,
-        "pid": 3894,
+        "ts": 1795845598.890007,
+        "pid": 4886,
         "syscall": "recvfrom",
         "kind": "net",
         "path": "\\0",
         "ret": "1"
       },
       {
-        "ts": 1795821946.068126,
-        "pid": 3894,
+        "ts": 1795845598.890029,
+        "pid": 4886,
         "syscall": "recvfrom",
         "kind": "net",
         "ret": "-1 EAGAIN (Resource temporarily unavailable)"
       },
       {
-        "ts": 1795821946.068413,
-        "pid": 3896,
+        "ts": 1795845598.89033,
+        "pid": 4888,
         "syscall": "sendto",
         "kind": "net",
         "path": "\\0",
         "ret": "1"
       },
       {
-        "ts": 1795821946.068447,
-        "pid": 3894,
+        "ts": 1795845598.890514,
+        "pid": 4886,
         "syscall": "recvfrom",
         "kind": "net",
         "path": "\\0",
         "ret": "1"
       },
       {
-        "ts": 1795821946.068464,
-        "pid": 3894,
+        "ts": 1795845598.890528,
+        "pid": 4886,
         "syscall": "recvfrom",
         "kind": "net",
         "ret": "-1 EAGAIN (Resource temporarily unavailable)"
       },
       {
-        "ts": 1795821946.068726,
-        "pid": 3895,
+        "ts": 1795845598.890556,
+        "pid": 4887,
         "syscall": "sendto",
         "kind": "net",
         "path": "\\0",
         "ret": "1"
       },
       {
-        "ts": 1795821946.068805,
-        "pid": 3894,
+        "ts": 1795845598.890762,
+        "pid": 4886,
         "syscall": "recvfrom",
         "kind": "net",
         "path": "\\0",
         "ret": "1"
       },
       {
-        "ts": 1795821946.068817,
-        "pid": 3894,
+        "ts": 1795845598.890774,
+        "pid": 4886,
         "syscall": "recvfrom",
         "kind": "net",
         "ret": "-1 EAGAIN (Resource temporarily unavailable)"
       },
       {
-        "ts": 1795821946.069681,
-        "pid": 3896,
+        "ts": 1795845598.891591,
+        "pid": 4888,
         "syscall": "sendto",
         "kind": "net",
         "path": "\\0",
         "ret": "1"
       },
       {
-        "ts": 1795821946.069739,
-        "pid": 3894,
+        "ts": 1795845598.891658,
+        "pid": 4886,
         "syscall": "recvfrom",
         "kind": "net",
         "path": "\\0",
         "ret": "1"
       },
       {
-        "ts": 1795821946.069762,
-        "pid": 3894,
+        "ts": 1795845598.891672,
+        "pid": 4886,
         "syscall": "recvfrom",
         "kind": "net",
         "ret": "-1 EAGAIN (Resource temporarily unavailable)"
       },
       {
-        "ts": 1795821946.070218,
-        "pid": 3896,
+        "ts": 1795845598.892121,
+        "pid": 4888,
         "syscall": "sendto",
         "kind": "net",
         "path": "\\0",
         "ret": "1"
       },
       {
-        "ts": 1795821946.070277,
-        "pid": 3894,
+        "ts": 1795845598.892174,
+        "pid": 4886,
         "syscall": "recvfrom",
         "kind": "net",
         "path": "\\0",
         "ret": "1"
       },
       {
-        "ts": 1795821946.070297,
-        "pid": 3894,
+        "ts": 1795845598.892195,
+        "pid": 4886,
         "syscall": "recvfrom",
         "kind": "net",
         "ret": "-1 EAGAIN (Resource temporarily unavailable)"
       },
       {
-        "ts": 1795821946.070684,
-        "pid": 3894,
-        "syscall": "recvfrom",
+        "ts": 1795845598.892452,
+        "pid": 4888,
+        "syscall": "sendto",
         "kind": "net",
-        "path": "\\0\\0",
-        "ret": "2"
+        "path": "\\0",
+        "ret": "1"
       },
       {
-        "ts": 1795821946.070708,
-        "pid": 3894,
+        "ts": 1795845598.892554,
+        "pid": 4886,
+        "syscall": "recvfrom",
+        "kind": "net",
+        "path": "\\0",
+        "ret": "1"
+      },
+      {
+        "ts": 1795845598.892709,
+        "pid": 4886,
+        "syscall": "recvfrom",
+        "kind": "net",
+        "path": "\\0",
+        "ret": "1"
+      },
+      {
+        "ts": 1795845598.89272,
+        "pid": 4886,
         "syscall": "recvfrom",
         "kind": "net",
         "ret": "-1 EAGAIN (Resource temporarily unavailable)"
       },
       {
-        "ts": 1795821946.0717,
-        "pid": 3896,
+        "ts": 1795845598.893722,
+        "pid": 4888,
         "syscall": "newfstatat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-3_t86spu",
+        "path": "/tmp/mtg-sbx-r19wm2ie",
         "ret": "0"
       },
       {
-        "ts": 1795821946.072512,
-        "pid": 3896,
+        "ts": 1795845598.89466,
+        "pid": 4888,
         "syscall": "sendto",
         "kind": "net",
         "path": "\\0",
         "ret": "1"
       },
       {
-        "ts": 1795821946.072579,
-        "pid": 3894,
+        "ts": 1795845598.894723,
+        "pid": 4886,
         "syscall": "recvfrom",
         "kind": "net",
         "path": "\\0",
         "ret": "1"
       },
       {
-        "ts": 1795821946.072594,
-        "pid": 3894,
-        "syscall": "recvfrom",
-        "kind": "net",
-        "ret": "-1 EAGAIN (Resource temporarily unavailable)"
-      },
-      {
-        "ts": 1795821946.073053,
-        "pid": 3896,
-        "syscall": "sendto",
-        "kind": "net",
-        "path": "\\0",
-        "ret": "1"
-      },
-      {
-        "ts": 1795821946.073099,
-        "pid": 3894,
-        "syscall": "recvfrom",
-        "kind": "net",
-        "path": "\\0",
-        "ret": "1"
-      },
-      {
-        "ts": 1795821946.073111,
-        "pid": 3894,
+        "ts": 1795845598.894751,
+        "pid": 4886,
         "syscall": "recvfrom",
         "kind": "net",
         "ret": "-1 EAGAIN (Resource temporarily unavailable)"
       },
       {
-        "ts": 1795821946.073417,
-        "pid": 3896,
+        "ts": 1795845598.895169,
+        "pid": 4888,
         "syscall": "sendto",
         "kind": "net",
         "path": "\\0",
         "ret": "1"
       },
       {
-        "ts": 1795821946.073456,
-        "pid": 3895,
+        "ts": 1795845598.895204,
+        "pid": 4886,
+        "syscall": "recvfrom",
+        "kind": "net",
+        "path": "\\0",
+        "ret": "1"
+      },
+      {
+        "ts": 1795845598.895226,
+        "pid": 4886,
+        "syscall": "recvfrom",
+        "kind": "net",
+        "ret": "-1 EAGAIN (Resource temporarily unavailable)"
+      },
+      {
+        "ts": 1795845598.89551,
+        "pid": 4888,
         "syscall": "sendto",
         "kind": "net",
         "path": "\\0",
         "ret": "1"
       },
       {
-        "ts": 1795821946.073517,
-        "pid": 3894,
+        "ts": 1795845598.895539,
+        "pid": 4887,
+        "syscall": "sendto",
+        "kind": "net",
+        "path": "\\0",
+        "ret": "1"
+      },
+      {
+        "ts": 1795845598.895578,
+        "pid": 4886,
         "syscall": "recvfrom",
         "kind": "net",
         "path": "\\0\\0",
         "ret": "2"
       },
       {
-        "ts": 1795821946.073529,
-        "pid": 3894,
+        "ts": 1795845598.89559,
+        "pid": 4886,
         "syscall": "recvfrom",
         "kind": "net",
         "ret": "-1 EAGAIN (Resource temporarily unavailable)"

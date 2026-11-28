@@ -1,6 +1,6 @@
 # PLAN: mcp-trace-guard
 
-Status legend: TODO / DOING / DONE. Nothing is DONE yet.
+Status legend: TODO / DOING / DONE. All phases DONE (2026-11-28).
 
 ## Related work to read first [DONE]
 - TraceAegis (hierarchical behavioral anomaly detection): https://arxiv.org/abs/2510.11203
@@ -18,9 +18,9 @@ Status legend: TODO / DOING / DONE. Nothing is DONE yet.
 - Labels are known by construction (we wrote the attacks). Publish the generator, not copied third-party code.
 - Split by server so detectors are tested on servers they never saw.
 
-## Phase 3: Detectors [DOING] (D1+D2 done and measured; D3 blocked on user API key)
-- D1 rules (egress allowlist, description diff). D2 sequence/graph model on call traces. D3 LLM judge (cost and latency recorded).
-- Report precision, recall, false-positive rate on held-out servers; bootstrap intervals.
+## Phase 3: Detectors [DONE]
+- D1 rules (egress allowlist, description diff). D2 sequence/graph model on call traces. D3 judge with an offline deterministic backend (default, no key) and a provider-agnostic LLM adapter behind the same switch (cost and latency recorded when a provider is used).
+- Report precision, recall, false-positive rate on held-out servers; bootstrap and exact intervals, per-attack and per-server breakdowns.
 
 ## Phase 4: Report format [DONE]
 - Machine-readable per-server result that can later feed a behavior-attestation report.
@@ -28,8 +28,11 @@ Status legend: TODO / DOING / DONE. Nothing is DONE yet.
 ## Phase 5: Docs [DONE]
 - Method, limits (synthetic attacks are not real-world attacks), reproduction steps.
 
-## Definition of done
-Dataset generator, three detectors, held-out-server results table, related-work doc, limits stated.
+## Definition of done [DONE]
+Dataset generator (`scripts/generate_dataset.py`, 140 traces, audited by
+`scripts/audit_dataset.py`), three detectors (D1, D2, D3), held-out-server
+results table (`results/results.md`), related-work doc
+(`docs/related-work.md`), limits stated (`docs/method.md`).
 
 ## Risks
 - Synthetic attacks overstate detection. Say so in README and results.

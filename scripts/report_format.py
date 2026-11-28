@@ -34,15 +34,26 @@ from __future__ import annotations
 import glob
 import json
 import os
+import subprocess
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
+# Detector name in results["detectors"] -> key in results["per_trace"]
+DETECTOR_KEYS = {"d1_rules": "d1", "d2_sequence_model": "d2",
+                 "d3_judge": "d3", "ensemble_any": "ensemble_any"}
+
 
 def newest_results() -> str:
-    files = sorted(glob.glob(os.path.join(REPO, "results", "results_*.json")))
+    """The results file for the current commit, else the newest by mtime."""
+    files = glob.glob(os.path.join(REPO, "results", "results_*.json"))
     if not files:
         raise SystemExit("no results/results_*.json; run scripts/evaluate.py")
-    return files[-1]
+    head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=REPO,
+                                   text=True).strip()[:12]
+    for path in files:
+        if os.path.basename(path) == f"results_{head}.json":
+            return path
+    return max(files, key=os.path.getmtime)
 
 
 def main() -> None:
@@ -91,11 +102,12 @@ def main() -> None:
             "notes": "SYNTHETIC attacks; see docs/dataset.md limits",
         }
         for det in detectors:
-            flagged = [r["path"] for r in recs if r.get(det) == 1]
+            key = DETECTOR_KEYS.get(det, det)
+            flagged = [r["path"] for r in recs if r.get(key) == 1]
             missed = [r["path"] for r in recs
-                      if r["label"] == "malicious" and r.get(det) == 0]
+                      if r["label"] == "malicious" and r.get(key) == 0]
             false_pos = [r["path"] for r in recs
-                         if r["label"] == "benign" and r.get(det) == 1]
+                         if r["label"] == "benign" and r.get(key) == 1]
             entry = {"flagged": sorted(flagged),
                      "missed_attacks": sorted(missed),
                      "false_positives": sorted(false_pos)}
@@ -116,7 +128,7 @@ def main() -> None:
     print(f"wrote {out}")
     for server, rec in report["servers"].items():
         counts = ", ".join(
-            f"{d.split('_')[0]}={len(rec['detectors'][d]['flagged'])}"
+            f"{DETECTOR_KEYS.get(d, d)}={len(rec['detectors'][d]['flagged'])}"
             for d in detectors)
         print(f"  {server}: {rec['traces']} split={rec['split']} "
               f"flagged({counts})")

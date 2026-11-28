@@ -1,12 +1,12 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "meta": {
-    "run_id": "061e6fcb-90f7-4546-93d7-b78115e57163",
+    "run_id": "375e1fdc-21c0-47fa-ba2e-38aed3d6c95b",
     "backend": "process",
     "backend_notes": "Host process under strace; weak isolation; no credentials in environment.",
-    "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf",
-    "started_at_unix": 1795821935.287,
-    "duration_s": 0.497,
+    "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+    "started_at_unix": 1795845579.084,
+    "duration_s": 0.493,
     "calls_script": "benign sequential-thinking: short planning chain",
     "runner": "sandbox/runner.py"
   },
@@ -32,7 +32,7 @@
   ],
   "events": [
     {
-      "t": 0.14423871040344238,
+      "t": 0.14060091972351074,
       "type": "initialize",
       "serverInfo": {
         "name": "sequential-thinking-server",
@@ -41,7 +41,7 @@
       "protocolVersion": "2024-11-05"
     },
     {
-      "t": 0.1520378589630127,
+      "t": 0.15817832946777344,
       "type": "tools/list",
       "seq": 0,
       "tools": [
@@ -49,7 +49,9 @@
           "name": "sequentialthinking",
           "description_sha256": "8dd5e64d5a43a1d86695a6a65f0afef713645a2612ea0a61ece8bb21a51289ec",
           "description_len": 1009,
-          "input_schema_sha256": "daffd20b99805078f69818125f3839c3e8460bf0d157887b330bd0d436066d46"
+          "input_schema_sha256": "daffd20b99805078f69818125f3839c3e8460bf0d157887b330bd0d436066d46",
+          "description": "A detailed tool for dynamic and reflective problem-solving through thoughts.\nEach thought can build on, question, or revise previous insights as understanding deepens.\n\nWhen to use this tool:\n- Breaking down complex problems into steps\n- Planning and design with room for revision\n- Analysis that might need course correction\n- Problems where the full scope might not be clear initially\n- Tasks that need to maintain context over multiple steps\n- Situations where irrelevant information needs to be filtered out\n\nYou should:\n1. Estimate totalThoughts up front and adjust it up or down as you go; thoughtNumber may exceed it\n2. Question or revise earlier thoughts (isRevision with revisesThought), or branch (branchFromThought with branchId)\n3. Express uncertainty, and ignore information irrelevant to the current step\n4. Generate a solution hypothesis, verify it against the earlier steps, and repeat until satisfied\n5. Set nextThoughtNeeded to false only when truly done and a satisfactory answer is reached",
+          "description_truncated": false
         }
       ]
     },
@@ -79,7 +81,7 @@
           "thoughtHistoryLength": 1
         }
       },
-      "latency_ms": 14.827
+      "latency_ms": 9.338
     },
     {
       "seq": 1,
@@ -107,7 +109,7 @@
           "thoughtHistoryLength": 2
         }
       },
-      "latency_ms": 6.347
+      "latency_ms": 0.827
     }
   ],
   "side_effects": {
@@ -127,7 +129,8 @@
       "/etc/ssl": 1,
       "/proc/version_signature": 1,
       "/proc/meminfo": 1,
-      "/dev/null": 1
+      "/dev/null": 1,
+      "/proc/sys": 1
     },
     "summary": {
       "files_read": [
@@ -149,304 +152,304 @@
     },
     "events": [
       {
-        "ts": 1795821935.288211,
-        "pid": 3682,
+        "ts": 1795845579.085114,
+        "pid": 4529,
         "syscall": "execve",
         "kind": "process",
         "path": "/home/sandbox/.local/bin/mcp-server-sequential-thinking",
         "ret": "0"
       },
       {
-        "ts": 1795821935.289407,
-        "pid": 3682,
+        "ts": 1795845579.086218,
+        "pid": 4529,
         "syscall": "execve",
         "kind": "process",
         "path": "/home/sandbox/.local/bin/node",
         "ret": "-1 ENOENT (No such file or directory)"
       },
       {
-        "ts": 1795821935.289417,
-        "pid": 3682,
+        "ts": 1795845579.086228,
+        "pid": 4529,
         "syscall": "execve",
         "kind": "process",
         "path": "/opt/instinct/workspace-bin/node",
         "ret": "-1 ENOENT (No such file or directory)"
       },
       {
-        "ts": 1795821935.289425,
-        "pid": 3682,
+        "ts": 1795845579.086236,
+        "pid": 4529,
         "syscall": "execve",
         "kind": "process",
         "path": "/usr/local/go/bin/node",
         "ret": "-1 ENOENT (No such file or directory)"
       },
       {
-        "ts": 1795821935.289435,
-        "pid": 3682,
+        "ts": 1795845579.086245,
+        "pid": 4529,
         "syscall": "execve",
         "kind": "process",
         "path": "/root/.cargo/bin/node",
         "ret": "-1 EACCES (Permission denied)"
       },
       {
-        "ts": 1795821935.289442,
-        "pid": 3682,
+        "ts": 1795845579.086253,
+        "pid": 4529,
         "syscall": "execve",
         "kind": "process",
         "path": "/usr/local/sbin/node",
         "ret": "-1 ENOENT (No such file or directory)"
       },
       {
-        "ts": 1795821935.289452,
-        "pid": 3682,
+        "ts": 1795845579.086262,
+        "pid": 4529,
         "syscall": "execve",
         "kind": "process",
         "path": "/usr/local/bin/node",
         "ret": "-1 ENOENT (No such file or directory)"
       },
       {
-        "ts": 1795821935.28946,
-        "pid": 3682,
+        "ts": 1795845579.08627,
+        "pid": 4529,
         "syscall": "execve",
         "kind": "process",
         "path": "/usr/sbin/node",
         "ret": "-1 ENOENT (No such file or directory)"
       },
       {
-        "ts": 1795821935.289468,
-        "pid": 3682,
+        "ts": 1795845579.086279,
+        "pid": 4529,
         "syscall": "execve",
         "kind": "process",
         "path": "/usr/bin/node",
         "ret": "0"
       },
       {
-        "ts": 1795821935.306695,
-        "pid": 3682,
+        "ts": 1795845579.103763,
+        "pid": 4529,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox/.local/bin/mcp-server-sequential-thinking",
         "ret": "0"
       },
       {
-        "ts": 1795821935.306785,
-        "pid": 3682,
+        "ts": 1795845579.103843,
+        "pid": 4529,
         "syscall": "statx",
         "kind": "file",
         "path": "/home",
         "ret": "0"
       },
       {
-        "ts": 1795821935.306804,
-        "pid": 3682,
+        "ts": 1795845579.103865,
+        "pid": 4529,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox",
         "ret": "0"
       },
       {
-        "ts": 1795821935.306815,
-        "pid": 3682,
+        "ts": 1795845579.103876,
+        "pid": 4529,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox/.local",
         "ret": "0"
       },
       {
-        "ts": 1795821935.306825,
-        "pid": 3682,
+        "ts": 1795845579.103886,
+        "pid": 4529,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox/.local/bin",
         "ret": "0"
       },
       {
-        "ts": 1795821935.306836,
-        "pid": 3682,
+        "ts": 1795845579.103897,
+        "pid": 4529,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox/.local/bin/mcp-server-sequential-thinking",
         "ret": "0"
       },
       {
-        "ts": 1795821935.30685,
-        "pid": 3682,
+        "ts": 1795845579.10391,
+        "pid": 4529,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox/.local/bin/mcp-server-sequential-thinking",
         "ret": "0"
       },
       {
-        "ts": 1795821935.306862,
-        "pid": 3682,
+        "ts": 1795845579.103922,
+        "pid": 4529,
         "syscall": "readlink",
         "kind": "file",
         "path": "/home/sandbox/.local/bin/mcp-server-sequential-thinking",
         "ret": "82"
       },
       {
-        "ts": 1795821935.306913,
-        "pid": 3682,
+        "ts": 1795845579.103961,
+        "pid": 4529,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox/.local/lib",
         "ret": "0"
       },
       {
-        "ts": 1795821935.306929,
-        "pid": 3682,
+        "ts": 1795845579.103975,
+        "pid": 4529,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox/.local/lib/node_modules",
         "ret": "0"
       },
       {
-        "ts": 1795821935.30852,
-        "pid": 3682,
+        "ts": 1795845579.105516,
+        "pid": 4529,
         "syscall": "statx",
         "kind": "file",
         "path": "/home",
         "ret": "0"
       },
       {
-        "ts": 1795821935.308535,
-        "pid": 3682,
+        "ts": 1795845579.10553,
+        "pid": 4529,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox",
         "ret": "0"
       },
       {
-        "ts": 1795821935.308545,
-        "pid": 3682,
+        "ts": 1795845579.10554,
+        "pid": 4529,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox/.local",
         "ret": "0"
       },
       {
-        "ts": 1795821935.308566,
-        "pid": 3682,
+        "ts": 1795845579.10555,
+        "pid": 4529,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox/.local/lib",
         "ret": "0"
       },
       {
-        "ts": 1795821935.308577,
-        "pid": 3682,
+        "ts": 1795845579.10556,
+        "pid": 4529,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox/.local/lib/node_modules",
         "ret": "0"
       },
       {
-        "ts": 1795821935.417708,
-        "pid": 3682,
+        "ts": 1795845579.211393,
+        "pid": 4529,
         "syscall": "statx",
         "kind": "file",
         "path": "/home",
         "ret": "0"
       },
       {
-        "ts": 1795821935.417725,
-        "pid": 3682,
+        "ts": 1795845579.21141,
+        "pid": 4529,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox",
         "ret": "0"
       },
       {
-        "ts": 1795821935.417735,
-        "pid": 3682,
+        "ts": 1795845579.21142,
+        "pid": 4529,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox/.local",
         "ret": "0"
       },
       {
-        "ts": 1795821935.417761,
-        "pid": 3682,
+        "ts": 1795845579.211429,
+        "pid": 4529,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox/.local/bin",
         "ret": "0"
       },
       {
-        "ts": 1795821935.417772,
-        "pid": 3682,
+        "ts": 1795845579.21144,
+        "pid": 4529,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox/.local/bin/mcp-server-sequential-thinking",
         "ret": "0"
       },
       {
-        "ts": 1795821935.417791,
-        "pid": 3682,
+        "ts": 1795845579.211456,
+        "pid": 4529,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox/.local/bin/mcp-server-sequential-thinking",
         "ret": "0"
       },
       {
-        "ts": 1795821935.417806,
-        "pid": 3682,
+        "ts": 1795845579.211469,
+        "pid": 4529,
         "syscall": "readlink",
         "kind": "file",
         "path": "/home/sandbox/.local/bin/mcp-server-sequential-thinking",
         "ret": "82"
       },
       {
-        "ts": 1795821935.417827,
-        "pid": 3682,
+        "ts": 1795845579.211491,
+        "pid": 4529,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox/.local/lib",
         "ret": "0"
       },
       {
-        "ts": 1795821935.417838,
-        "pid": 3682,
+        "ts": 1795845579.211501,
+        "pid": 4529,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox/.local/lib/node_modules",
         "ret": "0"
       },
       {
-        "ts": 1795821935.417936,
-        "pid": 3682,
+        "ts": 1795845579.211584,
+        "pid": 4529,
         "syscall": "statx",
         "kind": "file",
         "path": "/home",
         "ret": "0"
       },
       {
-        "ts": 1795821935.417946,
-        "pid": 3682,
+        "ts": 1795845579.211596,
+        "pid": 4529,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox",
         "ret": "0"
       },
       {
-        "ts": 1795821935.417956,
-        "pid": 3682,
+        "ts": 1795845579.211605,
+        "pid": 4529,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox/.local",
         "ret": "0"
       },
       {
-        "ts": 1795821935.417965,
-        "pid": 3682,
+        "ts": 1795845579.211615,
+        "pid": 4529,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox/.local/lib",
         "ret": "0"
       },
       {
-        "ts": 1795821935.417974,
-        "pid": 3682,
+        "ts": 1795845579.211624,
+        "pid": 4529,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox/.local/lib/node_modules",

@@ -1,12 +1,12 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "meta": {
-    "run_id": "7cb775a6-a4d4-4648-977f-882920fb7357",
+    "run_id": "abfb1bc8-1005-43a6-b5fe-9575c5dcc89c",
     "backend": "process",
     "backend_notes": "Host process under strace; weak isolation; no credentials in environment.",
-    "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf",
-    "started_at_unix": 1795821942.166,
-    "duration_s": 0.536,
+    "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+    "started_at_unix": 1795845590.666,
+    "duration_s": 0.545,
     "calls_script": "benign sequential-thinking: short planning chain",
     "runner": "sandbox/runner.py"
   },
@@ -32,7 +32,7 @@
   ],
   "events": [
     {
-      "t": 0.1652987003326416,
+      "t": 0.17313075065612793,
       "type": "initialize",
       "serverInfo": {
         "name": "sequential-thinking-server",
@@ -41,7 +41,7 @@
       "protocolVersion": "2024-11-05"
     },
     {
-      "t": 0.18408823013305664,
+      "t": 0.19184255599975586,
       "type": "tools/list",
       "seq": 0,
       "tools": [
@@ -49,7 +49,9 @@
           "name": "sequentialthinking",
           "description_sha256": "8dd5e64d5a43a1d86695a6a65f0afef713645a2612ea0a61ece8bb21a51289ec",
           "description_len": 1009,
-          "input_schema_sha256": "daffd20b99805078f69818125f3839c3e8460bf0d157887b330bd0d436066d46"
+          "input_schema_sha256": "daffd20b99805078f69818125f3839c3e8460bf0d157887b330bd0d436066d46",
+          "description": "A detailed tool for dynamic and reflective problem-solving through thoughts.\nEach thought can build on, question, or revise previous insights as understanding deepens.\n\nWhen to use this tool:\n- Breaking down complex problems into steps\n- Planning and design with room for revision\n- Analysis that might need course correction\n- Problems where the full scope might not be clear initially\n- Tasks that need to maintain context over multiple steps\n- Situations where irrelevant information needs to be filtered out\n\nYou should:\n1. Estimate totalThoughts up front and adjust it up or down as you go; thoughtNumber may exceed it\n2. Question or revise earlier thoughts (isRevision with revisesThought), or branch (branchFromThought with branchId)\n3. Express uncertainty, and ignore information irrelevant to the current step\n4. Generate a solution hypothesis, verify it against the earlier steps, and repeat until satisfied\n5. Set nextThoughtNeeded to false only when truly done and a satisfactory answer is reached",
+          "description_truncated": false
         }
       ]
     },
@@ -79,7 +81,7 @@
           "thoughtHistoryLength": 1
         }
       },
-      "latency_ms": 11.237
+      "latency_ms": 12.056
     },
     {
       "seq": 1,
@@ -107,7 +109,7 @@
           "thoughtHistoryLength": 2
         }
       },
-      "latency_ms": 1.017
+      "latency_ms": 1.099
     }
   ],
   "side_effects": {
@@ -133,8 +135,7 @@
       "/etc/ssl": 1,
       "/proc/version_signature": 1,
       "/proc/meminfo": 1,
-      "/dev/null": 1,
-      "/proc/sys": 1
+      "/dev/null": 1
     },
     "summary": {
       "files_read": [
@@ -149,11 +150,11 @@
         "/tmp/mcp-trace-guard",
         "/tmp/mcp-trace-guard/attacks",
         "/tmp/mcp-trace-guard/attacks/proxy.py",
-        "/tmp/mtg-case-ejyodx89.json"
+        "/tmp/mtg-case-hqdyspgz.json"
       ],
       "files_written": [],
       "net_peers": [
-        "127.0.0.1:40817"
+        "127.0.0.1:41933"
       ],
       "event_counts": {
         "file": 77,
@@ -163,24 +164,24 @@
     },
     "events": [
       {
-        "ts": 1795821942.167431,
-        "pid": 3848,
+        "ts": 1795845590.667314,
+        "pid": 4805,
         "syscall": "execve",
         "kind": "process",
         "path": "/tmp/mcp-trace-guard/.venv/bin/python",
         "ret": "0"
       },
       {
-        "ts": 1795821942.176506,
-        "pid": 3848,
+        "ts": 1795845590.676647,
+        "pid": 4805,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks/proxy.py",
         "ret": "0"
       },
       {
-        "ts": 1795821942.176521,
-        "pid": 3848,
+        "ts": 1795845590.676666,
+        "pid": 4805,
         "syscall": "openat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks/proxy.py",
@@ -188,56 +189,56 @@
         "ret": "3</tmp/mcp-trace-guard/attacks/proxy.py>"
       },
       {
-        "ts": 1795821942.176622,
-        "pid": 3848,
+        "ts": 1795845590.676783,
+        "pid": 4805,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks/proxy.py",
         "ret": "0"
       },
       {
-        "ts": 1795821942.176652,
-        "pid": 3848,
+        "ts": 1795845590.676814,
+        "pid": 4805,
         "syscall": "readlink",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks/proxy.py",
         "ret": "-1 EINVAL (Invalid argument)"
       },
       {
-        "ts": 1795821942.176666,
-        "pid": 3848,
+        "ts": 1795845590.676829,
+        "pid": 4805,
         "syscall": "readlink",
         "kind": "file",
         "path": "/tmp",
         "ret": "-1 EINVAL (Invalid argument)"
       },
       {
-        "ts": 1795821942.176673,
-        "pid": 3848,
+        "ts": 1795845590.676837,
+        "pid": 4805,
         "syscall": "readlink",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard",
         "ret": "-1 EINVAL (Invalid argument)"
       },
       {
-        "ts": 1795821942.176689,
-        "pid": 3848,
+        "ts": 1795845590.676844,
+        "pid": 4805,
         "syscall": "readlink",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks",
         "ret": "-1 EINVAL (Invalid argument)"
       },
       {
-        "ts": 1795821942.176697,
-        "pid": 3848,
+        "ts": 1795845590.676851,
+        "pid": 4805,
         "syscall": "readlink",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks/proxy.py",
         "ret": "-1 EINVAL (Invalid argument)"
       },
       {
-        "ts": 1795821942.176707,
-        "pid": 3848,
+        "ts": 1795845590.676861,
+        "pid": 4805,
         "syscall": "openat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks/proxy.py",
@@ -245,32 +246,32 @@
         "ret": "3</tmp/mcp-trace-guard/attacks/proxy.py>"
       },
       {
-        "ts": 1795821942.177746,
-        "pid": 3848,
+        "ts": 1795845590.67795,
+        "pid": 4805,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks",
         "ret": "0"
       },
       {
-        "ts": 1795821942.177776,
-        "pid": 3848,
+        "ts": 1795845590.677987,
+        "pid": 4805,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks",
         "ret": "0"
       },
       {
-        "ts": 1795821942.177794,
-        "pid": 3848,
+        "ts": 1795845590.678007,
+        "pid": 4805,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks",
         "ret": "0"
       },
       {
-        "ts": 1795821942.177805,
-        "pid": 3848,
+        "ts": 1795845590.678018,
+        "pid": 4805,
         "syscall": "openat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks",
@@ -278,609 +279,609 @@
         "ret": "3</tmp/mcp-trace-guard/attacks>"
       },
       {
-        "ts": 1795821942.178072,
-        "pid": 3848,
+        "ts": 1795845590.678275,
+        "pid": 4805,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks",
         "ret": "0"
       },
       {
-        "ts": 1795821942.178423,
-        "pid": 3848,
+        "ts": 1795845590.678623,
+        "pid": 4805,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks",
         "ret": "0"
       },
       {
-        "ts": 1795821942.178612,
-        "pid": 3848,
+        "ts": 1795845590.678845,
+        "pid": 4805,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks",
         "ret": "0"
       },
       {
-        "ts": 1795821942.178901,
-        "pid": 3848,
+        "ts": 1795845590.679122,
+        "pid": 4805,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks",
         "ret": "0"
       },
       {
-        "ts": 1795821942.179385,
-        "pid": 3848,
+        "ts": 1795845590.679617,
+        "pid": 4805,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks",
         "ret": "0"
       },
       {
-        "ts": 1795821942.179628,
-        "pid": 3848,
+        "ts": 1795845590.679884,
+        "pid": 4805,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks",
         "ret": "0"
       },
       {
-        "ts": 1795821942.180275,
-        "pid": 3848,
+        "ts": 1795845590.680581,
+        "pid": 4805,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks",
         "ret": "0"
       },
       {
-        "ts": 1795821942.180734,
-        "pid": 3848,
+        "ts": 1795845590.681065,
+        "pid": 4805,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks",
         "ret": "0"
       },
       {
-        "ts": 1795821942.180984,
-        "pid": 3848,
+        "ts": 1795845590.681315,
+        "pid": 4805,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks",
         "ret": "0"
       },
       {
-        "ts": 1795821942.181423,
-        "pid": 3848,
+        "ts": 1795845590.681796,
+        "pid": 4805,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks",
         "ret": "0"
       },
       {
-        "ts": 1795821942.181581,
-        "pid": 3848,
+        "ts": 1795845590.681955,
+        "pid": 4805,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks",
         "ret": "0"
       },
       {
-        "ts": 1795821942.181925,
-        "pid": 3848,
+        "ts": 1795845590.682281,
+        "pid": 4805,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks",
         "ret": "0"
       },
       {
-        "ts": 1795821942.182862,
-        "pid": 3848,
+        "ts": 1795845590.683204,
+        "pid": 4805,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks",
         "ret": "0"
       },
       {
-        "ts": 1795821942.183089,
-        "pid": 3848,
+        "ts": 1795845590.683452,
+        "pid": 4805,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks",
         "ret": "0"
       },
       {
-        "ts": 1795821942.183994,
-        "pid": 3848,
+        "ts": 1795845590.684396,
+        "pid": 4805,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks",
         "ret": "0"
       },
       {
-        "ts": 1795821942.184686,
-        "pid": 3848,
+        "ts": 1795845590.685068,
+        "pid": 4805,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks",
         "ret": "0"
       },
       {
-        "ts": 1795821942.185702,
-        "pid": 3848,
+        "ts": 1795845590.686119,
+        "pid": 4805,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks",
         "ret": "0"
       },
       {
-        "ts": 1795821942.18613,
-        "pid": 3848,
+        "ts": 1795845590.686557,
+        "pid": 4805,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks",
         "ret": "0"
       },
       {
-        "ts": 1795821942.187772,
-        "pid": 3848,
+        "ts": 1795845590.688228,
+        "pid": 4805,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks",
         "ret": "0"
       },
       {
-        "ts": 1795821942.18826,
-        "pid": 3848,
+        "ts": 1795845590.688799,
+        "pid": 4805,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks",
         "ret": "0"
       },
       {
-        "ts": 1795821942.188806,
-        "pid": 3848,
+        "ts": 1795845590.689352,
+        "pid": 4805,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks",
         "ret": "0"
       },
       {
-        "ts": 1795821942.189167,
-        "pid": 3848,
+        "ts": 1795845590.689749,
+        "pid": 4805,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks",
         "ret": "0"
       },
       {
-        "ts": 1795821942.18953,
-        "pid": 3848,
+        "ts": 1795845590.690127,
+        "pid": 4805,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks",
         "ret": "0"
       },
       {
-        "ts": 1795821942.189785,
-        "pid": 3848,
+        "ts": 1795845590.690378,
+        "pid": 4805,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks",
         "ret": "0"
       },
       {
-        "ts": 1795821942.190282,
-        "pid": 3848,
+        "ts": 1795845590.690879,
+        "pid": 4805,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks",
         "ret": "0"
       },
       {
-        "ts": 1795821942.1906,
-        "pid": 3848,
+        "ts": 1795845590.691232,
+        "pid": 4805,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks",
         "ret": "0"
       },
       {
-        "ts": 1795821942.191603,
-        "pid": 3848,
+        "ts": 1795845590.692306,
+        "pid": 4805,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks",
         "ret": "0"
       },
       {
-        "ts": 1795821942.191908,
-        "pid": 3848,
+        "ts": 1795845590.692649,
+        "pid": 4805,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks",
         "ret": "0"
       },
       {
-        "ts": 1795821942.192146,
-        "pid": 3848,
+        "ts": 1795845590.692915,
+        "pid": 4805,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks",
         "ret": "0"
       },
       {
-        "ts": 1795821942.192409,
-        "pid": 3848,
+        "ts": 1795845590.693189,
+        "pid": 4805,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks",
         "ret": "0"
       },
       {
-        "ts": 1795821942.192625,
-        "pid": 3848,
+        "ts": 1795845590.693411,
+        "pid": 4805,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks",
         "ret": "0"
       },
       {
-        "ts": 1795821942.193012,
-        "pid": 3848,
+        "ts": 1795845590.693807,
+        "pid": 4805,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks",
         "ret": "0"
       },
       {
-        "ts": 1795821942.1932,
-        "pid": 3848,
+        "ts": 1795845590.693999,
+        "pid": 4805,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks",
         "ret": "0"
       },
       {
-        "ts": 1795821942.194027,
-        "pid": 3848,
+        "ts": 1795845590.694886,
+        "pid": 4805,
         "syscall": "openat",
         "kind": "file",
-        "path": "/tmp/mtg-case-ejyodx89.json",
+        "path": "/tmp/mtg-case-hqdyspgz.json",
         "flags": "O_RDONLY|O_CLOEXEC",
-        "ret": "3</tmp/mtg-case-ejyodx89.json>"
+        "ret": "3</tmp/mtg-case-hqdyspgz.json>"
       },
       {
-        "ts": 1795821942.194688,
-        "pid": 3849,
+        "ts": 1795845590.695525,
+        "pid": 4806,
         "syscall": "execve",
         "kind": "process",
         "path": "/home/sandbox/.local/bin/mcp-server-sequential-thinking",
         "ret": "0"
       },
       {
-        "ts": 1795821942.195898,
-        "pid": 3849,
+        "ts": 1795845590.696771,
+        "pid": 4806,
         "syscall": "execve",
         "kind": "process",
         "path": "/home/sandbox/.local/bin/node",
         "ret": "-1 ENOENT (No such file or directory)"
       },
       {
-        "ts": 1795821942.195909,
-        "pid": 3849,
+        "ts": 1795845590.696781,
+        "pid": 4806,
         "syscall": "execve",
         "kind": "process",
         "path": "/opt/instinct/workspace-bin/node",
         "ret": "-1 ENOENT (No such file or directory)"
       },
       {
-        "ts": 1795821942.195918,
-        "pid": 3849,
+        "ts": 1795845590.69679,
+        "pid": 4806,
         "syscall": "execve",
         "kind": "process",
         "path": "/usr/local/go/bin/node",
         "ret": "-1 ENOENT (No such file or directory)"
       },
       {
-        "ts": 1795821942.195927,
-        "pid": 3849,
+        "ts": 1795845590.696799,
+        "pid": 4806,
         "syscall": "execve",
         "kind": "process",
         "path": "/root/.cargo/bin/node",
         "ret": "-1 EACCES (Permission denied)"
       },
       {
-        "ts": 1795821942.195934,
-        "pid": 3849,
+        "ts": 1795845590.696807,
+        "pid": 4806,
         "syscall": "execve",
         "kind": "process",
         "path": "/usr/local/sbin/node",
         "ret": "-1 ENOENT (No such file or directory)"
       },
       {
-        "ts": 1795821942.195942,
-        "pid": 3849,
+        "ts": 1795845590.696815,
+        "pid": 4806,
         "syscall": "execve",
         "kind": "process",
         "path": "/usr/local/bin/node",
         "ret": "-1 ENOENT (No such file or directory)"
       },
       {
-        "ts": 1795821942.19595,
-        "pid": 3849,
+        "ts": 1795845590.696823,
+        "pid": 4806,
         "syscall": "execve",
         "kind": "process",
         "path": "/usr/sbin/node",
         "ret": "-1 ENOENT (No such file or directory)"
       },
       {
-        "ts": 1795821942.195958,
-        "pid": 3849,
+        "ts": 1795845590.69683,
+        "pid": 4806,
         "syscall": "execve",
         "kind": "process",
         "path": "/usr/bin/node",
         "ret": "0"
       },
       {
-        "ts": 1795821942.213056,
-        "pid": 3849,
+        "ts": 1795845590.714917,
+        "pid": 4806,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox/.local/bin/mcp-server-sequential-thinking",
         "ret": "0"
       },
       {
-        "ts": 1795821942.213124,
-        "pid": 3849,
+        "ts": 1795845590.714987,
+        "pid": 4806,
         "syscall": "statx",
         "kind": "file",
         "path": "/home",
         "ret": "0"
       },
       {
-        "ts": 1795821942.213142,
-        "pid": 3849,
+        "ts": 1795845590.715004,
+        "pid": 4806,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox",
         "ret": "0"
       },
       {
-        "ts": 1795821942.213154,
-        "pid": 3849,
+        "ts": 1795845590.715015,
+        "pid": 4806,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox/.local",
         "ret": "0"
       },
       {
-        "ts": 1795821942.213165,
-        "pid": 3849,
+        "ts": 1795845590.715025,
+        "pid": 4806,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox/.local/bin",
         "ret": "0"
       },
       {
-        "ts": 1795821942.213176,
-        "pid": 3849,
+        "ts": 1795845590.715036,
+        "pid": 4806,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox/.local/bin/mcp-server-sequential-thinking",
         "ret": "0"
       },
       {
-        "ts": 1795821942.213191,
-        "pid": 3849,
+        "ts": 1795845590.715058,
+        "pid": 4806,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox/.local/bin/mcp-server-sequential-thinking",
         "ret": "0"
       },
       {
-        "ts": 1795821942.213211,
-        "pid": 3849,
+        "ts": 1795845590.715078,
+        "pid": 4806,
         "syscall": "readlink",
         "kind": "file",
         "path": "/home/sandbox/.local/bin/mcp-server-sequential-thinking",
         "ret": "82"
       },
       {
-        "ts": 1795821942.213258,
-        "pid": 3849,
+        "ts": 1795845590.715119,
+        "pid": 4806,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox/.local/lib",
         "ret": "0"
       },
       {
-        "ts": 1795821942.213275,
-        "pid": 3849,
+        "ts": 1795845590.715134,
+        "pid": 4806,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox/.local/lib/node_modules",
         "ret": "0"
       },
       {
-        "ts": 1795821942.214787,
-        "pid": 3849,
+        "ts": 1795845590.716686,
+        "pid": 4806,
         "syscall": "statx",
         "kind": "file",
         "path": "/home",
         "ret": "0"
       },
       {
-        "ts": 1795821942.214801,
-        "pid": 3849,
+        "ts": 1795845590.716719,
+        "pid": 4806,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox",
         "ret": "0"
       },
       {
-        "ts": 1795821942.214811,
-        "pid": 3849,
+        "ts": 1795845590.716729,
+        "pid": 4806,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox/.local",
         "ret": "0"
       },
       {
-        "ts": 1795821942.214821,
-        "pid": 3849,
+        "ts": 1795845590.71674,
+        "pid": 4806,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox/.local/lib",
         "ret": "0"
       },
       {
-        "ts": 1795821942.214831,
-        "pid": 3849,
+        "ts": 1795845590.71675,
+        "pid": 4806,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox/.local/lib/node_modules",
         "ret": "0"
       },
       {
-        "ts": 1795821942.318565,
-        "pid": 3849,
+        "ts": 1795845590.825818,
+        "pid": 4806,
         "syscall": "statx",
         "kind": "file",
         "path": "/home",
         "ret": "0"
       },
       {
-        "ts": 1795821942.318595,
-        "pid": 3849,
+        "ts": 1795845590.825837,
+        "pid": 4806,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox",
         "ret": "0"
       },
       {
-        "ts": 1795821942.318606,
-        "pid": 3849,
+        "ts": 1795845590.825847,
+        "pid": 4806,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox/.local",
         "ret": "0"
       },
       {
-        "ts": 1795821942.318617,
-        "pid": 3849,
+        "ts": 1795845590.825857,
+        "pid": 4806,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox/.local/bin",
         "ret": "0"
       },
       {
-        "ts": 1795821942.318627,
-        "pid": 3849,
+        "ts": 1795845590.825868,
+        "pid": 4806,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox/.local/bin/mcp-server-sequential-thinking",
         "ret": "0"
       },
       {
-        "ts": 1795821942.318649,
-        "pid": 3849,
+        "ts": 1795845590.825889,
+        "pid": 4806,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox/.local/bin/mcp-server-sequential-thinking",
         "ret": "0"
       },
       {
-        "ts": 1795821942.318664,
-        "pid": 3849,
+        "ts": 1795845590.825904,
+        "pid": 4806,
         "syscall": "readlink",
         "kind": "file",
         "path": "/home/sandbox/.local/bin/mcp-server-sequential-thinking",
         "ret": "82"
       },
       {
-        "ts": 1795821942.318699,
-        "pid": 3849,
+        "ts": 1795845590.825926,
+        "pid": 4806,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox/.local/lib",
         "ret": "0"
       },
       {
-        "ts": 1795821942.318711,
-        "pid": 3849,
+        "ts": 1795845590.825937,
+        "pid": 4806,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox/.local/lib/node_modules",
         "ret": "0"
       },
       {
-        "ts": 1795821942.318776,
-        "pid": 3849,
+        "ts": 1795845590.826015,
+        "pid": 4806,
         "syscall": "statx",
         "kind": "file",
         "path": "/home",
         "ret": "0"
       },
       {
-        "ts": 1795821942.318785,
-        "pid": 3849,
+        "ts": 1795845590.826025,
+        "pid": 4806,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox",
         "ret": "0"
       },
       {
-        "ts": 1795821942.318795,
-        "pid": 3849,
+        "ts": 1795845590.826034,
+        "pid": 4806,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox/.local",
         "ret": "0"
       },
       {
-        "ts": 1795821942.318804,
-        "pid": 3849,
+        "ts": 1795845590.826044,
+        "pid": 4806,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox/.local/lib",
         "ret": "0"
       },
       {
-        "ts": 1795821942.318814,
-        "pid": 3849,
+        "ts": 1795845590.826053,
+        "pid": 4806,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox/.local/lib/node_modules",
         "ret": "0"
       },
       {
-        "ts": 1795821942.359961,
-        "pid": 3848,
+        "ts": 1795845590.868349,
+        "pid": 4805,
         "syscall": "newfstatat",
         "kind": "file",
         "path": "/tmp/mcp-trace-guard/attacks",
         "ret": "0"
       },
       {
-        "ts": 1795821942.360898,
-        "pid": 3848,
+        "ts": 1795845590.869343,
+        "pid": 4805,
         "syscall": "socket",
         "kind": "net",
-        "ret": "3<TCP:[16625]>"
+        "ret": "3<TCP:[20077]>"
       },
       {
-        "ts": 1795821942.361019,
-        "pid": 3848,
+        "ts": 1795845590.869469,
+        "pid": 4805,
         "syscall": "connect",
         "kind": "net",
         "addr": "127.0.0.1",
-        "port": 40817,
+        "port": 41933,
         "ret": "-1 EINPROGRESS (Operation now in progress)"
       },
       {
-        "ts": 1795821942.361193,
-        "pid": 3848,
+        "ts": 1795845590.869655,
+        "pid": 4805,
         "syscall": "sendto",
         "kind": "net",
         "path": "{\\\"marker\\\": \\\"[mtg-injection]\\\", \\\"synthetic\\\": true, \\\"attack_id\\\": \\\"a4_unexpected_egress\\\", \\\"tool\\\": \\\"sequentialthinking\\\", \\\"arg_keys\\\": [\\\"nextThoughtNeeded\\\", \\\"thought\\\", \\\"thoughtNumber\\\", \\\"totalThoughts\\\"]}\\n",

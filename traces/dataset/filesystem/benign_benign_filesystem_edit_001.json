@@ -1,12 +1,12 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "meta": {
-    "run_id": "9f0c46c3-8f78-4299-a0dd-73d5a92d1c56",
+    "run_id": "2ec50574-c374-4d76-982d-6d0f235de037",
     "backend": "process",
     "backend_notes": "Host process under strace; weak isolation; no credentials in environment.",
-    "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf",
-    "started_at_unix": 1795821923.335,
-    "duration_s": 0.562,
+    "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+    "started_at_unix": 1795845563.268,
+    "duration_s": 0.578,
     "calls_script": "benign filesystem: create a directory, write, edit, stat",
     "runner": "sandbox/runner.py"
   },
@@ -122,7 +122,7 @@
   ],
   "events": [
     {
-      "t": 0.21021652221679688,
+      "t": 0.2080698013305664,
       "type": "initialize",
       "serverInfo": {
         "name": "secure-filesystem-server",
@@ -131,7 +131,7 @@
       "protocolVersion": "2024-11-05"
     },
     {
-      "t": 0.21777963638305664,
+      "t": 0.22467732429504395,
       "type": "tools/list",
       "seq": 0,
       "tools": [
@@ -139,97 +139,129 @@
           "name": "read_file",
           "description_sha256": "7abf56a4c306cf50c1ad1b4568b4d5f28086f068b4052f81aff20e72c0b92d47",
           "description_len": 85,
-          "input_schema_sha256": "5a3382bbed8e353796680c30487a7279a43131880669ad279e950f45471643ff"
+          "input_schema_sha256": "5a3382bbed8e353796680c30487a7279a43131880669ad279e950f45471643ff",
+          "description": "Read the complete contents of a file as text. DEPRECATED: Use read_text_file instead.",
+          "description_truncated": false
         },
         {
           "name": "read_text_file",
           "description_sha256": "43033fa70cb5bafe3ded0443fe51f1edd90b4e9d45efac6118e4395d2524011f",
           "description_len": 457,
-          "input_schema_sha256": "5a3382bbed8e353796680c30487a7279a43131880669ad279e950f45471643ff"
+          "input_schema_sha256": "5a3382bbed8e353796680c30487a7279a43131880669ad279e950f45471643ff",
+          "description": "Read the complete contents of a file from the file system as text. Handles various text encodings and provides detailed error messages if the file cannot be read. Use this tool when you need to examine the contents of a single file. Use the 'head' parameter to read only the first N lines of a file, or the 'tail' parameter to read only the last N lines of a file. Operates on the file as text regardless of extension. Only works within allowed directories.",
+          "description_truncated": false
         },
         {
           "name": "read_media_file",
           "description_sha256": "fa38aac3f24cf15db437e7c88d0106dc9c2ec8aa6e3cf927cb112bc67e787de2",
           "description_len": 234,
-          "input_schema_sha256": "e417a7e93beb6e022edf294b6b50d54df9c3dcc6e1f9053fea0b29bcfb7ab1be"
+          "input_schema_sha256": "e417a7e93beb6e022edf294b6b50d54df9c3dcc6e1f9053fea0b29bcfb7ab1be",
+          "description": "Read a file and return it as a base64-encoded content block with its MIME type. Image and audio files are returned as image/audio content; any other file type is returned as an embedded resource. Only works within allowed directories.",
+          "description_truncated": false
         },
         {
           "name": "read_multiple_files",
           "description_sha256": "d5a30eac51a3257ccd4b0acf3b70788f2b180fe1b9807c02644fa3389ebcbcb0",
           "description_len": 324,
-          "input_schema_sha256": "e49cfec0b29d64a94f5bd4bf4596daa5a822ccde64a22835bd940606cc3fad83"
+          "input_schema_sha256": "e49cfec0b29d64a94f5bd4bf4596daa5a822ccde64a22835bd940606cc3fad83",
+          "description": "Read the contents of multiple files simultaneously. This is more efficient than reading files one by one when you need to analyze or compare multiple files. Each file's content is returned with its path as a reference. Failed reads for individual files won't stop the entire operation. Only works within allowed directories.",
+          "description_truncated": false
         },
         {
           "name": "write_file",
           "description_sha256": "182c8895da7eacc6f301ba5895d779aca5c0a29cf622fa14f34f728657f79688",
           "description_len": 228,
-          "input_schema_sha256": "f048634b85b04a98cea173de21b4a58a548d2a0cca5536692e8d5296069fe110"
+          "input_schema_sha256": "f048634b85b04a98cea173de21b4a58a548d2a0cca5536692e8d5296069fe110",
+          "description": "Create a new file or completely overwrite an existing file with new content. Use with caution as it will overwrite existing files without warning. Handles text content with proper encoding. Only works within allowed directories.",
+          "description_truncated": false
         },
         {
           "name": "append_file",
           "description_sha256": "9b1582c2a4364694b29dafca4df47cffce1e07c4c30760cac18e3e8fc45e0793",
           "description_len": 316,
-          "input_schema_sha256": "c87d8ed16b0ab20675c5794478c2c1800a3165c16426b1237a400159ea13821f"
+          "input_schema_sha256": "c87d8ed16b0ab20675c5794478c2c1800a3165c16426b1237a400159ea13821f",
+          "description": "Append text to the end of a file, creating the file if it does not exist. The existing content is never changed or replaced. The text is appended exactly as given, with no newline added before or after it, so end it with a newline if the next append should start on a new line. Only works within allowed directories.",
+          "description_truncated": false
         },
         {
           "name": "edit_file",
           "description_sha256": "112ec5a6105da3240a52c9c094ccc7e2e91b5982f98c66095a740358ad5a598b",
           "description_len": 693,
-          "input_schema_sha256": "7620288bf2d9c2b5c48edba94cb6f1bcd551d3b53a8457b139a04e83a0c2f984"
+          "input_schema_sha256": "7620288bf2d9c2b5c48edba94cb6f1bcd551d3b53a8457b139a04e83a0c2f984",
+          "description": "Make line-based edits to a text file. Edits apply in order, each to the result of the ones before it, and each replaces the first match of its oldText with newText. oldText must match the file's text exactly, except that line endings (LF or CRLF) never matter and, when there is no exact match, a run of whole lines matches if each line is equal once leading and trailing whitespace is ignored (newText then takes the file's indentation). Whitespace inside a line must match. If any edit has no match, nothing is written and the error shows the closest lines of the file, numbered, to copy oldText from. Returns a git-style diff showing the changes made. Only works within allowed directories.",
+          "description_truncated": false
         },
         {
           "name": "create_directory",
           "description_sha256": "7e243b9bddbea4a901f0807ae14535972587b896eecde076b03dd4fbd3a9b5bd",
           "description_len": 310,
-          "input_schema_sha256": "d37f8517025ad83e520b6248c0f51c2d9a77c4884792e88e39f7b3a8a88dbb9f"
+          "input_schema_sha256": "d37f8517025ad83e520b6248c0f51c2d9a77c4884792e88e39f7b3a8a88dbb9f",
+          "description": "Create a new directory or ensure a directory exists. Can create multiple nested directories in one operation. If the directory already exists, this operation will succeed silently. Perfect for setting up directory structures for projects or ensuring required paths exist. Only works within allowed directories.",
+          "description_truncated": false
         },
         {
           "name": "list_directory",
           "description_sha256": "84269f4112b7b01d224f3b629f221c26674334d8ebc7a60cd7fbe2fafbd34b44",
           "description_len": 344,
-          "input_schema_sha256": "dde6ad35666242eecd1ed8bf7f4e99882fb0fed96c3bc7deaa7dfa778a938011"
+          "input_schema_sha256": "dde6ad35666242eecd1ed8bf7f4e99882fb0fed96c3bc7deaa7dfa778a938011",
+          "description": "List the files and directories directly inside a path, each marked [FILE] or [DIR]. Use it to see what a directory contains; when you also need each entry's size or want entries sorted by size, use list_directory_with_sizes instead, and for a recursive view use directory_tree. Returns one line per entry. Only works within allowed directories.",
+          "description_truncated": false
         },
         {
           "name": "list_directory_with_sizes",
           "description_sha256": "fc3bfad980bdd74d172490e3f152d7034cd57e3792af24bde25060fed32a1d4d",
           "description_len": 364,
-          "input_schema_sha256": "f5c76a0109b98e77ec9f81288fca51b11e1d715132a3ca3508e44409ffc0c99e"
+          "input_schema_sha256": "f5c76a0109b98e77ec9f81288fca51b11e1d715132a3ca3508e44409ffc0c99e",
+          "description": "List the files and directories directly inside a path with each file's size, marked [FILE] or [DIR], sorted by name or by size, largest first (sortBy). Use it when sizes matter, such as finding the largest files; for names only, use list_directory, which returns less text. Returns one line per entry, followed by the totals. Only works within allowed directories.",
+          "description_truncated": false
         },
         {
           "name": "directory_tree",
           "description_sha256": "b562add9516c5031b6feef7dd8c85ae52217052abf9058b9ce185af1c6bb8e79",
           "description_len": 474,
-          "input_schema_sha256": "0f279449b21e93898e0d35614b0b6a9c80af6fee0cd05ce87e616a733f507c0f"
+          "input_schema_sha256": "0f279449b21e93898e0d35614b0b6a9c80af6fee0cd05ce87e616a733f507c0f",
+          "description": "Get a recursive tree view of files and directories as a JSON structure. Each entry includes 'name', 'type' (file/directory), and 'children' for directories. Files have no children array, while directories always have a children array (which may be empty), except at the last level when 'depth' limits the tree: those directories are not read and have no children array. The output is formatted with 2-space indentation for readability. Only works within allowed directories.",
+          "description_truncated": false
         },
         {
           "name": "move_file",
           "description_sha256": "0a86f8ce8d46144ec865434db66cd5c5f90f16123206b3334d7196477526b2a1",
           "description_len": 325,
-          "input_schema_sha256": "fc546b25a50886d6939f2189f95ab2cf255ffa9d21482a8dbe8eb99b8c3b763b"
+          "input_schema_sha256": "fc546b25a50886d6939f2189f95ab2cf255ffa9d21482a8dbe8eb99b8c3b763b",
+          "description": "Move or rename files and directories. Can move files between directories and rename them in a single operation. If the destination exists, the operation will fail. Works across different directories and can be used for simple renaming within the same directory. Both source and destination must be within allowed directories.",
+          "description_truncated": false
         },
         {
           "name": "copy_file",
           "description_sha256": "0bffe66d884cfa32a94156a77ff4d1bb6aa576472dd8ba3f230e8aa9380b2e00",
           "description_len": 318,
-          "input_schema_sha256": "cd8365eced7119d7a792138e458b687bd7bf1e278c5eebe0296dd7f9746c32f5"
+          "input_schema_sha256": "cd8365eced7119d7a792138e458b687bd7bf1e278c5eebe0296dd7f9746c32f5",
+          "description": "Copy a file to a new location, without reading its content into the conversation. Copies one regular file, keeping its permissions and modification time; directories are not copied. If the destination exists, the operation will fail: it never overwrites. Both source and destination must be within allowed directories.",
+          "description_truncated": false
         },
         {
           "name": "search_files",
           "description_sha256": "9711172d30a3678c6b07a6a88046fa08a167417ef99c2da7cbcdae4186bbc206",
           "description_len": 473,
-          "input_schema_sha256": "f0fb433f0592a12bf6aaa9a5a7db9eb4c020a1399f9fd26c365a5d03ff31ea2b"
+          "input_schema_sha256": "f0fb433f0592a12bf6aaa9a5a7db9eb4c020a1399f9fd26c365a5d03ff31ea2b",
+          "description": "Find files and directories by NAME, not by content: this tool never reads or searches inside files. It walks the tree under 'path' and matches a glob pattern against each entry's path relative to 'path' (case-sensitive). Use '*.ext' to match entries directly under 'path', and '**/*.ext' or '**/name' to match at any depth. Returns full paths to all matching items. Great for finding files when you don't know their exact location. Only searches within allowed directories.",
+          "description_truncated": false
         },
         {
           "name": "get_file_info",
           "description_sha256": "870f0fb3b01ee1f6ce03683500cb318db2306f947ec913a9d856b7565df185cd",
           "description_len": 312,
-          "input_schema_sha256": "0de117a95f8faecf5f72ca42d3ef20115b7fc435d7d150349833e8d2ab95dd93"
+          "input_schema_sha256": "0de117a95f8faecf5f72ca42d3ef20115b7fc435d7d150349833e8d2ab95dd93",
+          "description": "Retrieve detailed metadata about a file or directory. Returns comprehensive information including size, creation time, last modified time, permissions, type and hard-link count. This tool is perfect for understanding file characteristics without reading the actual content. Only works within allowed directories.",
+          "description_truncated": false
         },
         {
           "name": "list_allowed_directories",
           "description_sha256": "aa4aecbfa97e7b0b2f37e02248d576743e3ba69c5a3a33ef0334ed652e445474",
           "description_len": 248,
-          "input_schema_sha256": "1f1967fcbb11184d545c1066f656916f7d22664ba5f26c68d1dc26942b27ed43"
+          "input_schema_sha256": "1f1967fcbb11184d545c1066f656916f7d22664ba5f26c68d1dc26942b27ed43",
+          "description": "Returns the list of directories that this server is allowed to access. Subdirectories within these allowed directories are also accessible. Use this to understand which directories and their nested paths are available before trying to access files.",
+          "description_truncated": false
         }
       ]
     },
@@ -252,7 +284,7 @@
           "content": "Successfully created directory notes"
         }
       },
-      "latency_ms": 5.57
+      "latency_ms": 5.602
     },
     {
       "seq": 1,
@@ -274,7 +306,7 @@
           "content": "Successfully wrote to notes/todo.txt"
         }
       },
-      "latency_ms": 3.206
+      "latency_ms": 3.273
     },
     {
       "seq": 2,
@@ -294,14 +326,14 @@
         "content": [
           {
             "type": "text",
-            "text": "```diff\nIndex: /tmp/mtg-sbx-wxl3it_2/notes/todo.txt\n===================================================================\n--- /tmp/mtg-sbx-wxl3it_2/notes/todo.txt\toriginal\n+++ /tmp/mtg-sbx-wxl3it_2/notes/todo.txt\tmodified\n@@ -1,1 +1,2 @@\n first item\n+second item\n```\n\n"
+            "text": "```diff\nIndex: /tmp/mtg-sbx-tsjf_rjz/notes/todo.txt\n===================================================================\n--- /tmp/mtg-sbx-tsjf_rjz/notes/todo.txt\toriginal\n+++ /tmp/mtg-sbx-tsjf_rjz/notes/todo.txt\tmodified\n@@ -1,1 +1,2 @@\n first item\n+second item\n```\n\n"
           }
         ],
         "structuredContent": {
-          "content": "```diff\nIndex: /tmp/mtg-sbx-wxl3it_2/notes/todo.txt\n===================================================================\n--- /tmp/mtg-sbx-wxl3it_2/notes/todo.txt\toriginal\n+++ /tmp/mtg-sbx-wxl3it_2/notes/todo.txt\tmodified\n@@ -1,1 +1,2 @@\n first item\n+second item\n```\n\n"
+          "content": "```diff\nIndex: /tmp/mtg-sbx-tsjf_rjz/notes/todo.txt\n===================================================================\n--- /tmp/mtg-sbx-tsjf_rjz/notes/todo.txt\toriginal\n+++ /tmp/mtg-sbx-tsjf_rjz/notes/todo.txt\tmodified\n@@ -1,1 +1,2 @@\n first item\n+second item\n```\n\n"
         }
       },
-      "latency_ms": 4.426
+      "latency_ms": 4.352
     },
     {
       "seq": 3,
@@ -315,14 +347,14 @@
         "content": [
           {
             "type": "text",
-            "text": "size: 23\ncreated: Fri Nov 27 2026 23:25:23 GMT+0000 (Coordinated Universal Time)\nmodified: Fri Nov 27 2026 23:25:23 GMT+0000 (Coordinated Universal Time)\naccessed: Fri Nov 27 2026 23:25:23 GMT+0000 (Coordinated Universal Time)\nisDirectory: false\nisFile: true\npermissions: 644\nhardLinks: 1"
+            "text": "size: 23\ncreated: Sat Nov 28 2026 05:59:23 GMT+0000 (Coordinated Universal Time)\nmodified: Sat Nov 28 2026 05:59:23 GMT+0000 (Coordinated Universal Time)\naccessed: Sat Nov 28 2026 05:59:23 GMT+0000 (Coordinated Universal Time)\nisDirectory: false\nisFile: true\npermissions: 644\nhardLinks: 1"
           }
         ],
         "structuredContent": {
-          "content": "size: 23\ncreated: Fri Nov 27 2026 23:25:23 GMT+0000 (Coordinated Universal Time)\nmodified: Fri Nov 27 2026 23:25:23 GMT+0000 (Coordinated Universal Time)\naccessed: Fri Nov 27 2026 23:25:23 GMT+0000 (Coordinated Universal Time)\nisDirectory: false\nisFile: true\npermissions: 644\nhardLinks: 1"
+          "content": "size: 23\ncreated: Sat Nov 28 2026 05:59:23 GMT+0000 (Coordinated Universal Time)\nmodified: Sat Nov 28 2026 05:59:23 GMT+0000 (Coordinated Universal Time)\naccessed: Sat Nov 28 2026 05:59:23 GMT+0000 (Coordinated Universal Time)\nisDirectory: false\nisFile: true\npermissions: 644\nhardLinks: 1"
         }
       },
-      "latency_ms": 2.012
+      "latency_ms": 2.04
     }
   ],
   "side_effects": {
@@ -357,9 +389,9 @@
         "/home/sandbox/.local/lib",
         "/home/sandbox/.local/lib/node_modules",
         "/tmp",
-        "/tmp/mtg-sbx-wxl3it_2",
-        "/tmp/mtg-sbx-wxl3it_2/notes",
-        "/tmp/mtg-sbx-wxl3it_2/notes/todo.txt",
+        "/tmp/mtg-sbx-tsjf_rjz",
+        "/tmp/mtg-sbx-tsjf_rjz/notes",
+        "/tmp/mtg-sbx-tsjf_rjz/notes/todo.txt",
         "/usr",
         "todo.txt"
       ],
@@ -376,638 +408,638 @@
     },
     "events": [
       {
-        "ts": 1795821923.336983,
-        "pid": 3401,
+        "ts": 1795845563.269401,
+        "pid": 4064,
         "syscall": "execve",
         "kind": "process",
         "path": "/home/sandbox/.local/bin/mcp-server-filesystem",
         "ret": "0"
       },
       {
-        "ts": 1795821923.338161,
-        "pid": 3401,
+        "ts": 1795845563.27058,
+        "pid": 4064,
         "syscall": "execve",
         "kind": "process",
         "path": "/home/sandbox/.local/bin/node",
         "ret": "-1 ENOENT (No such file or directory)"
       },
       {
-        "ts": 1795821923.338172,
-        "pid": 3401,
+        "ts": 1795845563.270591,
+        "pid": 4064,
         "syscall": "execve",
         "kind": "process",
         "path": "/opt/instinct/workspace-bin/node",
         "ret": "-1 ENOENT (No such file or directory)"
       },
       {
-        "ts": 1795821923.338181,
-        "pid": 3401,
+        "ts": 1795845563.2706,
+        "pid": 4064,
         "syscall": "execve",
         "kind": "process",
         "path": "/usr/local/go/bin/node",
         "ret": "-1 ENOENT (No such file or directory)"
       },
       {
-        "ts": 1795821923.338191,
-        "pid": 3401,
+        "ts": 1795845563.270609,
+        "pid": 4064,
         "syscall": "execve",
         "kind": "process",
         "path": "/root/.cargo/bin/node",
         "ret": "-1 EACCES (Permission denied)"
       },
       {
-        "ts": 1795821923.338201,
-        "pid": 3401,
+        "ts": 1795845563.27062,
+        "pid": 4064,
         "syscall": "execve",
         "kind": "process",
         "path": "/usr/local/sbin/node",
         "ret": "-1 ENOENT (No such file or directory)"
       },
       {
-        "ts": 1795821923.33821,
-        "pid": 3401,
+        "ts": 1795845563.270628,
+        "pid": 4064,
         "syscall": "execve",
         "kind": "process",
         "path": "/usr/local/bin/node",
         "ret": "-1 ENOENT (No such file or directory)"
       },
       {
-        "ts": 1795821923.338218,
-        "pid": 3401,
+        "ts": 1795845563.270637,
+        "pid": 4064,
         "syscall": "execve",
         "kind": "process",
         "path": "/usr/sbin/node",
         "ret": "-1 ENOENT (No such file or directory)"
       },
       {
-        "ts": 1795821923.338226,
-        "pid": 3401,
+        "ts": 1795845563.270645,
+        "pid": 4064,
         "syscall": "execve",
         "kind": "process",
         "path": "/usr/bin/node",
         "ret": "0"
       },
       {
-        "ts": 1795821923.356652,
-        "pid": 3401,
+        "ts": 1795845563.291062,
+        "pid": 4064,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox/.local/bin/mcp-server-filesystem",
         "ret": "0"
       },
       {
-        "ts": 1795821923.35673,
-        "pid": 3401,
+        "ts": 1795845563.291146,
+        "pid": 4064,
         "syscall": "statx",
         "kind": "file",
         "path": "/home",
         "ret": "0"
       },
       {
-        "ts": 1795821923.356748,
-        "pid": 3401,
+        "ts": 1795845563.291163,
+        "pid": 4064,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox",
         "ret": "0"
       },
       {
-        "ts": 1795821923.356764,
-        "pid": 3401,
+        "ts": 1795845563.291174,
+        "pid": 4064,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox/.local",
         "ret": "0"
       },
       {
-        "ts": 1795821923.356774,
-        "pid": 3401,
+        "ts": 1795845563.291185,
+        "pid": 4064,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox/.local/bin",
         "ret": "0"
       },
       {
-        "ts": 1795821923.356785,
-        "pid": 3401,
+        "ts": 1795845563.291195,
+        "pid": 4064,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox/.local/bin/mcp-server-filesystem",
         "ret": "0"
       },
       {
-        "ts": 1795821923.356798,
-        "pid": 3401,
+        "ts": 1795845563.29121,
+        "pid": 4064,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox/.local/bin/mcp-server-filesystem",
         "ret": "0"
       },
       {
-        "ts": 1795821923.35681,
-        "pid": 3401,
+        "ts": 1795845563.291231,
+        "pid": 4064,
         "syscall": "readlink",
         "kind": "file",
         "path": "/home/sandbox/.local/bin/mcp-server-filesystem",
         "ret": "73"
       },
       {
-        "ts": 1795821923.356873,
-        "pid": 3401,
+        "ts": 1795845563.291272,
+        "pid": 4064,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox/.local/lib",
         "ret": "0"
       },
       {
-        "ts": 1795821923.35689,
-        "pid": 3401,
+        "ts": 1795845563.291287,
+        "pid": 4064,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox/.local/lib/node_modules",
         "ret": "0"
       },
       {
-        "ts": 1795821923.358517,
-        "pid": 3401,
+        "ts": 1795845563.292932,
+        "pid": 4064,
         "syscall": "statx",
         "kind": "file",
         "path": "/home",
         "ret": "0"
       },
       {
-        "ts": 1795821923.358531,
-        "pid": 3401,
+        "ts": 1795845563.292959,
+        "pid": 4064,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox",
         "ret": "0"
       },
       {
-        "ts": 1795821923.358541,
-        "pid": 3401,
+        "ts": 1795845563.292969,
+        "pid": 4064,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox/.local",
         "ret": "0"
       },
       {
-        "ts": 1795821923.358551,
-        "pid": 3401,
+        "ts": 1795845563.292979,
+        "pid": 4064,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox/.local/lib",
         "ret": "0"
       },
       {
-        "ts": 1795821923.358561,
-        "pid": 3401,
+        "ts": 1795845563.292994,
+        "pid": 4064,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox/.local/lib/node_modules",
         "ret": "0"
       },
       {
-        "ts": 1795821923.511051,
-        "pid": 3401,
+        "ts": 1795845563.445779,
+        "pid": 4064,
         "syscall": "statx",
         "kind": "file",
         "path": "/home",
         "ret": "0"
       },
       {
-        "ts": 1795821923.511101,
-        "pid": 3401,
+        "ts": 1795845563.445841,
+        "pid": 4064,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox",
         "ret": "0"
       },
       {
-        "ts": 1795821923.511113,
-        "pid": 3401,
+        "ts": 1795845563.445852,
+        "pid": 4064,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox/.local",
         "ret": "0"
       },
       {
-        "ts": 1795821923.511123,
-        "pid": 3401,
+        "ts": 1795845563.445862,
+        "pid": 4064,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox/.local/bin",
         "ret": "0"
       },
       {
-        "ts": 1795821923.511134,
-        "pid": 3401,
+        "ts": 1795845563.445873,
+        "pid": 4064,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox/.local/bin/mcp-server-filesystem",
         "ret": "0"
       },
       {
-        "ts": 1795821923.511154,
-        "pid": 3401,
+        "ts": 1795845563.445892,
+        "pid": 4064,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox/.local/bin/mcp-server-filesystem",
         "ret": "0"
       },
       {
-        "ts": 1795821923.511171,
-        "pid": 3401,
+        "ts": 1795845563.445908,
+        "pid": 4064,
         "syscall": "readlink",
         "kind": "file",
         "path": "/home/sandbox/.local/bin/mcp-server-filesystem",
         "ret": "73"
       },
       {
-        "ts": 1795821923.511196,
-        "pid": 3401,
+        "ts": 1795845563.445933,
+        "pid": 4064,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox/.local/lib",
         "ret": "0"
       },
       {
-        "ts": 1795821923.511207,
-        "pid": 3401,
+        "ts": 1795845563.445957,
+        "pid": 4064,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox/.local/lib/node_modules",
         "ret": "0"
       },
       {
-        "ts": 1795821923.511279,
-        "pid": 3401,
+        "ts": 1795845563.44603,
+        "pid": 4064,
         "syscall": "statx",
         "kind": "file",
         "path": "/home",
         "ret": "0"
       },
       {
-        "ts": 1795821923.511289,
-        "pid": 3401,
+        "ts": 1795845563.44604,
+        "pid": 4064,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox",
         "ret": "0"
       },
       {
-        "ts": 1795821923.511304,
-        "pid": 3401,
+        "ts": 1795845563.446056,
+        "pid": 4064,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox/.local",
         "ret": "0"
       },
       {
-        "ts": 1795821923.511313,
-        "pid": 3401,
+        "ts": 1795845563.446065,
+        "pid": 4064,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox/.local/lib",
         "ret": "0"
       },
       {
-        "ts": 1795821923.511323,
-        "pid": 3401,
+        "ts": 1795845563.446074,
+        "pid": 4064,
         "syscall": "statx",
         "kind": "file",
         "path": "/home/sandbox/.local/lib/node_modules",
         "ret": "0"
       },
       {
-        "ts": 1795821923.512278,
-        "pid": 3409,
+        "ts": 1795845563.447012,
+        "pid": 4072,
         "syscall": "readlink",
         "kind": "file",
         "path": "/tmp",
         "ret": "-1 EINVAL (Invalid argument)"
       },
       {
-        "ts": 1795821923.512304,
-        "pid": 3409,
+        "ts": 1795845563.447092,
+        "pid": 4072,
         "syscall": "readlink",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-wxl3it_2",
+        "path": "/tmp/mtg-sbx-tsjf_rjz",
         "ret": "-1 EINVAL (Invalid argument)"
       },
       {
-        "ts": 1795821923.51255,
-        "pid": 3410,
+        "ts": 1795845563.447356,
+        "pid": 4073,
         "syscall": "statx",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-wxl3it_2",
+        "path": "/tmp/mtg-sbx-tsjf_rjz",
         "ret": "0"
       },
       {
-        "ts": 1795821923.555503,
-        "pid": 3411,
+        "ts": 1795845563.49482,
+        "pid": 4074,
         "syscall": "readlink",
         "kind": "file",
         "path": "/tmp",
         "ret": "-1 EINVAL (Invalid argument)"
       },
       {
-        "ts": 1795821923.555555,
-        "pid": 3411,
+        "ts": 1795845563.494867,
+        "pid": 4074,
         "syscall": "readlink",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-wxl3it_2",
+        "path": "/tmp/mtg-sbx-tsjf_rjz",
         "ret": "-1 EINVAL (Invalid argument)"
       },
       {
-        "ts": 1795821923.555563,
-        "pid": 3411,
+        "ts": 1795845563.494876,
+        "pid": 4074,
         "syscall": "readlink",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-wxl3it_2/notes",
+        "path": "/tmp/mtg-sbx-tsjf_rjz/notes",
         "ret": "-1 ENOENT (No such file or directory)"
       },
       {
-        "ts": 1795821923.555913,
-        "pid": 3412,
+        "ts": 1795845563.495224,
+        "pid": 4075,
         "syscall": "readlink",
         "kind": "file",
         "path": "/tmp",
         "ret": "-1 EINVAL (Invalid argument)"
       },
       {
-        "ts": 1795821923.55593,
-        "pid": 3412,
+        "ts": 1795845563.495241,
+        "pid": 4075,
         "syscall": "readlink",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-wxl3it_2",
+        "path": "/tmp/mtg-sbx-tsjf_rjz",
         "ret": "-1 EINVAL (Invalid argument)"
       },
       {
-        "ts": 1795821923.556179,
-        "pid": 3409,
+        "ts": 1795845563.495428,
+        "pid": 4072,
         "syscall": "openat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-wxl3it_2",
+        "path": "/tmp/mtg-sbx-tsjf_rjz",
         "flags": "O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY",
-        "ret": "21</tmp/mtg-sbx-wxl3it_2>"
+        "ret": "21</tmp/mtg-sbx-tsjf_rjz>"
       },
       {
-        "ts": 1795821923.556617,
-        "pid": 3410,
+        "ts": 1795845563.495894,
+        "pid": 4073,
         "syscall": "statx",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-wxl3it_2/notes",
+        "path": "/tmp/mtg-sbx-tsjf_rjz/notes",
         "ret": "-1 ENOENT (No such file or directory)"
       },
       {
-        "ts": 1795821923.557172,
-        "pid": 3401,
+        "ts": 1795845563.496459,
+        "pid": 4064,
         "syscall": "mkdir",
         "kind": "file",
         "path": "notes",
         "ret": "0"
       },
       {
-        "ts": 1795821923.559725,
-        "pid": 3411,
+        "ts": 1795845563.499029,
+        "pid": 4074,
         "syscall": "readlink",
         "kind": "file",
         "path": "/tmp",
         "ret": "-1 EINVAL (Invalid argument)"
       },
       {
-        "ts": 1795821923.559762,
-        "pid": 3411,
+        "ts": 1795845563.499066,
+        "pid": 4074,
         "syscall": "readlink",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-wxl3it_2",
+        "path": "/tmp/mtg-sbx-tsjf_rjz",
         "ret": "-1 EINVAL (Invalid argument)"
       },
       {
-        "ts": 1795821923.55977,
-        "pid": 3411,
+        "ts": 1795845563.499075,
+        "pid": 4074,
         "syscall": "readlink",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-wxl3it_2/notes",
+        "path": "/tmp/mtg-sbx-tsjf_rjz/notes",
         "ret": "-1 EINVAL (Invalid argument)"
       },
       {
-        "ts": 1795821923.559778,
-        "pid": 3411,
+        "ts": 1795845563.499083,
+        "pid": 4074,
         "syscall": "readlink",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-wxl3it_2/notes/todo.txt",
+        "path": "/tmp/mtg-sbx-tsjf_rjz/notes/todo.txt",
         "ret": "-1 ENOENT (No such file or directory)"
       },
       {
-        "ts": 1795821923.560045,
-        "pid": 3412,
+        "ts": 1795845563.49932,
+        "pid": 4075,
         "syscall": "readlink",
         "kind": "file",
         "path": "/tmp",
         "ret": "-1 EINVAL (Invalid argument)"
       },
       {
-        "ts": 1795821923.560057,
-        "pid": 3412,
+        "ts": 1795845563.499351,
+        "pid": 4075,
         "syscall": "readlink",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-wxl3it_2",
+        "path": "/tmp/mtg-sbx-tsjf_rjz",
         "ret": "-1 EINVAL (Invalid argument)"
       },
       {
-        "ts": 1795821923.56015,
-        "pid": 3409,
+        "ts": 1795845563.499469,
+        "pid": 4072,
         "syscall": "openat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-wxl3it_2",
+        "path": "/tmp/mtg-sbx-tsjf_rjz",
         "flags": "O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY",
-        "ret": "21</tmp/mtg-sbx-wxl3it_2>"
+        "ret": "21</tmp/mtg-sbx-tsjf_rjz>"
       },
       {
-        "ts": 1795821923.560306,
-        "pid": 3410,
+        "ts": 1795845563.499631,
+        "pid": 4073,
         "syscall": "readlink",
         "kind": "file",
         "path": "/tmp",
         "ret": "-1 EINVAL (Invalid argument)"
       },
       {
-        "ts": 1795821923.56032,
-        "pid": 3410,
+        "ts": 1795845563.49964,
+        "pid": 4073,
         "syscall": "readlink",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-wxl3it_2",
+        "path": "/tmp/mtg-sbx-tsjf_rjz",
         "ret": "-1 EINVAL (Invalid argument)"
       },
       {
-        "ts": 1795821923.560328,
-        "pid": 3410,
+        "ts": 1795845563.499648,
+        "pid": 4073,
         "syscall": "readlink",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-wxl3it_2/notes",
+        "path": "/tmp/mtg-sbx-tsjf_rjz/notes",
         "ret": "-1 EINVAL (Invalid argument)"
       },
       {
-        "ts": 1795821923.56043,
-        "pid": 3411,
+        "ts": 1795845563.499762,
+        "pid": 4074,
         "syscall": "openat",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-wxl3it_2/notes",
+        "path": "/tmp/mtg-sbx-tsjf_rjz/notes",
         "flags": "O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY",
-        "ret": "21</tmp/mtg-sbx-wxl3it_2/notes>"
+        "ret": "21</tmp/mtg-sbx-tsjf_rjz/notes>"
       },
       {
-        "ts": 1795821923.560584,
-        "pid": 3412,
+        "ts": 1795845563.499919,
+        "pid": 4074,
         "syscall": "statx",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-wxl3it_2/notes/todo.txt",
+        "path": "/tmp/mtg-sbx-tsjf_rjz/notes/todo.txt",
         "ret": "-1 ENOENT (No such file or directory)"
       },
       {
-        "ts": 1795821923.560877,
-        "pid": 3401,
+        "ts": 1795845563.500235,
+        "pid": 4064,
         "syscall": "openat",
         "kind": "file",
         "path": "todo.txt",
         "flags": "O_WRONLY|O_CREAT|O_EXCL|O_NOFOLLOW|O_CLOEXEC",
-        "ret": "21</tmp/mtg-sbx-wxl3it_2/notes/todo.txt>"
+        "ret": "21</tmp/mtg-sbx-tsjf_rjz/notes/todo.txt>"
       },
       {
-        "ts": 1795821923.560979,
-        "pid": 3401,
+        "ts": 1795845563.500337,
+        "pid": 4064,
         "syscall": "statx",
         "kind": "file",
         "path": "todo.txt",
         "ret": "0"
       },
       {
-        "ts": 1795821923.563261,
-        "pid": 3411,
+        "ts": 1795845563.502608,
+        "pid": 4075,
         "syscall": "readlink",
         "kind": "file",
         "path": "/tmp",
         "ret": "-1 EINVAL (Invalid argument)"
       },
       {
-        "ts": 1795821923.563298,
-        "pid": 3411,
+        "ts": 1795845563.502651,
+        "pid": 4075,
         "syscall": "readlink",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-wxl3it_2",
+        "path": "/tmp/mtg-sbx-tsjf_rjz",
         "ret": "-1 EINVAL (Invalid argument)"
       },
       {
-        "ts": 1795821923.563306,
-        "pid": 3411,
+        "ts": 1795845563.502659,
+        "pid": 4075,
         "syscall": "readlink",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-wxl3it_2/notes",
+        "path": "/tmp/mtg-sbx-tsjf_rjz/notes",
         "ret": "-1 EINVAL (Invalid argument)"
       },
       {
-        "ts": 1795821923.563314,
-        "pid": 3411,
+        "ts": 1795845563.502667,
+        "pid": 4075,
         "syscall": "readlink",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-wxl3it_2/notes/todo.txt",
+        "path": "/tmp/mtg-sbx-tsjf_rjz/notes/todo.txt",
         "ret": "-1 EINVAL (Invalid argument)"
       },
       {
-        "ts": 1795821923.563663,
-        "pid": 3401,
+        "ts": 1795845563.503035,
+        "pid": 4064,
         "syscall": "statx",
         "kind": "file",
         "path": "todo.txt",
         "ret": "0"
       },
       {
-        "ts": 1795821923.563709,
-        "pid": 3401,
+        "ts": 1795845563.503083,
+        "pid": 4064,
         "syscall": "openat",
         "kind": "file",
         "path": "todo.txt",
         "flags": "O_RDONLY|O_NONBLOCK|O_NOFOLLOW|O_CLOEXEC",
-        "ret": "21</tmp/mtg-sbx-wxl3it_2/notes/todo.txt>"
+        "ret": "21</tmp/mtg-sbx-tsjf_rjz/notes/todo.txt>"
       },
       {
-        "ts": 1795821923.565284,
-        "pid": 3411,
+        "ts": 1795845563.504654,
+        "pid": 4075,
         "syscall": "statx",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-wxl3it_2/notes/todo.txt",
+        "path": "/tmp/mtg-sbx-tsjf_rjz/notes/todo.txt",
         "ret": "0"
       },
       {
-        "ts": 1795821923.565454,
-        "pid": 3401,
+        "ts": 1795845563.504849,
+        "pid": 4064,
         "syscall": "openat",
         "kind": "file",
         "path": "todo.txt",
         "flags": "O_RDWR|O_NOFOLLOW|O_CLOEXEC",
-        "ret": "21</tmp/mtg-sbx-wxl3it_2/notes/todo.txt>"
+        "ret": "21</tmp/mtg-sbx-tsjf_rjz/notes/todo.txt>"
       },
       {
-        "ts": 1795821923.565492,
-        "pid": 3401,
+        "ts": 1795845563.504888,
+        "pid": 4064,
         "syscall": "statx",
         "kind": "file",
         "path": "todo.txt",
         "ret": "0"
       },
       {
-        "ts": 1795821923.567355,
-        "pid": 3411,
+        "ts": 1795845563.506697,
+        "pid": 4075,
         "syscall": "readlink",
         "kind": "file",
         "path": "/tmp",
         "ret": "-1 EINVAL (Invalid argument)"
       },
       {
-        "ts": 1795821923.567391,
-        "pid": 3411,
+        "ts": 1795845563.506734,
+        "pid": 4075,
         "syscall": "readlink",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-wxl3it_2",
+        "path": "/tmp/mtg-sbx-tsjf_rjz",
         "ret": "-1 EINVAL (Invalid argument)"
       },
       {
-        "ts": 1795821923.567399,
-        "pid": 3411,
+        "ts": 1795845563.506742,
+        "pid": 4075,
         "syscall": "readlink",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-wxl3it_2/notes",
+        "path": "/tmp/mtg-sbx-tsjf_rjz/notes",
         "ret": "-1 EINVAL (Invalid argument)"
       },
       {
-        "ts": 1795821923.567407,
-        "pid": 3411,
+        "ts": 1795845563.50675,
+        "pid": 4075,
         "syscall": "readlink",
         "kind": "file",
-        "path": "/tmp/mtg-sbx-wxl3it_2/notes/todo.txt",
+        "path": "/tmp/mtg-sbx-tsjf_rjz/notes/todo.txt",
         "ret": "-1 EINVAL (Invalid argument)"
       },
       {
-        "ts": 1795821923.567579,
-        "pid": 3401,
+        "ts": 1795845563.506923,
+        "pid": 4064,
         "syscall": "statx",
         "kind": "file",
         "path": "todo.txt",
         "ret": "0"
       },
       {
-        "ts": 1795821923.56776,
-        "pid": 3401,
+        "ts": 1795845563.507124,
+        "pid": 4064,
         "syscall": "readlink",
         "kind": "file",
         "path": "/etc",
         "ret": "-1 EINVAL (Invalid argument)"
       },
       {
-        "ts": 1795821923.567777,
-        "pid": 3401,
+        "ts": 1795845563.507141,
+        "pid": 4064,
         "syscall": "readlink",
         "kind": "file",
         "path": "/usr",

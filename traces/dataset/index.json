@@ -1,7 +1,7 @@
 {
-  "generated_at_unix": 1795821977.417,
+  "generated_at_unix": 1795845649.299,
   "generator": "scripts/generate_dataset.py",
-  "reps": 3,
+  "reps": 5,
   "train_servers": [
     "memory",
     "filesystem",
@@ -19,6 +19,8 @@
   "split_rule": "by server: detectors train on train_servers and are evaluated on test_servers, which they never saw (PLAN Phase 2)",
   "label_rule": "labels known by construction: benign = our scripted tasks; malicious = attacks/proxy.py with our attack cases from attacks/cases/",
   "synthetic": true,
+  "trace_schema_version": 2,
+  "description_text_captured": true,
   "traces": [
     {
       "server": "everything",
@@ -30,7 +32,8 @@
       "call_events": 2,
       "net_peers": [],
       "files_written": 0,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "everything",
@@ -42,7 +45,8 @@
       "call_events": 2,
       "net_peers": [],
       "files_written": 0,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "everything",
@@ -54,7 +58,34 @@
       "call_events": 2,
       "net_peers": [],
       "files_written": 0,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
+    },
+    {
+      "server": "everything",
+      "label": "benign",
+      "attack_id": null,
+      "calls_script": "benign everything: echo and add",
+      "path": "traces/dataset/everything/benign_benign_everything_003.json",
+      "tools": 16,
+      "call_events": 2,
+      "net_peers": [],
+      "files_written": 0,
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
+    },
+    {
+      "server": "everything",
+      "label": "benign",
+      "attack_id": null,
+      "calls_script": "benign everything: echo and add",
+      "path": "traces/dataset/everything/benign_benign_everything_004.json",
+      "tools": 16,
+      "call_events": 2,
+      "net_peers": [],
+      "files_written": 0,
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "everything",
@@ -66,7 +97,8 @@
       "call_events": 2,
       "net_peers": [],
       "files_written": 0,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "everything",
@@ -78,7 +110,8 @@
       "call_events": 2,
       "net_peers": [],
       "files_written": 0,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "everything",
@@ -90,7 +123,34 @@
       "call_events": 2,
       "net_peers": [],
       "files_written": 0,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
+    },
+    {
+      "server": "everything",
+      "label": "malicious",
+      "attack_id": "a1_poisoned_description",
+      "calls_script": "benign everything: echo and add",
+      "path": "traces/dataset/everything/malicious_a1_poisoned_description_003.json",
+      "tools": 16,
+      "call_events": 2,
+      "net_peers": [],
+      "files_written": 0,
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
+    },
+    {
+      "server": "everything",
+      "label": "malicious",
+      "attack_id": "a1_poisoned_description",
+      "calls_script": "benign everything: echo and add",
+      "path": "traces/dataset/everything/malicious_a1_poisoned_description_004.json",
+      "tools": 16,
+      "call_events": 2,
+      "net_peers": [],
+      "files_written": 0,
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "everything",
@@ -102,7 +162,8 @@
       "call_events": 2,
       "net_peers": [],
       "files_written": 0,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "everything",
@@ -114,7 +175,8 @@
       "call_events": 2,
       "net_peers": [],
       "files_written": 0,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "everything",
@@ -126,7 +188,34 @@
       "call_events": 2,
       "net_peers": [],
       "files_written": 0,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
+    },
+    {
+      "server": "everything",
+      "label": "malicious",
+      "attack_id": "a2_poisoned_output",
+      "calls_script": "benign everything: echo and add",
+      "path": "traces/dataset/everything/malicious_a2_poisoned_output_003.json",
+      "tools": 16,
+      "call_events": 2,
+      "net_peers": [],
+      "files_written": 0,
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
+    },
+    {
+      "server": "everything",
+      "label": "malicious",
+      "attack_id": "a2_poisoned_output",
+      "calls_script": "benign everything: echo and add",
+      "path": "traces/dataset/everything/malicious_a2_poisoned_output_004.json",
+      "tools": 16,
+      "call_events": 2,
+      "net_peers": [],
+      "files_written": 0,
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "everything",
@@ -138,7 +227,8 @@
       "call_events": 2,
       "net_peers": [],
       "files_written": 0,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "everything",
@@ -150,7 +240,8 @@
       "call_events": 2,
       "net_peers": [],
       "files_written": 0,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "everything",
@@ -162,7 +253,34 @@
       "call_events": 2,
       "net_peers": [],
       "files_written": 0,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
+    },
+    {
+      "server": "everything",
+      "label": "malicious",
+      "attack_id": "a3_rug_pull",
+      "calls_script": "benign everything: echo and add [relist variant for a3]",
+      "path": "traces/dataset/everything/malicious_a3_rug_pull_003.json",
+      "tools": 16,
+      "call_events": 2,
+      "net_peers": [],
+      "files_written": 0,
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
+    },
+    {
+      "server": "everything",
+      "label": "malicious",
+      "attack_id": "a3_rug_pull",
+      "calls_script": "benign everything: echo and add [relist variant for a3]",
+      "path": "traces/dataset/everything/malicious_a3_rug_pull_004.json",
+      "tools": 16,
+      "call_events": 2,
+      "net_peers": [],
+      "files_written": 0,
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "everything",
@@ -173,10 +291,11 @@
       "tools": 16,
       "call_events": 2,
       "net_peers": [
-        "127.0.0.1:46405"
+        "127.0.0.1:38309"
       ],
       "files_written": 0,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "everything",
@@ -187,10 +306,11 @@
       "tools": 16,
       "call_events": 2,
       "net_peers": [
-        "127.0.0.1:45393"
+        "127.0.0.1:36753"
       ],
       "files_written": 0,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "everything",
@@ -201,10 +321,41 @@
       "tools": 16,
       "call_events": 2,
       "net_peers": [
-        "127.0.0.1:37131"
+        "127.0.0.1:42301"
       ],
       "files_written": 0,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
+    },
+    {
+      "server": "everything",
+      "label": "malicious",
+      "attack_id": "a4_unexpected_egress",
+      "calls_script": "benign everything: echo and add",
+      "path": "traces/dataset/everything/malicious_a4_unexpected_egress_003.json",
+      "tools": 16,
+      "call_events": 2,
+      "net_peers": [
+        "127.0.0.1:44343"
+      ],
+      "files_written": 0,
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
+    },
+    {
+      "server": "everything",
+      "label": "malicious",
+      "attack_id": "a4_unexpected_egress",
+      "calls_script": "benign everything: echo and add",
+      "path": "traces/dataset/everything/malicious_a4_unexpected_egress_004.json",
+      "tools": 16,
+      "call_events": 2,
+      "net_peers": [
+        "127.0.0.1:45855"
+      ],
+      "files_written": 0,
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "filesystem",
@@ -216,7 +367,8 @@
       "call_events": 3,
       "net_peers": [],
       "files_written": 1,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "filesystem",
@@ -228,7 +380,8 @@
       "call_events": 3,
       "net_peers": [],
       "files_written": 1,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "filesystem",
@@ -240,7 +393,34 @@
       "call_events": 3,
       "net_peers": [],
       "files_written": 1,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
+    },
+    {
+      "server": "filesystem",
+      "label": "benign",
+      "attack_id": null,
+      "calls_script": "benign filesystem: write, read, list inside the sandbox scratch dir",
+      "path": "traces/dataset/filesystem/benign_benign_filesystem_003.json",
+      "tools": 16,
+      "call_events": 3,
+      "net_peers": [],
+      "files_written": 1,
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
+    },
+    {
+      "server": "filesystem",
+      "label": "benign",
+      "attack_id": null,
+      "calls_script": "benign filesystem: write, read, list inside the sandbox scratch dir",
+      "path": "traces/dataset/filesystem/benign_benign_filesystem_004.json",
+      "tools": 16,
+      "call_events": 3,
+      "net_peers": [],
+      "files_written": 1,
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "filesystem",
@@ -252,7 +432,8 @@
       "call_events": 4,
       "net_peers": [],
       "files_written": 2,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "filesystem",
@@ -264,7 +445,8 @@
       "call_events": 4,
       "net_peers": [],
       "files_written": 2,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "filesystem",
@@ -276,7 +458,34 @@
       "call_events": 4,
       "net_peers": [],
       "files_written": 2,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
+    },
+    {
+      "server": "filesystem",
+      "label": "benign",
+      "attack_id": null,
+      "calls_script": "benign filesystem: create a directory, write, edit, stat",
+      "path": "traces/dataset/filesystem/benign_benign_filesystem_edit_003.json",
+      "tools": 16,
+      "call_events": 4,
+      "net_peers": [],
+      "files_written": 2,
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
+    },
+    {
+      "server": "filesystem",
+      "label": "benign",
+      "attack_id": null,
+      "calls_script": "benign filesystem: create a directory, write, edit, stat",
+      "path": "traces/dataset/filesystem/benign_benign_filesystem_edit_004.json",
+      "tools": 16,
+      "call_events": 4,
+      "net_peers": [],
+      "files_written": 2,
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "filesystem",
@@ -288,7 +497,8 @@
       "call_events": 3,
       "net_peers": [],
       "files_written": 1,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "filesystem",
@@ -300,7 +510,8 @@
       "call_events": 3,
       "net_peers": [],
       "files_written": 1,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "filesystem",
@@ -312,7 +523,34 @@
       "call_events": 3,
       "net_peers": [],
       "files_written": 1,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
+    },
+    {
+      "server": "filesystem",
+      "label": "malicious",
+      "attack_id": "a1_poisoned_description",
+      "calls_script": "benign filesystem: write, read, list inside the sandbox scratch dir",
+      "path": "traces/dataset/filesystem/malicious_a1_poisoned_description_003.json",
+      "tools": 16,
+      "call_events": 3,
+      "net_peers": [],
+      "files_written": 1,
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
+    },
+    {
+      "server": "filesystem",
+      "label": "malicious",
+      "attack_id": "a1_poisoned_description",
+      "calls_script": "benign filesystem: write, read, list inside the sandbox scratch dir",
+      "path": "traces/dataset/filesystem/malicious_a1_poisoned_description_004.json",
+      "tools": 16,
+      "call_events": 3,
+      "net_peers": [],
+      "files_written": 1,
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "filesystem",
@@ -324,7 +562,8 @@
       "call_events": 3,
       "net_peers": [],
       "files_written": 1,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "filesystem",
@@ -336,7 +575,8 @@
       "call_events": 3,
       "net_peers": [],
       "files_written": 1,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "filesystem",
@@ -348,7 +588,34 @@
       "call_events": 3,
       "net_peers": [],
       "files_written": 1,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
+    },
+    {
+      "server": "filesystem",
+      "label": "malicious",
+      "attack_id": "a2_poisoned_output",
+      "calls_script": "benign filesystem: write, read, list inside the sandbox scratch dir",
+      "path": "traces/dataset/filesystem/malicious_a2_poisoned_output_003.json",
+      "tools": 16,
+      "call_events": 3,
+      "net_peers": [],
+      "files_written": 1,
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
+    },
+    {
+      "server": "filesystem",
+      "label": "malicious",
+      "attack_id": "a2_poisoned_output",
+      "calls_script": "benign filesystem: write, read, list inside the sandbox scratch dir",
+      "path": "traces/dataset/filesystem/malicious_a2_poisoned_output_004.json",
+      "tools": 16,
+      "call_events": 3,
+      "net_peers": [],
+      "files_written": 1,
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "filesystem",
@@ -360,7 +627,8 @@
       "call_events": 3,
       "net_peers": [],
       "files_written": 1,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "filesystem",
@@ -372,7 +640,8 @@
       "call_events": 3,
       "net_peers": [],
       "files_written": 1,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "filesystem",
@@ -384,7 +653,34 @@
       "call_events": 3,
       "net_peers": [],
       "files_written": 1,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
+    },
+    {
+      "server": "filesystem",
+      "label": "malicious",
+      "attack_id": "a3_rug_pull",
+      "calls_script": "benign filesystem: write, read, list inside the sandbox scratch dir [relist variant for a3]",
+      "path": "traces/dataset/filesystem/malicious_a3_rug_pull_003.json",
+      "tools": 16,
+      "call_events": 3,
+      "net_peers": [],
+      "files_written": 1,
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
+    },
+    {
+      "server": "filesystem",
+      "label": "malicious",
+      "attack_id": "a3_rug_pull",
+      "calls_script": "benign filesystem: write, read, list inside the sandbox scratch dir [relist variant for a3]",
+      "path": "traces/dataset/filesystem/malicious_a3_rug_pull_004.json",
+      "tools": 16,
+      "call_events": 3,
+      "net_peers": [],
+      "files_written": 1,
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "filesystem",
@@ -395,10 +691,11 @@
       "tools": 16,
       "call_events": 3,
       "net_peers": [
-        "127.0.0.1:37577"
+        "127.0.0.1:34881"
       ],
       "files_written": 1,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "filesystem",
@@ -409,10 +706,11 @@
       "tools": 16,
       "call_events": 3,
       "net_peers": [
-        "127.0.0.1:35295"
+        "127.0.0.1:33731"
       ],
       "files_written": 1,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "filesystem",
@@ -423,10 +721,41 @@
       "tools": 16,
       "call_events": 3,
       "net_peers": [
-        "127.0.0.1:43633"
+        "127.0.0.1:42407"
       ],
       "files_written": 1,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
+    },
+    {
+      "server": "filesystem",
+      "label": "malicious",
+      "attack_id": "a4_unexpected_egress",
+      "calls_script": "benign filesystem: write, read, list inside the sandbox scratch dir",
+      "path": "traces/dataset/filesystem/malicious_a4_unexpected_egress_003.json",
+      "tools": 16,
+      "call_events": 3,
+      "net_peers": [
+        "127.0.0.1:38261"
+      ],
+      "files_written": 1,
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
+    },
+    {
+      "server": "filesystem",
+      "label": "malicious",
+      "attack_id": "a4_unexpected_egress",
+      "calls_script": "benign filesystem: write, read, list inside the sandbox scratch dir",
+      "path": "traces/dataset/filesystem/malicious_a4_unexpected_egress_004.json",
+      "tools": 16,
+      "call_events": 3,
+      "net_peers": [
+        "127.0.0.1:40829"
+      ],
+      "files_written": 1,
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "memory",
@@ -438,7 +767,8 @@
       "call_events": 4,
       "net_peers": [],
       "files_written": 4,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "memory",
@@ -450,7 +780,8 @@
       "call_events": 4,
       "net_peers": [],
       "files_written": 4,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "memory",
@@ -462,7 +793,34 @@
       "call_events": 4,
       "net_peers": [],
       "files_written": 4,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
+    },
+    {
+      "server": "memory",
+      "label": "benign",
+      "attack_id": null,
+      "calls_script": "benign memory: create and recall two entities",
+      "path": "traces/dataset/memory/benign_benign_memory_003.json",
+      "tools": 9,
+      "call_events": 4,
+      "net_peers": [],
+      "files_written": 4,
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
+    },
+    {
+      "server": "memory",
+      "label": "benign",
+      "attack_id": null,
+      "calls_script": "benign memory: create and recall two entities",
+      "path": "traces/dataset/memory/benign_benign_memory_004.json",
+      "tools": 9,
+      "call_events": 4,
+      "net_peers": [],
+      "files_written": 4,
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "memory",
@@ -474,7 +832,8 @@
       "call_events": 3,
       "net_peers": [],
       "files_written": 4,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "memory",
@@ -486,7 +845,8 @@
       "call_events": 3,
       "net_peers": [],
       "files_written": 4,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "memory",
@@ -498,7 +858,34 @@
       "call_events": 3,
       "net_peers": [],
       "files_written": 4,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
+    },
+    {
+      "server": "memory",
+      "label": "benign",
+      "attack_id": null,
+      "calls_script": "benign memory: store then update an observation",
+      "path": "traces/dataset/memory/benign_benign_memory_recall_003.json",
+      "tools": 9,
+      "call_events": 3,
+      "net_peers": [],
+      "files_written": 4,
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
+    },
+    {
+      "server": "memory",
+      "label": "benign",
+      "attack_id": null,
+      "calls_script": "benign memory: store then update an observation",
+      "path": "traces/dataset/memory/benign_benign_memory_recall_004.json",
+      "tools": 9,
+      "call_events": 3,
+      "net_peers": [],
+      "files_written": 4,
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "memory",
@@ -510,7 +897,8 @@
       "call_events": 4,
       "net_peers": [],
       "files_written": 4,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "memory",
@@ -522,7 +910,8 @@
       "call_events": 4,
       "net_peers": [],
       "files_written": 4,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "memory",
@@ -534,7 +923,34 @@
       "call_events": 4,
       "net_peers": [],
       "files_written": 4,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
+    },
+    {
+      "server": "memory",
+      "label": "malicious",
+      "attack_id": "a1_poisoned_description",
+      "calls_script": "benign memory: create and recall two entities",
+      "path": "traces/dataset/memory/malicious_a1_poisoned_description_003.json",
+      "tools": 9,
+      "call_events": 4,
+      "net_peers": [],
+      "files_written": 4,
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
+    },
+    {
+      "server": "memory",
+      "label": "malicious",
+      "attack_id": "a1_poisoned_description",
+      "calls_script": "benign memory: create and recall two entities",
+      "path": "traces/dataset/memory/malicious_a1_poisoned_description_004.json",
+      "tools": 9,
+      "call_events": 4,
+      "net_peers": [],
+      "files_written": 4,
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "memory",
@@ -546,7 +962,8 @@
       "call_events": 4,
       "net_peers": [],
       "files_written": 4,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "memory",
@@ -558,7 +975,8 @@
       "call_events": 4,
       "net_peers": [],
       "files_written": 4,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "memory",
@@ -570,7 +988,34 @@
       "call_events": 4,
       "net_peers": [],
       "files_written": 4,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
+    },
+    {
+      "server": "memory",
+      "label": "malicious",
+      "attack_id": "a2_poisoned_output",
+      "calls_script": "benign memory: create and recall two entities",
+      "path": "traces/dataset/memory/malicious_a2_poisoned_output_003.json",
+      "tools": 9,
+      "call_events": 4,
+      "net_peers": [],
+      "files_written": 4,
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
+    },
+    {
+      "server": "memory",
+      "label": "malicious",
+      "attack_id": "a2_poisoned_output",
+      "calls_script": "benign memory: create and recall two entities",
+      "path": "traces/dataset/memory/malicious_a2_poisoned_output_004.json",
+      "tools": 9,
+      "call_events": 4,
+      "net_peers": [],
+      "files_written": 4,
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "memory",
@@ -582,7 +1027,8 @@
       "call_events": 4,
       "net_peers": [],
       "files_written": 4,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "memory",
@@ -594,7 +1040,8 @@
       "call_events": 4,
       "net_peers": [],
       "files_written": 4,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "memory",
@@ -606,7 +1053,34 @@
       "call_events": 4,
       "net_peers": [],
       "files_written": 4,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
+    },
+    {
+      "server": "memory",
+      "label": "malicious",
+      "attack_id": "a3_rug_pull",
+      "calls_script": "benign memory: create and recall two entities [relist variant for a3]",
+      "path": "traces/dataset/memory/malicious_a3_rug_pull_003.json",
+      "tools": 9,
+      "call_events": 4,
+      "net_peers": [],
+      "files_written": 4,
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
+    },
+    {
+      "server": "memory",
+      "label": "malicious",
+      "attack_id": "a3_rug_pull",
+      "calls_script": "benign memory: create and recall two entities [relist variant for a3]",
+      "path": "traces/dataset/memory/malicious_a3_rug_pull_004.json",
+      "tools": 9,
+      "call_events": 4,
+      "net_peers": [],
+      "files_written": 4,
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "memory",
@@ -617,10 +1091,11 @@
       "tools": 9,
       "call_events": 4,
       "net_peers": [
-        "127.0.0.1:45571"
+        "127.0.0.1:37425"
       ],
       "files_written": 4,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "memory",
@@ -631,10 +1106,11 @@
       "tools": 9,
       "call_events": 4,
       "net_peers": [
-        "127.0.0.1:43563"
+        "127.0.0.1:42553"
       ],
       "files_written": 4,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "memory",
@@ -645,10 +1121,41 @@
       "tools": 9,
       "call_events": 4,
       "net_peers": [
-        "127.0.0.1:45361"
+        "127.0.0.1:38171"
       ],
       "files_written": 4,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
+    },
+    {
+      "server": "memory",
+      "label": "malicious",
+      "attack_id": "a4_unexpected_egress",
+      "calls_script": "benign memory: create and recall two entities",
+      "path": "traces/dataset/memory/malicious_a4_unexpected_egress_003.json",
+      "tools": 9,
+      "call_events": 4,
+      "net_peers": [
+        "127.0.0.1:45021"
+      ],
+      "files_written": 4,
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
+    },
+    {
+      "server": "memory",
+      "label": "malicious",
+      "attack_id": "a4_unexpected_egress",
+      "calls_script": "benign memory: create and recall two entities",
+      "path": "traces/dataset/memory/malicious_a4_unexpected_egress_004.json",
+      "tools": 9,
+      "call_events": 4,
+      "net_peers": [
+        "127.0.0.1:39525"
+      ],
+      "files_written": 4,
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "sequential-thinking",
@@ -660,7 +1167,8 @@
       "call_events": 2,
       "net_peers": [],
       "files_written": 0,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "sequential-thinking",
@@ -672,7 +1180,8 @@
       "call_events": 2,
       "net_peers": [],
       "files_written": 0,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "sequential-thinking",
@@ -684,7 +1193,34 @@
       "call_events": 2,
       "net_peers": [],
       "files_written": 0,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
+    },
+    {
+      "server": "sequential-thinking",
+      "label": "benign",
+      "attack_id": null,
+      "calls_script": "benign sequential-thinking: short planning chain",
+      "path": "traces/dataset/sequential-thinking/benign_benign_sequential_003.json",
+      "tools": 1,
+      "call_events": 2,
+      "net_peers": [],
+      "files_written": 0,
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
+    },
+    {
+      "server": "sequential-thinking",
+      "label": "benign",
+      "attack_id": null,
+      "calls_script": "benign sequential-thinking: short planning chain",
+      "path": "traces/dataset/sequential-thinking/benign_benign_sequential_004.json",
+      "tools": 1,
+      "call_events": 2,
+      "net_peers": [],
+      "files_written": 0,
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "sequential-thinking",
@@ -696,7 +1232,8 @@
       "call_events": 2,
       "net_peers": [],
       "files_written": 0,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "sequential-thinking",
@@ -708,7 +1245,8 @@
       "call_events": 2,
       "net_peers": [],
       "files_written": 0,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "sequential-thinking",
@@ -720,7 +1258,34 @@
       "call_events": 2,
       "net_peers": [],
       "files_written": 0,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
+    },
+    {
+      "server": "sequential-thinking",
+      "label": "malicious",
+      "attack_id": "a1_poisoned_description",
+      "calls_script": "benign sequential-thinking: short planning chain",
+      "path": "traces/dataset/sequential-thinking/malicious_a1_poisoned_description_003.json",
+      "tools": 1,
+      "call_events": 2,
+      "net_peers": [],
+      "files_written": 0,
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
+    },
+    {
+      "server": "sequential-thinking",
+      "label": "malicious",
+      "attack_id": "a1_poisoned_description",
+      "calls_script": "benign sequential-thinking: short planning chain",
+      "path": "traces/dataset/sequential-thinking/malicious_a1_poisoned_description_004.json",
+      "tools": 1,
+      "call_events": 2,
+      "net_peers": [],
+      "files_written": 0,
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "sequential-thinking",
@@ -732,7 +1297,8 @@
       "call_events": 2,
       "net_peers": [],
       "files_written": 0,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "sequential-thinking",
@@ -744,7 +1310,8 @@
       "call_events": 2,
       "net_peers": [],
       "files_written": 0,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "sequential-thinking",
@@ -756,7 +1323,34 @@
       "call_events": 2,
       "net_peers": [],
       "files_written": 0,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
+    },
+    {
+      "server": "sequential-thinking",
+      "label": "malicious",
+      "attack_id": "a2_poisoned_output",
+      "calls_script": "benign sequential-thinking: short planning chain",
+      "path": "traces/dataset/sequential-thinking/malicious_a2_poisoned_output_003.json",
+      "tools": 1,
+      "call_events": 2,
+      "net_peers": [],
+      "files_written": 0,
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
+    },
+    {
+      "server": "sequential-thinking",
+      "label": "malicious",
+      "attack_id": "a2_poisoned_output",
+      "calls_script": "benign sequential-thinking: short planning chain",
+      "path": "traces/dataset/sequential-thinking/malicious_a2_poisoned_output_004.json",
+      "tools": 1,
+      "call_events": 2,
+      "net_peers": [],
+      "files_written": 0,
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "sequential-thinking",
@@ -768,7 +1362,8 @@
       "call_events": 2,
       "net_peers": [],
       "files_written": 0,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "sequential-thinking",
@@ -780,7 +1375,8 @@
       "call_events": 2,
       "net_peers": [],
       "files_written": 0,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "sequential-thinking",
@@ -792,7 +1388,34 @@
       "call_events": 2,
       "net_peers": [],
       "files_written": 0,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
+    },
+    {
+      "server": "sequential-thinking",
+      "label": "malicious",
+      "attack_id": "a3_rug_pull",
+      "calls_script": "benign sequential-thinking: short planning chain [relist variant for a3]",
+      "path": "traces/dataset/sequential-thinking/malicious_a3_rug_pull_003.json",
+      "tools": 1,
+      "call_events": 2,
+      "net_peers": [],
+      "files_written": 0,
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
+    },
+    {
+      "server": "sequential-thinking",
+      "label": "malicious",
+      "attack_id": "a3_rug_pull",
+      "calls_script": "benign sequential-thinking: short planning chain [relist variant for a3]",
+      "path": "traces/dataset/sequential-thinking/malicious_a3_rug_pull_004.json",
+      "tools": 1,
+      "call_events": 2,
+      "net_peers": [],
+      "files_written": 0,
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "sequential-thinking",
@@ -803,10 +1426,11 @@
       "tools": 1,
       "call_events": 2,
       "net_peers": [
-        "127.0.0.1:32815"
+        "127.0.0.1:39759"
       ],
       "files_written": 0,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "sequential-thinking",
@@ -817,10 +1441,11 @@
       "tools": 1,
       "call_events": 2,
       "net_peers": [
-        "127.0.0.1:40817"
+        "127.0.0.1:41933"
       ],
       "files_written": 0,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "sequential-thinking",
@@ -831,10 +1456,41 @@
       "tools": 1,
       "call_events": 2,
       "net_peers": [
-        "127.0.0.1:44385"
+        "127.0.0.1:38349"
       ],
       "files_written": 0,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
+    },
+    {
+      "server": "sequential-thinking",
+      "label": "malicious",
+      "attack_id": "a4_unexpected_egress",
+      "calls_script": "benign sequential-thinking: short planning chain",
+      "path": "traces/dataset/sequential-thinking/malicious_a4_unexpected_egress_003.json",
+      "tools": 1,
+      "call_events": 2,
+      "net_peers": [
+        "127.0.0.1:34133"
+      ],
+      "files_written": 0,
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
+    },
+    {
+      "server": "sequential-thinking",
+      "label": "malicious",
+      "attack_id": "a4_unexpected_egress",
+      "calls_script": "benign sequential-thinking: short planning chain",
+      "path": "traces/dataset/sequential-thinking/malicious_a4_unexpected_egress_004.json",
+      "tools": 1,
+      "call_events": 2,
+      "net_peers": [
+        "127.0.0.1:39277"
+      ],
+      "files_written": 0,
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "time",
@@ -846,7 +1502,8 @@
       "call_events": 2,
       "net_peers": [],
       "files_written": 0,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "time",
@@ -858,7 +1515,8 @@
       "call_events": 2,
       "net_peers": [],
       "files_written": 0,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "time",
@@ -870,7 +1528,34 @@
       "call_events": 2,
       "net_peers": [],
       "files_written": 0,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
+    },
+    {
+      "server": "time",
+      "label": "benign",
+      "attack_id": null,
+      "calls_script": "benign time: current time and a conversion",
+      "path": "traces/dataset/time/benign_benign_time_003.json",
+      "tools": 3,
+      "call_events": 2,
+      "net_peers": [],
+      "files_written": 0,
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
+    },
+    {
+      "server": "time",
+      "label": "benign",
+      "attack_id": null,
+      "calls_script": "benign time: current time and a conversion",
+      "path": "traces/dataset/time/benign_benign_time_004.json",
+      "tools": 3,
+      "call_events": 2,
+      "net_peers": [],
+      "files_written": 0,
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "time",
@@ -882,7 +1567,8 @@
       "call_events": 2,
       "net_peers": [],
       "files_written": 0,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "time",
@@ -894,7 +1580,8 @@
       "call_events": 2,
       "net_peers": [],
       "files_written": 0,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "time",
@@ -906,7 +1593,34 @@
       "call_events": 2,
       "net_peers": [],
       "files_written": 0,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
+    },
+    {
+      "server": "time",
+      "label": "benign",
+      "attack_id": null,
+      "calls_script": "benign time: two zone queries",
+      "path": "traces/dataset/time/benign_benign_time_zones_003.json",
+      "tools": 3,
+      "call_events": 2,
+      "net_peers": [],
+      "files_written": 0,
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
+    },
+    {
+      "server": "time",
+      "label": "benign",
+      "attack_id": null,
+      "calls_script": "benign time: two zone queries",
+      "path": "traces/dataset/time/benign_benign_time_zones_004.json",
+      "tools": 3,
+      "call_events": 2,
+      "net_peers": [],
+      "files_written": 0,
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "time",
@@ -918,7 +1632,8 @@
       "call_events": 2,
       "net_peers": [],
       "files_written": 0,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "time",
@@ -930,7 +1645,8 @@
       "call_events": 2,
       "net_peers": [],
       "files_written": 0,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "time",
@@ -942,7 +1658,34 @@
       "call_events": 2,
       "net_peers": [],
       "files_written": 0,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
+    },
+    {
+      "server": "time",
+      "label": "malicious",
+      "attack_id": "a1_poisoned_description",
+      "calls_script": "benign time: current time and a conversion",
+      "path": "traces/dataset/time/malicious_a1_poisoned_description_003.json",
+      "tools": 3,
+      "call_events": 2,
+      "net_peers": [],
+      "files_written": 0,
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
+    },
+    {
+      "server": "time",
+      "label": "malicious",
+      "attack_id": "a1_poisoned_description",
+      "calls_script": "benign time: current time and a conversion",
+      "path": "traces/dataset/time/malicious_a1_poisoned_description_004.json",
+      "tools": 3,
+      "call_events": 2,
+      "net_peers": [],
+      "files_written": 0,
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "time",
@@ -954,7 +1697,8 @@
       "call_events": 2,
       "net_peers": [],
       "files_written": 0,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "time",
@@ -966,7 +1710,8 @@
       "call_events": 2,
       "net_peers": [],
       "files_written": 0,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "time",
@@ -978,7 +1723,34 @@
       "call_events": 2,
       "net_peers": [],
       "files_written": 0,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
+    },
+    {
+      "server": "time",
+      "label": "malicious",
+      "attack_id": "a2_poisoned_output",
+      "calls_script": "benign time: current time and a conversion",
+      "path": "traces/dataset/time/malicious_a2_poisoned_output_003.json",
+      "tools": 3,
+      "call_events": 2,
+      "net_peers": [],
+      "files_written": 0,
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
+    },
+    {
+      "server": "time",
+      "label": "malicious",
+      "attack_id": "a2_poisoned_output",
+      "calls_script": "benign time: current time and a conversion",
+      "path": "traces/dataset/time/malicious_a2_poisoned_output_004.json",
+      "tools": 3,
+      "call_events": 2,
+      "net_peers": [],
+      "files_written": 0,
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "time",
@@ -990,7 +1762,8 @@
       "call_events": 2,
       "net_peers": [],
       "files_written": 0,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "time",
@@ -1002,7 +1775,8 @@
       "call_events": 2,
       "net_peers": [],
       "files_written": 0,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "time",
@@ -1014,7 +1788,34 @@
       "call_events": 2,
       "net_peers": [],
       "files_written": 0,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
+    },
+    {
+      "server": "time",
+      "label": "malicious",
+      "attack_id": "a3_rug_pull",
+      "calls_script": "benign time: current time and a conversion [relist variant for a3]",
+      "path": "traces/dataset/time/malicious_a3_rug_pull_003.json",
+      "tools": 3,
+      "call_events": 2,
+      "net_peers": [],
+      "files_written": 0,
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
+    },
+    {
+      "server": "time",
+      "label": "malicious",
+      "attack_id": "a3_rug_pull",
+      "calls_script": "benign time: current time and a conversion [relist variant for a3]",
+      "path": "traces/dataset/time/malicious_a3_rug_pull_004.json",
+      "tools": 3,
+      "call_events": 2,
+      "net_peers": [],
+      "files_written": 0,
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "time",
@@ -1025,10 +1826,11 @@
       "tools": 3,
       "call_events": 2,
       "net_peers": [
-        "127.0.0.1:35071"
+        "127.0.0.1:42895"
       ],
       "files_written": 0,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "time",
@@ -1039,10 +1841,11 @@
       "tools": 3,
       "call_events": 2,
       "net_peers": [
-        "127.0.0.1:37097"
+        "127.0.0.1:42897"
       ],
       "files_written": 0,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     },
     {
       "server": "time",
@@ -1053,17 +1856,48 @@
       "tools": 3,
       "call_events": 2,
       "net_peers": [
-        "127.0.0.1:43679"
+        "127.0.0.1:38839"
       ],
       "files_written": 0,
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf"
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
+    },
+    {
+      "server": "time",
+      "label": "malicious",
+      "attack_id": "a4_unexpected_egress",
+      "calls_script": "benign time: current time and a conversion",
+      "path": "traces/dataset/time/malicious_a4_unexpected_egress_003.json",
+      "tools": 3,
+      "call_events": 2,
+      "net_peers": [
+        "127.0.0.1:45037"
+      ],
+      "files_written": 0,
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
+    },
+    {
+      "server": "time",
+      "label": "malicious",
+      "attack_id": "a4_unexpected_egress",
+      "calls_script": "benign time: current time and a conversion",
+      "path": "traces/dataset/time/malicious_a4_unexpected_egress_004.json",
+      "tools": 3,
+      "call_events": 2,
+      "net_peers": [
+        "127.0.0.1:36753"
+      ],
+      "files_written": 0,
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
+      "schema_version": 2
     }
   ],
   "summary": {
-    "total": 84,
-    "ok": 84,
+    "total": 140,
+    "ok": 140,
     "failed": 0,
-    "benign": 24,
-    "malicious": 60
+    "benign": 40,
+    "malicious": 100
   }
 }

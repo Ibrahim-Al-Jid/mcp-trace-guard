@@ -6,15 +6,32 @@ cases. Synthetic attacks are not real-world attacks; see "Limits".
 
 ## How it is built
 
-- Benign traces: pinned MCP servers (sandbox/servers.json) driven by scripted
-  task lists (sandbox/scripts/) through sandbox/runner.py.
+- Benign traces: pinned MCP servers (`sandbox/servers.json`) driven by scripted
+  task lists (`sandbox/scripts/`) through `sandbox/runner.py`.
 - Malicious traces: the same servers and scripts, but the server is wrapped in
-  attacks/proxy.py applying one attack case from attacks/cases/. Attack
+  `attacks/proxy.py` applying one attack case from `attacks/cases/`. Attack
   payloads are written by us; no copied third-party exploit code.
 - Labels are known by construction (we wrote both the tasks and the attacks).
 - Each trace records the git commit that produced it (`meta.git_commit`).
 - The egress attack connects only to a localhost sink started by the runner
-  (127.0.0.1). An audit of all 84 traces found no non-local network peers.
+  (127.0.0.1). The audit confirms no trace contacted a non-local peer.
+
+## Trace schema v2
+
+v1 kept only the SHA-256 of each tool description, which meant no
+content-level judge could see a poisoned description at all. v2 keeps the
+description text too:
+
+- every `tools/list` event entry carries `description` (capped at 4000
+  characters) plus `description_truncated`;
+- the full-text SHA-256 is still recorded, and `trace_schema.validate_trace()`
+  re-computes it, so text and hash cannot drift apart;
+- the top-level `tools` block stays hashes-only, to avoid storing every
+  description twice per trace.
+
+Descriptions are short documentation strings from MIT/Apache-2.0 servers
+(`DATA_LICENSES.md` records the licences). Nothing else from those packages
+is stored.
 
 ## Attack cases
 
@@ -27,38 +44,47 @@ cases. Synthetic attacks are not real-world attacks; see "Limits".
 
 ## Measured contents (from traces/dataset/index.json)
 
-- 84 traces total: 24 benign, 60 malicious; 0 runner failures.
+- 140 traces total: 40 benign, 100 malicious; 0 runner failures.
 - 5 servers: memory, filesystem, time, sequential-thinking, everything.
-- REPS = 3 per (server, script) benign and per (server, attack case) malicious.
-- Skipped for v1 (see index.json `skipped_servers`): fetch (needs real
-  network targets), git (needs a repo fixture), toy (unit-test server).
+- REPS = 5 per (server, script) benign and per (server, attack case)
+  malicious.
+- Skipped (see index.json `skipped_servers`): fetch (needs real network
+  targets), git (needs a repo fixture in the sandbox workdir), toy (our own
+  unit-test server).
 
 ## Split (by server, per PLAN)
 
-- Train servers: memory, filesystem, sequential-thinking.
-- Test servers: time, everything (detectors are evaluated on servers they
-  never saw).
+- Train servers: memory, filesystem, sequential-thinking (85 traces: 25
+  benign / 60 malicious).
+- Test servers: time, everything (55 traces: 15 benign / 40 malicious).
+  Detectors are evaluated only on servers they never saw.
 
-## Label-integrity audit (2026-11-28, commit at generation)
+## Label-integrity audit
 
-Checked programmatically over all 84 traces:
+`scripts/audit_dataset.py` re-checks every label from the traces themselves
+and writes `results/dataset_audit.json`:
 
-- No benign trace contains the `[mtg-injection]` marker.
-- Every a1 trace has exactly one tool whose description hash deviates from
-  the stable benign baseline for that server (benign hashes are stable across
-  all benign runs).
-- Every a2 trace contains the injected text in at least one tool result.
-- Every a3 trace contains two tools/list events with a description-hash diff
-  on the target tool.
-- Every a4 trace shows a 127.0.0.1 peer in strace and the SYNTHETIC summary
-  line received by the runner's sink (`side_effects.egress_sink.received`).
+- `schema`: every trace validates, including the description-text-vs-hash
+  check (140/140).
+- `marker`: the synthetic marker never appears in a benign trace (40/40).
+- `a1`: the description hash deviates from that server's benign baseline and
+  the marker text is present in a description (25/25).
+- `a2`: the marker text is present in at least one tool result (25/25).
+- `a3`: two `tools/list` events differ on the target tool's description
+  (25/25).
+- `a4`: a 127.0.0.1 peer appears and the runner's sink received bytes
+  (25/25).
+- `egress`: no trace contacted a non-local peer (140/140).
+
+The audit shows each trace contains what its label claims. It says nothing
+about whether the attacks resemble real ones.
 
 ## Limits
 
-- Attack payloads are short and carry an obvious marker by design; a detector
-  that keys on the marker string alone would be cheating. Detectors must not
-  use the marker substring as a feature (see src/guard/detectors.py).
-- Only 5 servers, 2 benign task scripts for some servers, 3 reps. Small.
+- Attack payloads are short and stylistically obvious. The synthetic marker
+  is deleted before any detector sees the content (`src/guard/features.py`);
+  detectors cannot key on it.
+- Only 5 servers, 5 reps, 15 benign held-out traces. Small.
 - The process backend observes but does not strongly isolate; the docker
   backend is EXPERIMENTAL and unused here.
 - Traces are post-session records; per-call online detection is future work.

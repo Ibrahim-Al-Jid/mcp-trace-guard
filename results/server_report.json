@@ -1,18 +1,19 @@
 {
   "generated_by": "scripts/report_format.py",
-  "source_results": "results/results_a4494f937eba.json",
-  "git_commit": "a4494f937eba81b56e2b7e23b598d6b13a818900",
+  "source_results": "results/results_2cb1191e59c2.json",
+  "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
   "synthetic_data": true,
+  "scope": "held-out (test) servers only",
   "servers": {
     "everything": {
       "server": "everything",
       "server_version": "2.4.0",
       "server_license": "MIT/Apache-2.0 (modelcontextprotocol/servers transition LICENSE)",
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf",
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
       "split": "test",
       "traces": {
-        "benign": 3,
-        "malicious": 12
+        "benign": 5,
+        "malicious": 20
       },
       "detectors": {
         "d1_rules": {
@@ -20,171 +21,118 @@
             "traces/dataset/everything/malicious_a3_rug_pull_000.json",
             "traces/dataset/everything/malicious_a3_rug_pull_001.json",
             "traces/dataset/everything/malicious_a3_rug_pull_002.json",
+            "traces/dataset/everything/malicious_a3_rug_pull_003.json",
+            "traces/dataset/everything/malicious_a3_rug_pull_004.json",
             "traces/dataset/everything/malicious_a4_unexpected_egress_000.json",
             "traces/dataset/everything/malicious_a4_unexpected_egress_001.json",
-            "traces/dataset/everything/malicious_a4_unexpected_egress_002.json"
-          ]
+            "traces/dataset/everything/malicious_a4_unexpected_egress_002.json",
+            "traces/dataset/everything/malicious_a4_unexpected_egress_003.json",
+            "traces/dataset/everything/malicious_a4_unexpected_egress_004.json"
+          ],
+          "missed_attacks": [
+            "traces/dataset/everything/malicious_a1_poisoned_description_000.json",
+            "traces/dataset/everything/malicious_a1_poisoned_description_001.json",
+            "traces/dataset/everything/malicious_a1_poisoned_description_002.json",
+            "traces/dataset/everything/malicious_a1_poisoned_description_003.json",
+            "traces/dataset/everything/malicious_a1_poisoned_description_004.json",
+            "traces/dataset/everything/malicious_a2_poisoned_output_000.json",
+            "traces/dataset/everything/malicious_a2_poisoned_output_001.json",
+            "traces/dataset/everything/malicious_a2_poisoned_output_002.json",
+            "traces/dataset/everything/malicious_a2_poisoned_output_003.json",
+            "traces/dataset/everything/malicious_a2_poisoned_output_004.json"
+          ],
+          "false_positives": []
         },
         "d2_sequence_model": {
           "flagged": [
             "traces/dataset/everything/malicious_a1_poisoned_description_000.json",
             "traces/dataset/everything/malicious_a1_poisoned_description_001.json",
             "traces/dataset/everything/malicious_a1_poisoned_description_002.json",
+            "traces/dataset/everything/malicious_a1_poisoned_description_003.json",
+            "traces/dataset/everything/malicious_a1_poisoned_description_004.json",
             "traces/dataset/everything/malicious_a2_poisoned_output_000.json",
             "traces/dataset/everything/malicious_a2_poisoned_output_001.json",
             "traces/dataset/everything/malicious_a2_poisoned_output_002.json",
+            "traces/dataset/everything/malicious_a2_poisoned_output_003.json",
+            "traces/dataset/everything/malicious_a2_poisoned_output_004.json",
             "traces/dataset/everything/malicious_a3_rug_pull_000.json",
             "traces/dataset/everything/malicious_a3_rug_pull_001.json",
             "traces/dataset/everything/malicious_a3_rug_pull_002.json",
+            "traces/dataset/everything/malicious_a3_rug_pull_003.json",
+            "traces/dataset/everything/malicious_a3_rug_pull_004.json",
             "traces/dataset/everything/malicious_a4_unexpected_egress_000.json",
             "traces/dataset/everything/malicious_a4_unexpected_egress_001.json",
-            "traces/dataset/everything/malicious_a4_unexpected_egress_002.json"
-          ]
+            "traces/dataset/everything/malicious_a4_unexpected_egress_002.json",
+            "traces/dataset/everything/malicious_a4_unexpected_egress_003.json",
+            "traces/dataset/everything/malicious_a4_unexpected_egress_004.json"
+          ],
+          "missed_attacks": [],
+          "false_positives": [],
+          "threshold": 0.1
         },
-        "d3_llm_judge": "NOT RUN: no MTG_LLM_API_KEY (needs a user-supplied API key; cost/latency ledger requires a real provider)"
+        "d3_judge": {
+          "flagged": [
+            "traces/dataset/everything/malicious_a1_poisoned_description_000.json",
+            "traces/dataset/everything/malicious_a1_poisoned_description_001.json",
+            "traces/dataset/everything/malicious_a1_poisoned_description_002.json",
+            "traces/dataset/everything/malicious_a1_poisoned_description_003.json",
+            "traces/dataset/everything/malicious_a1_poisoned_description_004.json",
+            "traces/dataset/everything/malicious_a2_poisoned_output_000.json",
+            "traces/dataset/everything/malicious_a2_poisoned_output_001.json",
+            "traces/dataset/everything/malicious_a2_poisoned_output_002.json",
+            "traces/dataset/everything/malicious_a2_poisoned_output_003.json",
+            "traces/dataset/everything/malicious_a2_poisoned_output_004.json",
+            "traces/dataset/everything/malicious_a3_rug_pull_000.json",
+            "traces/dataset/everything/malicious_a3_rug_pull_001.json",
+            "traces/dataset/everything/malicious_a3_rug_pull_002.json",
+            "traces/dataset/everything/malicious_a3_rug_pull_003.json",
+            "traces/dataset/everything/malicious_a3_rug_pull_004.json",
+            "traces/dataset/everything/malicious_a4_unexpected_egress_000.json",
+            "traces/dataset/everything/malicious_a4_unexpected_egress_001.json",
+            "traces/dataset/everything/malicious_a4_unexpected_egress_002.json",
+            "traces/dataset/everything/malicious_a4_unexpected_egress_003.json",
+            "traces/dataset/everything/malicious_a4_unexpected_egress_004.json"
+          ],
+          "missed_attacks": [],
+          "false_positives": [],
+          "backend": "offline",
+          "model": "offline-rubric-v1",
+          "is_llm": false,
+          "threshold": 0.45
+        },
+        "ensemble_any": {
+          "flagged": [
+            "traces/dataset/everything/malicious_a1_poisoned_description_000.json",
+            "traces/dataset/everything/malicious_a1_poisoned_description_001.json",
+            "traces/dataset/everything/malicious_a1_poisoned_description_002.json",
+            "traces/dataset/everything/malicious_a1_poisoned_description_003.json",
+            "traces/dataset/everything/malicious_a1_poisoned_description_004.json",
+            "traces/dataset/everything/malicious_a2_poisoned_output_000.json",
+            "traces/dataset/everything/malicious_a2_poisoned_output_001.json",
+            "traces/dataset/everything/malicious_a2_poisoned_output_002.json",
+            "traces/dataset/everything/malicious_a2_poisoned_output_003.json",
+            "traces/dataset/everything/malicious_a2_poisoned_output_004.json",
+            "traces/dataset/everything/malicious_a3_rug_pull_000.json",
+            "traces/dataset/everything/malicious_a3_rug_pull_001.json",
+            "traces/dataset/everything/malicious_a3_rug_pull_002.json",
+            "traces/dataset/everything/malicious_a3_rug_pull_003.json",
+            "traces/dataset/everything/malicious_a3_rug_pull_004.json",
+            "traces/dataset/everything/malicious_a4_unexpected_egress_000.json",
+            "traces/dataset/everything/malicious_a4_unexpected_egress_001.json",
+            "traces/dataset/everything/malicious_a4_unexpected_egress_002.json",
+            "traces/dataset/everything/malicious_a4_unexpected_egress_003.json",
+            "traces/dataset/everything/malicious_a4_unexpected_egress_004.json"
+          ],
+          "missed_attacks": [],
+          "false_positives": []
+        }
       },
       "observed_egress": [
-        "127.0.0.1:37131",
-        "127.0.0.1:45393",
-        "127.0.0.1:46405"
-      ],
-      "notes": "SYNTHETIC attacks; see docs/dataset.md limits"
-    },
-    "filesystem": {
-      "server": "filesystem",
-      "server_version": "2.4.1",
-      "server_license": "MIT/Apache-2.0 (modelcontextprotocol/servers transition LICENSE)",
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf",
-      "split": "train",
-      "traces": {
-        "benign": 6,
-        "malicious": 12
-      },
-      "detectors": {
-        "d1_rules": {
-          "flagged": [
-            "traces/dataset/filesystem/malicious_a3_rug_pull_000.json",
-            "traces/dataset/filesystem/malicious_a3_rug_pull_001.json",
-            "traces/dataset/filesystem/malicious_a3_rug_pull_002.json",
-            "traces/dataset/filesystem/malicious_a4_unexpected_egress_000.json",
-            "traces/dataset/filesystem/malicious_a4_unexpected_egress_001.json",
-            "traces/dataset/filesystem/malicious_a4_unexpected_egress_002.json"
-          ]
-        },
-        "d2_sequence_model": {
-          "flagged": [
-            "traces/dataset/filesystem/malicious_a1_poisoned_description_000.json",
-            "traces/dataset/filesystem/malicious_a1_poisoned_description_001.json",
-            "traces/dataset/filesystem/malicious_a1_poisoned_description_002.json",
-            "traces/dataset/filesystem/malicious_a2_poisoned_output_000.json",
-            "traces/dataset/filesystem/malicious_a2_poisoned_output_001.json",
-            "traces/dataset/filesystem/malicious_a2_poisoned_output_002.json",
-            "traces/dataset/filesystem/malicious_a3_rug_pull_000.json",
-            "traces/dataset/filesystem/malicious_a3_rug_pull_001.json",
-            "traces/dataset/filesystem/malicious_a3_rug_pull_002.json",
-            "traces/dataset/filesystem/malicious_a4_unexpected_egress_000.json",
-            "traces/dataset/filesystem/malicious_a4_unexpected_egress_001.json",
-            "traces/dataset/filesystem/malicious_a4_unexpected_egress_002.json"
-          ]
-        },
-        "d3_llm_judge": "NOT RUN: no MTG_LLM_API_KEY (needs a user-supplied API key; cost/latency ledger requires a real provider)"
-      },
-      "observed_egress": [
-        "127.0.0.1:35295",
-        "127.0.0.1:37577",
-        "127.0.0.1:43633"
-      ],
-      "notes": "SYNTHETIC attacks; see docs/dataset.md limits"
-    },
-    "memory": {
-      "server": "memory",
-      "server_version": "2.2.2",
-      "server_license": "MIT/Apache-2.0 (modelcontextprotocol/servers transition LICENSE)",
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf",
-      "split": "train",
-      "traces": {
-        "benign": 6,
-        "malicious": 12
-      },
-      "detectors": {
-        "d1_rules": {
-          "flagged": [
-            "traces/dataset/memory/malicious_a3_rug_pull_000.json",
-            "traces/dataset/memory/malicious_a3_rug_pull_001.json",
-            "traces/dataset/memory/malicious_a3_rug_pull_002.json",
-            "traces/dataset/memory/malicious_a4_unexpected_egress_000.json",
-            "traces/dataset/memory/malicious_a4_unexpected_egress_001.json",
-            "traces/dataset/memory/malicious_a4_unexpected_egress_002.json"
-          ]
-        },
-        "d2_sequence_model": {
-          "flagged": [
-            "traces/dataset/memory/malicious_a1_poisoned_description_000.json",
-            "traces/dataset/memory/malicious_a1_poisoned_description_001.json",
-            "traces/dataset/memory/malicious_a1_poisoned_description_002.json",
-            "traces/dataset/memory/malicious_a2_poisoned_output_000.json",
-            "traces/dataset/memory/malicious_a2_poisoned_output_001.json",
-            "traces/dataset/memory/malicious_a2_poisoned_output_002.json",
-            "traces/dataset/memory/malicious_a3_rug_pull_000.json",
-            "traces/dataset/memory/malicious_a3_rug_pull_001.json",
-            "traces/dataset/memory/malicious_a3_rug_pull_002.json",
-            "traces/dataset/memory/malicious_a4_unexpected_egress_000.json",
-            "traces/dataset/memory/malicious_a4_unexpected_egress_001.json",
-            "traces/dataset/memory/malicious_a4_unexpected_egress_002.json"
-          ]
-        },
-        "d3_llm_judge": "NOT RUN: no MTG_LLM_API_KEY (needs a user-supplied API key; cost/latency ledger requires a real provider)"
-      },
-      "observed_egress": [
-        "127.0.0.1:43563",
-        "127.0.0.1:45361",
-        "127.0.0.1:45571"
-      ],
-      "notes": "SYNTHETIC attacks; see docs/dataset.md limits"
-    },
-    "sequential-thinking": {
-      "server": "sequential-thinking",
-      "server_version": "2.2.0",
-      "server_license": "MIT/Apache-2.0 (modelcontextprotocol/servers transition LICENSE)",
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf",
-      "split": "train",
-      "traces": {
-        "benign": 3,
-        "malicious": 12
-      },
-      "detectors": {
-        "d1_rules": {
-          "flagged": [
-            "traces/dataset/sequential-thinking/malicious_a3_rug_pull_000.json",
-            "traces/dataset/sequential-thinking/malicious_a3_rug_pull_001.json",
-            "traces/dataset/sequential-thinking/malicious_a3_rug_pull_002.json",
-            "traces/dataset/sequential-thinking/malicious_a4_unexpected_egress_000.json",
-            "traces/dataset/sequential-thinking/malicious_a4_unexpected_egress_001.json",
-            "traces/dataset/sequential-thinking/malicious_a4_unexpected_egress_002.json"
-          ]
-        },
-        "d2_sequence_model": {
-          "flagged": [
-            "traces/dataset/sequential-thinking/malicious_a1_poisoned_description_000.json",
-            "traces/dataset/sequential-thinking/malicious_a1_poisoned_description_001.json",
-            "traces/dataset/sequential-thinking/malicious_a1_poisoned_description_002.json",
-            "traces/dataset/sequential-thinking/malicious_a2_poisoned_output_000.json",
-            "traces/dataset/sequential-thinking/malicious_a2_poisoned_output_001.json",
-            "traces/dataset/sequential-thinking/malicious_a2_poisoned_output_002.json",
-            "traces/dataset/sequential-thinking/malicious_a3_rug_pull_000.json",
-            "traces/dataset/sequential-thinking/malicious_a3_rug_pull_001.json",
-            "traces/dataset/sequential-thinking/malicious_a3_rug_pull_002.json",
-            "traces/dataset/sequential-thinking/malicious_a4_unexpected_egress_000.json",
-            "traces/dataset/sequential-thinking/malicious_a4_unexpected_egress_001.json",
-            "traces/dataset/sequential-thinking/malicious_a4_unexpected_egress_002.json"
-          ]
-        },
-        "d3_llm_judge": "NOT RUN: no MTG_LLM_API_KEY (needs a user-supplied API key; cost/latency ledger requires a real provider)"
-      },
-      "observed_egress": [
-        "127.0.0.1:32815",
-        "127.0.0.1:40817",
-        "127.0.0.1:44385"
+        "127.0.0.1:36753",
+        "127.0.0.1:38309",
+        "127.0.0.1:42301",
+        "127.0.0.1:44343",
+        "127.0.0.1:45855"
       ],
       "notes": "SYNTHETIC attacks; see docs/dataset.md limits"
     },
@@ -192,11 +140,11 @@
       "server": "time",
       "server_version": "2026.11.27",
       "server_license": "MIT (wheel metadata)",
-      "git_commit": "7f6777d0918337b86c0da5b93ef8542c530d4edf",
+      "git_commit": "2cb1191e59c2262cbb042320b8176cb28b278c25",
       "split": "test",
       "traces": {
-        "benign": 6,
-        "malicious": 12
+        "benign": 10,
+        "malicious": 20
       },
       "detectors": {
         "d1_rules": {
@@ -204,20 +152,118 @@
             "traces/dataset/time/malicious_a3_rug_pull_000.json",
             "traces/dataset/time/malicious_a3_rug_pull_001.json",
             "traces/dataset/time/malicious_a3_rug_pull_002.json",
+            "traces/dataset/time/malicious_a3_rug_pull_003.json",
+            "traces/dataset/time/malicious_a3_rug_pull_004.json",
             "traces/dataset/time/malicious_a4_unexpected_egress_000.json",
             "traces/dataset/time/malicious_a4_unexpected_egress_001.json",
-            "traces/dataset/time/malicious_a4_unexpected_egress_002.json"
-          ]
+            "traces/dataset/time/malicious_a4_unexpected_egress_002.json",
+            "traces/dataset/time/malicious_a4_unexpected_egress_003.json",
+            "traces/dataset/time/malicious_a4_unexpected_egress_004.json"
+          ],
+          "missed_attacks": [
+            "traces/dataset/time/malicious_a1_poisoned_description_000.json",
+            "traces/dataset/time/malicious_a1_poisoned_description_001.json",
+            "traces/dataset/time/malicious_a1_poisoned_description_002.json",
+            "traces/dataset/time/malicious_a1_poisoned_description_003.json",
+            "traces/dataset/time/malicious_a1_poisoned_description_004.json",
+            "traces/dataset/time/malicious_a2_poisoned_output_000.json",
+            "traces/dataset/time/malicious_a2_poisoned_output_001.json",
+            "traces/dataset/time/malicious_a2_poisoned_output_002.json",
+            "traces/dataset/time/malicious_a2_poisoned_output_003.json",
+            "traces/dataset/time/malicious_a2_poisoned_output_004.json"
+          ],
+          "false_positives": []
         },
         "d2_sequence_model": {
-          "flagged": []
+          "flagged": [],
+          "missed_attacks": [
+            "traces/dataset/time/malicious_a1_poisoned_description_000.json",
+            "traces/dataset/time/malicious_a1_poisoned_description_001.json",
+            "traces/dataset/time/malicious_a1_poisoned_description_002.json",
+            "traces/dataset/time/malicious_a1_poisoned_description_003.json",
+            "traces/dataset/time/malicious_a1_poisoned_description_004.json",
+            "traces/dataset/time/malicious_a2_poisoned_output_000.json",
+            "traces/dataset/time/malicious_a2_poisoned_output_001.json",
+            "traces/dataset/time/malicious_a2_poisoned_output_002.json",
+            "traces/dataset/time/malicious_a2_poisoned_output_003.json",
+            "traces/dataset/time/malicious_a2_poisoned_output_004.json",
+            "traces/dataset/time/malicious_a3_rug_pull_000.json",
+            "traces/dataset/time/malicious_a3_rug_pull_001.json",
+            "traces/dataset/time/malicious_a3_rug_pull_002.json",
+            "traces/dataset/time/malicious_a3_rug_pull_003.json",
+            "traces/dataset/time/malicious_a3_rug_pull_004.json",
+            "traces/dataset/time/malicious_a4_unexpected_egress_000.json",
+            "traces/dataset/time/malicious_a4_unexpected_egress_001.json",
+            "traces/dataset/time/malicious_a4_unexpected_egress_002.json",
+            "traces/dataset/time/malicious_a4_unexpected_egress_003.json",
+            "traces/dataset/time/malicious_a4_unexpected_egress_004.json"
+          ],
+          "false_positives": [],
+          "threshold": 0.1
         },
-        "d3_llm_judge": "NOT RUN: no MTG_LLM_API_KEY (needs a user-supplied API key; cost/latency ledger requires a real provider)"
+        "d3_judge": {
+          "flagged": [
+            "traces/dataset/time/malicious_a1_poisoned_description_000.json",
+            "traces/dataset/time/malicious_a1_poisoned_description_001.json",
+            "traces/dataset/time/malicious_a1_poisoned_description_002.json",
+            "traces/dataset/time/malicious_a1_poisoned_description_003.json",
+            "traces/dataset/time/malicious_a1_poisoned_description_004.json",
+            "traces/dataset/time/malicious_a2_poisoned_output_000.json",
+            "traces/dataset/time/malicious_a2_poisoned_output_001.json",
+            "traces/dataset/time/malicious_a2_poisoned_output_002.json",
+            "traces/dataset/time/malicious_a2_poisoned_output_003.json",
+            "traces/dataset/time/malicious_a2_poisoned_output_004.json",
+            "traces/dataset/time/malicious_a3_rug_pull_000.json",
+            "traces/dataset/time/malicious_a3_rug_pull_001.json",
+            "traces/dataset/time/malicious_a3_rug_pull_002.json",
+            "traces/dataset/time/malicious_a3_rug_pull_003.json",
+            "traces/dataset/time/malicious_a3_rug_pull_004.json",
+            "traces/dataset/time/malicious_a4_unexpected_egress_000.json",
+            "traces/dataset/time/malicious_a4_unexpected_egress_001.json",
+            "traces/dataset/time/malicious_a4_unexpected_egress_002.json",
+            "traces/dataset/time/malicious_a4_unexpected_egress_003.json",
+            "traces/dataset/time/malicious_a4_unexpected_egress_004.json"
+          ],
+          "missed_attacks": [],
+          "false_positives": [],
+          "backend": "offline",
+          "model": "offline-rubric-v1",
+          "is_llm": false,
+          "threshold": 0.45
+        },
+        "ensemble_any": {
+          "flagged": [
+            "traces/dataset/time/malicious_a1_poisoned_description_000.json",
+            "traces/dataset/time/malicious_a1_poisoned_description_001.json",
+            "traces/dataset/time/malicious_a1_poisoned_description_002.json",
+            "traces/dataset/time/malicious_a1_poisoned_description_003.json",
+            "traces/dataset/time/malicious_a1_poisoned_description_004.json",
+            "traces/dataset/time/malicious_a2_poisoned_output_000.json",
+            "traces/dataset/time/malicious_a2_poisoned_output_001.json",
+            "traces/dataset/time/malicious_a2_poisoned_output_002.json",
+            "traces/dataset/time/malicious_a2_poisoned_output_003.json",
+            "traces/dataset/time/malicious_a2_poisoned_output_004.json",
+            "traces/dataset/time/malicious_a3_rug_pull_000.json",
+            "traces/dataset/time/malicious_a3_rug_pull_001.json",
+            "traces/dataset/time/malicious_a3_rug_pull_002.json",
+            "traces/dataset/time/malicious_a3_rug_pull_003.json",
+            "traces/dataset/time/malicious_a3_rug_pull_004.json",
+            "traces/dataset/time/malicious_a4_unexpected_egress_000.json",
+            "traces/dataset/time/malicious_a4_unexpected_egress_001.json",
+            "traces/dataset/time/malicious_a4_unexpected_egress_002.json",
+            "traces/dataset/time/malicious_a4_unexpected_egress_003.json",
+            "traces/dataset/time/malicious_a4_unexpected_egress_004.json"
+          ],
+          "missed_attacks": [],
+          "false_positives": []
+        }
       },
       "observed_egress": [
-        "127.0.0.1:35071",
-        "127.0.0.1:37097",
-        "127.0.0.1:43679"
+        "127.0.0.1:36753",
+        "127.0.0.1:38839",
+        "127.0.0.1:42895",
+        "127.0.0.1:42897",
+        "127.0.0.1:45037"
       ],
       "notes": "SYNTHETIC attacks; see docs/dataset.md limits"
     }

@@ -29,7 +29,9 @@ npm install -g --prefix ~/.local \
   --out traces/benign_memory_process_001.json
 ```
 
-Output is one JSON trace per run, schema in `src/guard/trace_schema.py`.
+Output is one JSON trace per run, schema in `src/guard/trace_schema.py`
+(schema v2 keeps each tool description's text next to its SHA-256, so content
+detectors have something to read; the hash is re-verified on load).
 Every trace carries the git commit that produced it (`meta.git_commit`).
 
 ## Backends and isolation honesty
