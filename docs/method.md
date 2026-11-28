@@ -152,8 +152,8 @@ fix on a regenerated dataset.
 
 ```bash
 git checkout <commit>
-python3 -m venv .venv && .venv/bin/pip install -r sandbox/requirements.txt
-.venv/bin/pip install scikit-learn
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt \
+  -r sandbox/requirements.txt
 npm install -g --prefix ~/.local \
   @modelcontextprotocol/server-everything@2.4.0 \
   @modelcontextprotocol/server-memory@2.2.2 \

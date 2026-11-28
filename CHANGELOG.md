@@ -53,3 +53,12 @@
 - 2026-11-28: removed scripts/d3_dry_run.py and its prompt-build artifact:
   D3 is now actually measured, so a "prompt builds fine, never run" artifact
   is dead weight. 29 unit tests.
+
+- 2026-11-28: requirements.txt for the evaluation/test dependencies
+  (scikit-learn, scipy; the pinned MCP servers stay in
+  sandbox/requirements.txt). A GitHub Actions workflow that would run the
+  unit tests, the dataset audit and the evaluation is written but NOT
+  committed: GitHub rejects a push that adds a file under
+  .github/workflows/ unless the token carries the `workflow` scope, and the
+  repo's push tokens are scoped to Contents only. Add it deliberately with a
+  workflow-scoped token if CI is wanted.

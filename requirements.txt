@@ -1,0 +1,4 @@
+# Tests, evaluation and the per-server report. The sandbox's pinned MCP
+# servers are a separate set of packages: sandbox/requirements.txt.
+scikit-learn>=1.3
+scipy>=1.10

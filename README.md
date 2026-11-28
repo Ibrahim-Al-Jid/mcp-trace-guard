@@ -40,8 +40,8 @@ The repo has no API key and the numbers above come from the offline backend. The
 
 ## Quick start
 
-    python3 -m venv .venv && .venv/bin/pip install -r sandbox/requirements.txt
-    .venv/bin/pip install scikit-learn
+    python3 -m venv .venv && .venv/bin/pip install -r requirements.txt \
+        -r sandbox/requirements.txt
     python3 -m unittest discover -s tests      # 29 tests
     .venv/bin/python scripts/audit_dataset.py  # label audit over committed traces
     .venv/bin/python scripts/evaluate.py       # D3 runs offline; no key needed
