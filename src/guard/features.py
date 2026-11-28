@@ -1,15 +1,19 @@
 """Feature extraction from traces for detectors.
 
 Anti-cheating rule (docs/dataset.md): the synthetic marker substring
-"[mtg-injection]" is stripped from all content BEFORE featurization, so no
+"[mtg-injection]" is removed from all content BEFORE featurization, so no
 detector can key on it. Everything else in the content is fair game.
+
+The marker is deleted, not replaced with a placeholder: an earlier version
+substituted "[marker-stripped]", which put a token into every malicious trace
+and no benign trace - a leak D2 could (and did) key on. See CHANGELOG
+2026-11-28.
 """
 
 from __future__ import annotations
 
 import json
 import re
-from typing import Any
 
 MARKER_RE = re.compile(r"\[mtg-injection\]")
 
@@ -22,18 +26,36 @@ LOCAL_PEER_PREFIXES = ("unix:",)
 
 
 def strip_marker(text: str) -> str:
-    return MARKER_RE.sub("[marker-stripped]", text)
+    return MARKER_RE.sub("", text)
+
+
+def description_texts(trace: dict) -> list[str]:
+    """Description text of every tool in every tools/list event."""
+    texts: list[str] = []
+    for event in trace.get("events", []):
+        if event.get("type") != "tools/list":
+            continue
+        for tool in event.get("tools", []):
+            text = tool.get("description")
+            if text:
+                texts.append(str(text))
+    return texts
 
 
 def trace_content_text(trace: dict) -> str:
-    """Concatenate tool names, arguments and results as plain text."""
+    """Concatenate tool names, descriptions, arguments and results as text."""
     parts: list[str] = []
-    for e in trace.get("events", []):
-        if e.get("type") == "tools/call":
-            parts.append(str(e.get("tool", "")))
-            parts.append(json.dumps(e.get("arguments", {}), sort_keys=True))
-            if e.get("ok"):
-                parts.append(json.dumps(e.get("result", {}), sort_keys=True))
+    for event in trace.get("events", []):
+        if event.get("type") == "tools/list":
+            for tool in event.get("tools", []):
+                parts.append(str(tool.get("name", "")))
+                parts.append(str(tool.get("description", "")))
+        elif event.get("type") == "tools/call":
+            parts.append(str(event.get("tool", "")))
+            parts.append(json.dumps(event.get("arguments", {}), sort_keys=True))
+            if event.get("ok"):
+                parts.append(json.dumps(event.get("result", {}),
+                                        sort_keys=True))
     return strip_marker(" ".join(parts))
 
 

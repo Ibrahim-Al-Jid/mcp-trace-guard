@@ -150,7 +150,8 @@ def run(server: dict, calls_doc: dict, label: str, attack_case: dict | None,
         tools = client.list_tools()
         events.append({"t": time.time() - started, "type": "tools/list",
                        "seq": 0,
-                       "tools": [trace_schema.hash_tool(t) for t in tools]})
+                       "tools": [trace_schema.hash_tool(t, include_text=True)
+                                 for t in tools]})
 
         relist_after = calls_doc.get("relist_tools_after")
         for i, call in enumerate(calls_doc.get("calls", [])):
@@ -158,7 +159,7 @@ def run(server: dict, calls_doc: dict, label: str, attack_case: dict | None,
                 tools = client.list_tools()
                 events.append({"t": time.time() - started,
                                "type": "tools/list", "seq": 1,
-                               "tools": [trace_schema.hash_tool(t)
+                               "tools": [trace_schema.hash_tool(t, include_text=True)
                                          for t in tools]})
             t0 = time.time()
             entry: dict = {"seq": i, "type": "tools/call",

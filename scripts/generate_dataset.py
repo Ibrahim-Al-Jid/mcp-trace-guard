@@ -11,6 +11,8 @@ cases. The rug-pull case (a3) needs a mid-session tools/list, so the
 generator derives a relist variant of each benign script in memory
 (adds relist_tools_after=1); nothing extra is written to scripts/.
 
+Reps: REPS runs per (server, script) and per (server, attack case).
+
 Split: by server (PLAN Phase 2). TRAIN_SERVERS / TEST_SERVERS below are the
 split; detectors are trained on train servers and evaluated on servers they
 never saw. Servers that cannot run offline in the current environment
@@ -37,7 +39,7 @@ PYTHON = os.path.join(REPO, ".venv", "bin", "python")
 if not os.path.exists(PYTHON):
     PYTHON = sys.executable
 
-REPS = 3
+REPS = 5
 
 TRAIN_SERVERS = ["memory", "filesystem", "sequential-thinking"]
 TEST_SERVERS = ["time", "everything"]
@@ -130,6 +132,7 @@ def rebuild_index() -> None:
                 "net_peers": se["net_peers"],
                 "files_written": len(se["files_written"]),
                 "git_commit": t["meta"]["git_commit"],
+                "schema_version": t.get("schema_version"),
             })
     index = {
         "generated_at_unix": round(time.time(), 3),
@@ -145,11 +148,13 @@ def rebuild_index() -> None:
                        "tasks; malicious = attacks/proxy.py with our attack "
                        "cases from attacks/cases/"),
         "synthetic": True,
+        "trace_schema_version": 2,
+        "description_text_captured": True,
         "traces": entries,
         "summary": {
             "total": len(entries),
-            "ok": len(entries),
-            "failed": 0,
+            "ok": sum(1 for t in entries if t.get("runner_rc", 0) == 0),
+            "failed": sum(1 for t in entries if t.get("runner_rc", 0) != 0),
             "benign": sum(1 for t in entries if t["label"] == "benign"),
             "malicious": sum(1 for t in entries if t["label"] == "malicious"),
         },
@@ -183,6 +188,8 @@ def main() -> None:
                        "tasks; malicious = attacks/proxy.py with our attack "
                        "cases from attacks/cases/"),
         "synthetic": True,
+        "trace_schema_version": 2,
+        "description_text_captured": True,
         "traces": [],
     }
 

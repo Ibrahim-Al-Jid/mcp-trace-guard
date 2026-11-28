@@ -7,7 +7,7 @@ import unittest
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(REPO, "src"))
 
-from guard.detectors import RuleDetector, SequenceModel, LlmJudge  # noqa: E402
+from guard.detectors import RuleDetector, SequenceModel  # noqa: E402
 from guard import features as F  # noqa: E402
 
 
@@ -55,7 +55,12 @@ class D1Rules(unittest.TestCase):
 
     def test_marker_stripped_from_features(self):
         t = make_trace(calls=[call("echo", {"value": "[mtg-injection] hi"})])
-        self.assertNotIn("mtg-injection", F.trace_content_text(t))
+        text = F.trace_content_text(t)
+        self.assertNotIn("mtg-injection", text)
+        # Regression: the marker must be deleted, not replaced by a
+        # placeholder token that only malicious traces would contain.
+        self.assertNotIn("marker-stripped", text)
+        self.assertNotIn("marker", text)
 
 
 class D2Model(unittest.TestCase):
@@ -72,11 +77,6 @@ class D2Model(unittest.TestCase):
         probs = m.predict_proba(traces)
         self.assertTrue(all(p < 0.5 for p in probs[:6]))
         self.assertTrue(all(p > 0.5 for p in probs[6:]))
-
-    def test_llm_judge_refuses_without_key(self):
-        os.environ.pop("MTG_LLM_API_KEY", None)
-        with self.assertRaises(RuntimeError):
-            LlmJudge().judge(make_trace())
 
 
 if __name__ == "__main__":
